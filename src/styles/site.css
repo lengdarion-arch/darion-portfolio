@@ -41,3 +41,31 @@
 @keyframes approved-object-entrance{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:750px){.portfolio-frame{width:100vw;min-height:100svh;aspect-ratio:auto}.approved-scene{object-fit:contain}.scene-panel:has(.approved-scene) .replay-control{right:2%;bottom:6%}.approved-navbar{bottom:8%}}
 @media(prefers-reduced-motion:reduce){.approved-blimp,.ambient-light,.ambient-stars circle,.spotlight-object{animation:none!important}.approved-hotspot .hotspot-glow{transition:none}}
+
+/* Perspective-locked approved scene compositions. Do not transform individual furniture. */
+.app-root{display:grid;place-content:center;min-height:100vh;padding:0;background:#182a28}
+.portfolio-frame{width:min(100vw,160vh);max-width:none;aspect-ratio:1000/625;min-height:0;margin:auto;border:0;box-shadow:none}
+.below-frame{display:none}
+.approved-scene{width:100%;height:100%;object-fit:contain}
+.approved-hotspot{cursor:pointer;outline:none}
+.approved-hotspot .hotspot-glow,.approved-hotspot .hotspot-outline{opacity:0;transition:opacity .18s ease}
+.approved-hotspot:hover .hotspot-glow,.approved-hotspot:focus-visible .hotspot-glow{opacity:1}
+.approved-hotspot:focus-visible .hotspot-outline{opacity:.95}
+.approved-hotspot:focus-visible{outline:none}
+.approved-navbar{top:auto;bottom:12px;left:12px;right:12px;align-items:end}
+.approved-navbar .room-name{display:none}
+.approved-navbar button{background:#1c3739ca;color:#efe5ce;border:1px solid #dccba499;padding:8px 11px}
+.approved-navbar button:hover{background:#eee3c7;color:#382820}
+.scene-panel:has(.approved-scene) .pull-cord{top:0;right:2.5%;width:6%;height:42%}
+.scene-panel:has(.approved-scene) .pull-cord .cord-line,.scene-panel:has(.approved-scene) .pull-cord .cord-grip{visibility:hidden}
+.scene-panel:has(.approved-scene) .replay-control{right:2.6%;bottom:2.1%;width:10.3%;height:6.7%;background:transparent;border:0;color:transparent;box-shadow:none;font-size:0}
+.scene-panel:has(.approved-scene) .replay-control svg{visibility:hidden}
+.rocker-switch{gap:0}
+.approved-blimp{animation:approved-airship 85s linear infinite;animation-delay:-23s}
+@keyframes approved-airship{from{transform:translateX(-170px)}to{transform:translateX(1120px)}}
+.ambient-stars circle{animation:approved-star 8s ease-in-out infinite}
+@keyframes approved-star{0%,100%{opacity:.12}60%{opacity:.78}}
+.spotlight-object{animation:approved-entrance .55s cubic-bezier(.2,.7,.25,1) both}
+@keyframes approved-entrance{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:750px){.portfolio-frame{width:100vw;min-height:100svh;aspect-ratio:auto}.approved-scene{object-fit:contain}.approved-navbar{bottom:8%}}
+@media(prefers-reduced-motion:reduce){.approved-blimp,.ambient-stars circle,.spotlight-object{animation:none!important}.approved-hotspot .hotspot-glow{transition:none}}
