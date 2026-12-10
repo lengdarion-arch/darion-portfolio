@@ -1,7 +1,7 @@
 import React from 'react';
 import {byId} from '../data/projects';
 const ivory='#eee2c5';
-const click=(id,name,fn,children)=><g key={id} className="office-object redrawn-target" tabIndex="0" role="button" aria-label={'Open '+name} onClick={()=>fn(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(id)}}}>{children}</g>;
+const click=(id,name,fn,children)=><g key={id} className="office-object redrawn-target" tabIndex="0" role="button" aria-label={'Open '+name} onClick={()=>fn(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(id)}}><title>{name}</title>{children}</g>;
 const mark=(x,y)=><g transform={'translate('+x+' '+y+')'} className="marker"><circle r="12" fill="#eadeba" fillOpacity=".14" stroke="#f2e6c7" strokeWidth="1.8"/><circle r="3.5" fill="#f2e6c7"/></g>;
 const plate=(name,x,y,w=180,small=11)=><g transform={'translate('+x+' '+y+')'}><rect x={-w/2} y="-13" width={w} height="26" fill="#243c38" stroke="#ad9975" strokeWidth="1.5"/><text fill={ivory} fontSize={small} fontWeight="bold" textAnchor="middle" letterSpacing=".85" y="4">{name}</text></g>;
 const art=(Artwork,id,x,y,w,h)=><svg x={x} y={y} width={w} height={h} viewBox="0 0 225 145" preserveAspectRatio="xMidYMid slice"><Artwork id={id}/></svg>;
@@ -171,5 +171,5 @@ function Graphic({onProject,Artwork}){
 }
 export default function RedrawnRooms({department,onObject,onProject,Artwork,Definitions}){
  const render=department==='ux'?<UX onProject={onProject} Artwork={Artwork}/>:department==='photo'?<Photo onProject={onProject} Artwork={Artwork}/>:department==='ad'?<Ads onProject={onProject} Artwork={Artwork}/>:department==='research'?<Research onProject={onProject} Artwork={Artwork}/>:department==='video'?<Video onProject={onProject} Artwork={Artwork}/>:department==='graphic'?<Graphic onProject={onProject} Artwork={Artwork}/>:<Hub onObject={onObject}/>;
- return <svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" className="office-svg redrawn-office" role="group" aria-label={department?'Interactive '+department+' office':'Interactive creative office'}><D/><Definitions/>{render}<rect width="1000" height="625" fill="url(#rGrain)" opacity=".52" pointerEvents="none"/></svg>;
+ return <svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" className="office-svg redrawn-office" role="group" aria-label={department?'Interactive '+department+' office':'Interactive creative office'}><D/><Definitions/>{render}{department&&<g transform="translate(18 22)" pointerEvents="none"><rect width="272" height="32" fill="#1b3434" fillOpacity=".86" stroke="#d1bb92" strokeOpacity=".6"/><text x="136" y="21" textAnchor="middle" fontSize="11" letterSpacing="2.1" fill="#f4e6cb">{({ux:"UX & INTERACTIVE DESIGN",photo:"PHOTOGRAPHY",ad:"ADVERTISING & CAMPAIGNS",research:"RESEARCH & STRATEGY",graphic:"GRAPHIC DESIGN",video:"VIDEO & CONTENT PRODUCTION"})[department]}</text></g>}<rect width="1000" height="625" fill="url(#rGrain)" opacity=".52" pointerEvents="none"/></svg>;
 }
