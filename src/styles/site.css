@@ -123,3 +123,13 @@
 .music-notice{left:50%;bottom:60px;transform:translateX(-50%);width:min(320px,90%)}
 .map-bottom{padding:9px 22px}
 @media(max-width:750px){.scene-panel:has(.room-navbar){padding-bottom:64px}.room-navbar{min-height:64px;padding:8px 10px;gap:6px}.room-navbar button{min-height:40px}.floating-record{bottom:13px}.music-notice{bottom:70px}.scene-panel>.office-svg{height:100%;width:100%}}
+
+/* Architectural scene motion: animate the view, not furniture geometry. */
+.scene-panel>.office-svg,.spotlight-page,.directory-page,.project-page,.personal-page{animation:scene-reveal .48s cubic-bezier(.22,.75,.25,1) both}
+@keyframes scene-reveal{from{opacity:0}to{opacity:1}}
+.redrawn-target{transition:filter .22s ease}
+.redrawn-target .marker{opacity:.58;transition:opacity .2s ease,filter .2s ease}
+.redrawn-target:hover .marker,.redrawn-target:focus-visible .marker{opacity:1}
+.room-navbar button,.floating-record,.replay-control,.pull-cord .cord-grip{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.room-navbar button:focus-visible,.floating-record:focus-visible,.replay-control:focus-visible{outline:2px solid #f3dfae;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.scene-panel>.office-svg,.spotlight-page,.directory-page,.project-page,.personal-page{animation:none!important}}
