@@ -4,7 +4,7 @@ import {forDepartment} from '../data/projects';
 const tiles=[
  ['ux','UX Design',0,0,'#607a86','✎'],['ad','Advertising',1,0,'#a86872','✦'],['research','Research',2,0,'#53766f','▥'],
  ['photo','Photography',0,1,'#784a51','◉'],['graphic','Graphic Design',1,1,'#ae9368','▤'],['video','Video',2,1,'#476b71','▣']];
-const iso=(x,y)=>[500+(x-y)*.83,115+(x+y)*.43];
+const iso=(x,y)=>[455+(x-y)*.62,100+(x+y)*.29];
 export default function OfficeMap({onClose,onChoose,onQuick}){
  const [hover,setHover]=useState(null);
  const chosen=tiles.find(t=>t[0]===hover);
