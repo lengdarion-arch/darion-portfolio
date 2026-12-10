@@ -69,3 +69,35 @@
 @keyframes approved-entrance{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:750px){.portfolio-frame{width:100vw;min-height:100svh;aspect-ratio:auto}.approved-scene{object-fit:contain}.approved-navbar{bottom:8%}}
 @media(prefers-reduced-motion:reduce){.approved-blimp,.ambient-stars circle,.spotlight-object{animation:none!important}.approved-hotspot .hotspot-glow{transition:none}}
+
+/* REDRAWN OFFICE / 2026. Vector geometry stays fixed in one 1000x625 coordinate space. */
+.redrawn-office{width:100%;height:100%;display:block;overflow:visible}
+.redrawn-target{cursor:pointer;transform-box:fill-box}
+.redrawn-target:focus-visible{outline:none;filter:drop-shadow(0 0 12px #ffe7a082) brightness(1.12)}
+.redrawn-target .marker{transition:filter .15s ease,opacity .15s ease}
+.redrawn-target:hover .marker,.redrawn-target:focus-visible .marker{filter:drop-shadow(0 0 7px #fff0c4)}
+.r-star{animation:star-twinkle 8s ease-in-out infinite}
+@keyframes star-twinkle{0%,100%{opacity:.16}50%{opacity:.8}}
+.redrawn-office .flying-blimp{animation:blimp-move 88s linear infinite;animation-delay:-26s}
+.redrawn-office .vinyl-spin{transform-box:fill-box;transform-origin:center;animation:record-turn 9s linear infinite}
+.redrawn-office .darkroom-lamp{transform-origin:500px 0;animation:lamp-swing 6s ease-in-out infinite}
+.office-map-view{position:absolute;inset:0;z-index:15;background:#233c3c;display:flex;flex-direction:column;overflow:hidden;animation:map-appear .28s ease both}
+.office-map-svg{width:100%;height:100%;flex:1;min-height:0}
+.map-top,.map-bottom{z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:#1a3333;color:#eee2c8;font-size:11px;letter-spacing:1.4px}
+.map-top span{display:flex;align-items:center;gap:8px;font-weight:700}
+.map-top button{display:flex;align-items:center;gap:7px;border:1px solid #ddcca19a;background:#2e4c47;color:#ede1c9;padding:8px 11px;font-size:11px}
+.map-top button:hover{background:#eee1c4;color:#3f3024}
+.map-bottom{background:#2d4845;padding:9px 22px;letter-spacing:.5px}
+.map-tile{cursor:pointer;transition:filter .16s ease;outline:0;filter:drop-shadow(0 4px 3px #0004)}
+.map-tile:hover,.map-tile:focus-visible{filter:brightness(1.15) drop-shadow(0 0 9px #e9dba88a)}
+.map-tile polygon{transition:fill .15s ease}
+@keyframes map-appear{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+.room-navbar{top:auto;bottom:14px;left:15px;right:15px}
+.room-navbar button{background:#1a3334eb;border-color:#d3bd96aa;color:#efe4c9;box-shadow:0 3px 9px #0005}
+.scene-panel .pull-cord{right:2.5%;top:0}
+.scene-panel .replay-control{right:15px;bottom:14px;background:#e7dac0;color:#433427;border:1px solid #a99b7d;box-shadow:0 3px 8px #0004}
+.intro-quick{display:none!important}
+.case-header .eyebrow,.case-content .eyebrow{letter-spacing:1.5px}
+.gallery-top .eyebrow{letter-spacing:1px}
+@media(max-width:750px){.office-map-view{height:100%;width:100%}.map-top{flex-wrap:wrap;padding:8px;gap:5px}.map-top span{order:-1;width:100%;justify-content:center}.map-bottom{font-size:10px}.map-top button{font-size:10px}.redrawn-office{object-fit:contain}.room-navbar{bottom:8%;}.scene-panel .replay-control{bottom:8%}}
+@media(prefers-reduced-motion:reduce){.r-star,.redrawn-office .flying-blimp,.redrawn-office .vinyl-spin,.redrawn-office .darkroom-lamp,.office-map-view{animation:none!important}.map-tile{transition:none}}
