@@ -30,6 +30,8 @@ make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Graphics','
 make('connections-that-care','Connections That Care',3,['graphic'],'Poster Design','Selected campaign posters from a proposed community initiative.','Selected poster design contributions.',{graphic:[['Focus','Human-centred messaging and visual clarity.']]}),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+// Distinguish actually produced student work from proposed academic concepts.
+projects.filter(p=>['delete-this-memory','sp-mad-video'].includes(p.id)).forEach(p=>{p.status='student-led'});
 export const byId=Object.fromEntries(projects.map(p=>[p.id,p]));
 export const getDepartment=id=>departments.find(d=>d.id===id);
 export const tierOne=projects.filter(p=>p.tier===1);
