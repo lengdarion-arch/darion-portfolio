@@ -42,7 +42,7 @@ function Hub({onObject}){
  {O('research','Research & Strategy',<g><path d="M777 263H882V452H777Z" fill="#628478" stroke="#355a52" strokeWidth="6"/>{[275,339,403].map(y=><g key={y}><rect x="789" y={y} width="81" height="55" fill="#829d8e" stroke="#42675d" strokeWidth="3"/><path d={'M818 '+(y+27)+'h23'} stroke="#d3c49d" strokeWidth="4"/></g>)}{mark(891,296)}</g>)}
  {O('video','Video & Content Production',<g><path d="M627 278L642 248M656 278L642 248" stroke="#a5a895" strokeWidth="3"/><rect x="605" y="266" width="127" height="86" rx="9" fill="#9d704b" stroke="#674935" strokeWidth="5"/><rect x="612" y="274" width="87" height="64" rx="13" fill="#233d3d" stroke="#b6b5a1" strokeWidth="4"/><path d="M623 287L683 280" stroke="#829d90" strokeWidth="5" opacity=".18"/>{[296,321].map(y=><circle key={y} cx="714" cy={y} r="7" fill="#d4c5a1"/>)}{mark(724,259)}</g>)}
  {O('resume','Résumé',<g><path d="M448 311h90l9-13h42l8 13v42H448Z" fill="#b9975e"/><path d="M454 304H585L577 337H459Z" fill="#d4ae75"/><rect x="493" y="325" width="57" height="14" fill="#e8ddc2"/><text x="521" y="335" fontSize="9" textAnchor="middle" fill="#61472e">RÉSUMÉ</text>{mark(555,292)}</g>)}
- {O('music','Music',<g><rect x="292" y="288" width="122" height="53" fill="#a97b50"/><ellipse cx="337" cy="309" rx="39" ry="21" fill="#26302e"/><ellipse cx="337" cy="309" rx="32" ry="16" fill="none" stroke="#6e7066"/><ellipse cx="337" cy="309" rx="9" ry="5" fill="#d5ad73"/><circle r="3" fill="#e6d5a6"><animateMotion dur="5s" repeatCount="indefinite" path="M366 309 A29 15 0 1 1 308 309 A29 15 0 1 1 366 309"/></circle><path d="M396 290L374 309" stroke="#d7ccaa" strokeWidth="4"/>{mark(421,282)}</g>)}
+ {O('music','Music',<g><rect x="292" y="288" width="122" height="53" fill="#a97b50"/><ellipse cx="337" cy="309" rx="39" ry="21" fill="#26302e"/><ellipse cx="337" cy="309" rx="32" ry="16" fill="none" stroke="#6e7066"/><ellipse cx="337" cy="309" rx="9" ry="5" fill="#d5ad73"/><circle r="3" fill="#e6d5a6"><animateMotion dur="5s" repeatCount="indefinite" path="M366 309 A29 15 0 1 1 308 309 A29 15 0 1 1 366 309"/></circle><path d="M396 290L374 309" stroke="#d7ccaa" strokeWidth="4"/>{mark(414,277)}</g>)}
  <path d="M224 478H779L862 625H139Z" fill="#725b4d" stroke="#a88c72" strokeWidth="3"/>
  <path d="M270 540H735L773 608H226Z" fill="#7e6252" stroke="#c2ab8a" strokeWidth="3"/>
  <ellipse cx="506" cy="538" rx="279" ry="25" fill="#283630" opacity=".28"/>
@@ -52,7 +52,7 @@ function Hub({onObject}){
  {O('photo','Photography',<g><rect x="334" y="447" width="77" height="45" rx="5" fill="#263334"/><path d="M346 447L355 438H372L380 447" fill="#b5b5a6"/><circle cx="369" cy="469" r="23" fill="#a6b4a8"/><circle cx="369" cy="469" r="17" fill="#385e5f"/><circle cx="369" cy="469" r="9" fill="#1e3e40"/><rect x="394" y="454" width="9" height="8" fill="#b2baac"/>{mark(417,422)}</g>)}
  {O('graphic','Graphic Design',<g><path d="M453 449L493 442L534 450L568 443L561 490L508 480L461 492Z" fill="#e4dec6" stroke="#beab88" strokeWidth="2"/><path d="M507 452V481" stroke="#c1b18f" strokeWidth="2"/><rect x="467" y="460" width="25" height="19" fill="#ad7052"/><circle cx="480" cy="468" r="6" fill="#e6cb8f"/><rect x="518" y="458" width="31" height="24" fill="#507b75"/>{mark(554,422)}</g>)}
  {O('contact','Contact',<g><path d="M612 460Q623 435 655 435Q686 435 698 460L695 493H611Z" fill="#315c52"/><ellipse cx="655" cy="464" rx="27" ry="21" fill="#d3cbb0"/><ellipse cx="655" cy="465" rx="18" ry="13" fill="#41665c"/>{Array.from({length:8},(_,i)=><circle key={i} cx={655+12*Math.cos(i*Math.PI/4)} cy={465+9*Math.sin(i*Math.PI/4)} r="2.7" fill="#d9cfb4"/>)}<path d="M611 448Q652 414 699 446L688 456L676 451Q655 436 636 449L622 456Z" fill="#436b5f"/>{mark(708,420)}</g>)}
- {O('map','Office Directory',<g><g transform="translate(573 385) rotate(-9)"><rect x="-36" y="-28" width="71" height="47" fill="#d8caa4" stroke="#76583d" strokeWidth="3"/><path d="M-26-19L-8-25L6-16L24-20V7L6 11L-8 3L-26 8Z" fill="#8ea18a"/><path d="M-8-25V3M6-16V11" stroke="#eaddba" strokeWidth="2"/><path d="M-19-11L-9-15L3-5L22-11" stroke="#516d61" strokeWidth="3" fill="none"/></g>{mark(603,371)}</g>)}
+ {O('map','Office Directory',<g><g transform="translate(573 391) rotate(-9)"><rect x="-36" y="-28" width="71" height="47" fill="#d8caa4" stroke="#76583d" strokeWidth="3"/><path d="M-26-19L-8-25L6-16L24-20V7L6 11L-8 3L-26 8Z" fill="#8ea18a"/><path d="M-8-25V3M6-16V11" stroke="#eaddba" strokeWidth="2"/><path d="M-19-11L-9-15L3-5L22-11" stroke="#516d61" strokeWidth="3" fill="none"/></g>{mark(615,385)}</g>)}
  </RoomShell>;
 }
 function UX({onProject,Artwork}){
@@ -71,7 +71,7 @@ function UX({onProject,Artwork}){
  <path d={'M'+(x-176)+' 216H'+(x-112)+'L'+(x-60)+' 275H'+(x-228)+'Z'} fill="url(#rSpot)" opacity=".42" className="lamp-glow"/>
  {plate(byId[id].name.toUpperCase(),x,473,174,13)}{mark(x+174,266)}
  </g>)})}
- <rect x="459" y="377" width="79" height="107" fill="#615e53"/><path d="M460 410H538M460 448H538" stroke="#a69c79" strokeWidth="5"/><ellipse cx="500" cy="517" rx="45" ry="12" fill="#b18d65"/><path d="M471 523L459 593M529 523L542 593" stroke="#6f5945" strokeWidth="10"/>
+ <rect x="459" y="377" width="79" height="107" fill="#615e53"/><path d="M460 410H538M460 448H538" stroke="#a69c79" strokeWidth="5"/><ellipse cx="500" cy="537" rx="35" ry="10" fill="#b18d65"/><path d="M477 543L467 590M523 543L533 590" stroke="#6f5945" strokeWidth="10"/>
  </RoomShell>;
 }
 function Photo({onProject,Artwork}){
@@ -81,7 +81,7 @@ function Photo({onProject,Artwork}){
  <rect x="111" y="114" width="109" height="77" fill="#282e33" stroke="#9e8580" strokeWidth="4"/>{[124,137,150,163,176].map(y=><path key={y} d={'M123 '+y+'H208'} stroke="#8b6563" strokeWidth="4"/>)}
  <circle cx="846" cy="150" r="36" fill="#ded5bc" stroke="#393539" strokeWidth="9"/><path d="M846 127V150L865 160" stroke="#5c4d4a" strokeWidth="3" fill="none"/>
  <path d="M111 192Q500 224 889 190" stroke="#d2b08f" strokeWidth="3" fill="none"/>
- {ids.map((id,i)=>{const x=91+i*205,rot=i%2?2.5:-3;return click(id,byId[id].name,onProject,<g transform={'rotate('+rot+' '+(x+88)+' 293)'}>
+ {ids.map((id,i)=>{const x=76+i*219,rot=i%2?1.5:-1.5;return click(id,byId[id].name,onProject,<g transform={'rotate('+rot+' '+(x+88)+' 293)'}>
   <rect x={x-5} y="192" width="191" height="228" fill="#e9dec8" stroke="#4b353a" strokeWidth="2"/>
   {art(Artwork,id,x+9,207,162,165)}
   <rect x={x+67} y="180" width="13" height="23" fill="#a99881"/>
@@ -90,7 +90,7 @@ function Photo({onProject,Artwork}){
  </g>)})}
  <rect x="0" y="486" width="1000" height="139" fill="#41363b"/><path d="M0 469H1000V488H0Z" fill="#b99b8f"/>
  {[130,386,645].map(x=><g key={x}><path d={'M'+(x-40)+' 494H'+(x+184)+'L'+(x+206)+' 538H'+(x-58)+'Z'} fill="#29252d"/><path d={'M'+(x-19)+' 499H'+(x+165)+'L'+(x+178)+' 524H'+(x-29)+'Z'} fill="#6e4c52"/></g>)}
- <path d="M867 491V378M825 491H914" stroke="#272c2e" strokeWidth="11"/><rect x="822" y="340" width="64" height="48" fill="#70665b"/>
+ <g transform="translate(0 95)"><path d="M925 451V378M893 451H957" stroke="#272c2e" strokeWidth="9"/><rect x="895" y="350" width="58" height="32" fill="#70665b"/></g>
  </RoomShell>;
 }
 function Ads({onProject,Artwork}){
@@ -108,10 +108,10 @@ function Ads({onProject,Artwork}){
  <text x={x+103} y="452" fontSize="12" fontWeight="800" fill="#5e4033" letterSpacing="1" textAnchor="middle">{id==='handle-with-care'?'KINDNESS MOVEMENT':byId[id].name.toUpperCase()}</text>
  {mark(x+104,476)}
  </g>)})}
- <path d="M145 566Q500 482 855 566L969 625H31Z" fill="#ad7954" stroke="#ebba81" strokeWidth="4"/>
- {[214,745].map(x=><g key={x}><path d={'M'+x+' 566Q'+(x+12)+' 507 '+(x+67)+' 515Q'+(x+110)+' 530 '+(x+101)+' 581'} fill="#c88d57" stroke="#7b4c48" strokeWidth="8"/></g>)}
- <g transform="translate(450 563)"><ellipse rx="28" ry="7" fill="#e0c7a0"/><path d="M-16-22H16L12 4H-12Z" fill="#f0ddbc"/><ellipse cy="-22" rx="16" ry="5" fill="#735038"/><path className="steam" d="M0-30Q-10-41 0-51" stroke="#ffedc9" strokeWidth="2" fill="none"/></g>
- <rect x="568" y="547" width="110" height="47" fill="#e9d5b7" transform="rotate(6 568 547)"/>
+ <path d="M145 590Q500 530 855 590L969 625H31Z" fill="#ad7954" stroke="#ebba81" strokeWidth="4"/>
+ {[214,745].map(x=><g key={x} transform="translate(0 26)"><path d={'M'+x+' 566Q'+(x+12)+' 507 '+(x+67)+' 515Q'+(x+110)+' 530 '+(x+101)+' 581'} fill="#c88d57" stroke="#7b4c48" strokeWidth="8"/></g>)}
+ <g transform="translate(450 590)"><ellipse rx="28" ry="7" fill="#e0c7a0"/><path d="M-16-22H16L12 4H-12Z" fill="#f0ddbc"/><ellipse cy="-22" rx="16" ry="5" fill="#735038"/><path className="steam" d="M0-30Q-10-41 0-51" stroke="#ffedc9" strokeWidth="2" fill="none"/></g>
+ <rect x="568" y="575" width="90" height="36" fill="#e9d5b7" transform="rotate(6 568 547)"/>
  </RoomShell>;
 }
 function Research({onProject,Artwork}){
@@ -120,9 +120,9 @@ function Research({onProject,Artwork}){
  <City x={121} y={76} w={755} h={183} panes={4}/>
  <rect x="130" y="84" width="745" height="166" fill="#dce3d0" opacity=".39"/>{[94,118,142,166,190,214,238].map(y=><path key={y} d={'M131 '+y+'H873'} stroke="#d7ddcb" strokeWidth="11" opacity=".73"/>)}
  {[200,520,840].map(x=><g key={x}><path d={'M'+x+' 0V25'} stroke="#aab7a2" strokeWidth="3"/><rect x={x-86} y="22" width="172" height="15" fill="#e2e3c5"/></g>)}
- {[0,1,2].map(i=>{let x=163+i*295;return <g key={i}><path d={'M'+x+' 295V185H'+(x+218)+'V295'} fill="#5a8980" stroke="#9cb8a7" strokeWidth="5"/><path d={'M'+x+' 253H'+(x+218)+'L'+(x+243)+' 295H'+(x-22)+'Z'} fill="#91ad9d"/><rect x={x+37} y="207" width="75" height="60" rx="4" fill="#c0c5a9"/><rect x={x+46} y="213" width="57" height="45" rx="6" fill="#244943"/><path d={'M'+(x+53)+' 248l12 -12l12 5l17 -17'} stroke="#b2c897" strokeWidth="2" fill="none"/><rect x={x+135} y="209" width="58" height="37" fill="#eee5c7" transform={'rotate('+(i%2?2:-4)+' '+(x+160)+' 220)'}/></g>})}
+ {[0,1,2].map(i=>{let x=115+i*295;return <g key={i}><path d={'M'+x+' 295V185H'+(x+218)+'V295'} fill="#5a8980" stroke="#9cb8a7" strokeWidth="5"/><path d={'M'+x+' 253H'+(x+218)+'L'+(x+243)+' 295H'+(x-22)+'Z'} fill="#91ad9d"/><rect x={x+37} y="207" width="75" height="60" rx="4" fill="#c0c5a9"/><rect x={x+46} y="213" width="57" height="45" rx="6" fill="#244943"/><path d={'M'+(x+53)+' 248l12 -12l12 5l17 -17'} stroke="#b2c897" strokeWidth="2" fill="none"/><rect x={x+135} y="209" width="58" height="37" fill="#eee5c7" transform={'rotate('+(i%2?2:-4)+' '+(x+160)+' 220)'}/></g>})}
  <path d="M49 487H952L993 579H7Z" fill="#6e9586" stroke="#315a53" strokeWidth="4"/><rect x="7" y="579" width="986" height="46" fill="#385f58"/><path d="M208 579V625M400 579V625M592 579V625M784 579V625" stroke="#2d554f" strokeWidth="5"/>
- {['instant-noodles','mr-bean'].map((id,i)=>click(id,byId[id].name,onProject,<g transform={'translate('+(334+i*330)+' 255)'}><rect x="-79" y="-34" width="158" height="76" fill={i?'#869b7a':'#c4a15f'} stroke="#e9d4b0" strokeWidth="3"/><rect x="-72" y="-26" width="144" height="58" fill="#e4dec6"/><text y="-1" fontSize="15" fill="#614c37" fontWeight="bold" textAnchor="middle">{i?'MR BEAN':'INSTANT NOODLES'}</text><text y="17" fontSize="10" fill="#5f6b5e" textAnchor="middle">{i?'Brand strategy':'Market research'}</text>{mark(85,-25)}</g>))}
+ {['instant-noodles','mr-bean'].map((id,i)=>click(id,byId[id].name,onProject,<g transform={'translate('+(375+i*250)+' 255)'}><rect x="-79" y="-34" width="158" height="76" fill={i?'#869b7a':'#c4a15f'} stroke="#e9d4b0" strokeWidth="3"/><rect x="-72" y="-26" width="144" height="58" fill="#e4dec6"/><text y="-1" fontSize="15" fill="#614c37" fontWeight="bold" textAnchor="middle">{i?'MR BEAN':'INSTANT NOODLES'}</text><text y="17" fontSize="10" fill="#5f6b5e" textAnchor="middle">{i?'Brand strategy':'Market research'}</text>{mark(85,-25)}</g>))}
  {ids.map((id,i)=>{let x=149+i*350,depth=1;return click(id,byId[id].name,onProject,<g transform={'translate('+x+' 381)'}>
  <ellipse cy="113" rx="124" ry="12" fill="#173c3c" opacity=".55"/>
  <path d="M-107-75H100V64H-107Z" fill="#d8c7a5" opacity=".2"/>
@@ -132,11 +132,11 @@ function Research({onProject,Artwork}){
  <rect x="-111" y="84" width="219" height="30" fill="#254743"/><text y="103" textAnchor="middle" fontSize="13" fontWeight="bold" fill={ivory}>{id==='handle-with-care'?'KINDNESS MOVEMENT':byId[id].name.toUpperCase()}</text>
  {mark(112,-80)}
  </g>)})}
- <g transform="translate(92 527) scale(.72)"><rect x="-66" y="-61" width="118" height="84" rx="5" fill="#b6c3aa"/><rect x="-55" y="-51" width="78" height="62" rx="4" fill="#24463d"/><path d="M-43-32H8M-43-18H1M-43-4H15" stroke="#b2c699" strokeWidth="3"/><path d="M-66 23H52L87 50H-98Z" fill="#d9ddc3"/></g>
+ <g transform="translate(92 548) scale(.52)"><rect x="-66" y="-61" width="118" height="84" rx="5" fill="#b6c3aa"/><rect x="-55" y="-51" width="78" height="62" rx="4" fill="#24463d"/><path d="M-43-32H8M-43-18H1M-43-4H15" stroke="#b2c699" strokeWidth="3"/><path d="M-66 23H52L87 50H-98Z" fill="#d9ddc3"/></g>
  </RoomShell>;
 }
 function Video({onProject,Artwork}){
- const tvs=[['business-as-usual',313,208,.87],['sp-mad-video',689,211,.87],['delete-this-memory',312,414,1.15],['moving-in-melaka',696,413,1.05]];
+ const tvs=[['business-as-usual',295,185,.78],['sp-mad-video',705,185,.78],['delete-this-memory',295,407,1.02],['moving-in-melaka',705,407,1.02]];
  return <RoomShell wall="#2a4a4a" side="#1c3538" ceiling="#1d3234" floor="#4b5752">
  <rect x="80" y="102" width="840" height="421" fill="#1d393b"/><path d="M80 106H920V135H80Z" fill="#9e734d"/><path d="M60 530H940V558H60Z" fill="#a47b53"/><path d="M80 558V600M920 558V600" stroke="#704c38" strokeWidth="12"/>
  {lamp(268,35)}{lamp(740,35)}
