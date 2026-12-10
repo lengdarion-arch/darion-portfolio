@@ -12,6 +12,8 @@ function Personal({type,onBack,onOpen}){return <div className="personal-page"><b
 export default function App(){
  const [page,setPage]=useState('hub'),[intro,setIntro]=useState(true),[introLift,setIntroLift]=useState(false),[room,setRoom]=useState(null),[focus,setFocus]=useState(null),[project,setProject]=useState(null),[projectOrigin,setProjectOrigin]=useState('quick'),[quickOrigin,setQuickOrigin]=useState('hub'),[quickFilter,setQuickFilter]=useState('all'),[person,setPerson]=useState(null),[personOrigin,setPersonOrigin]=useState('hub'),[musicTip,setMusicTip]=useState(false);
  const scrollRef=useRef(0);
+ const frameRef=useRef(null);
+ useEffect(()=>{if(intro)return;const el=frameRef.current;el?.focus({preventScroll:true})},[page,intro]);
  const enter=()=>{setIntroLift(true);setPage('hub');setIntro(true);window.setTimeout(()=>setIntro(false),1250)};
  const quick=(from='hub',filter='all')=>{setQuickOrigin(from);setQuickFilter(filter);setPage('quick');setIntro(false)};
  const selectObject=id=>{if(id==='map'){setPage('map');return}if(id==='music'){setMusicTip(true);return}if(['about','resume','contact'].includes(id)){openPersonal(id,page);return}setFocus({kind:'department',id});setPage('focus')};
@@ -20,19 +22,19 @@ export default function App(){
  const openProject=(id,from='quick',department=null)=>{if(!byId[id])return;setProject({id,department:department&&byId[id].categories.includes(department)?department:null});setProjectOrigin(from);scrollRef.current=window.scrollY;setPage('project')};
  const openPersonal=(id,from=page)=>{setPerson(id);setPersonOrigin(from);setPage('person')};
  const back=()=>{if(page==='focus')setPage(focus?.kind==='department'?'hub':'room');else if(page==='project')setPage(projectOrigin);else if(page==='person')setPage(personOrigin);else if(page==='map')setPage('hub');else if(page==='quick')setPage(quickOrigin);else if(page==='room'){setRoom(null);setPage('hub')}else setPage('hub')};
- useEffect(()=>{const fn=e=>{if(e.key==='Escape'){if(intro){enter();return}if(page!=='hub')back()}};window.addEventListener('keydown',fn);return()=>window.removeEventListener('keydown',fn)},[intro,page,focus,projectOrigin,quickOrigin,room]);
+ useEffect(()=>{const fn=e=>{if(e.key==='Escape'){if(intro){enter();return}if(page!=='hub')back()}};window.addEventListener('keydown',fn);return()=>window.removeEventListener('keydown',fn)},[intro,page,focus,projectOrigin,quickOrigin,room,personOrigin]);
  useEffect(()=>{if(page!=='project')window.scrollTo?.(0,0);setMusicTip(false)},[page]);
  const currentProject=project&&byId[project.id];
- return <div className="app-root"><div className="portfolio-frame">
- {page==='hub'&&<div className="scene-panel"><OfficeWorld onObject={selectObject}/><button className="pull-cord" onClick={()=>quick('hub','all')} aria-label="Activate Impatient Mode"><span className="cord-line"/><span className="cord-grip">IMPATIENT MODE</span></button><div className="mobile-scene-nav"><button onClick={()=>setPage('map')}>Office map</button><button onClick={()=>quick('hub','all')}>All work</button></div><button className="replay-control" onClick={()=>{setIntroLift(false);setIntro(true)}}><RotateCcw size={14}/> Replay intro</button></div>}
- {page==='room'&&<div className="scene-panel" key={room}><OfficeWorld department={room} onProject={selectProject}/><nav className="room-navbar" aria-label="Department navigation"><button onClick={()=>{setRoom(null);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>quick('room',room)}><Menu size={15}/> All work</button></nav></div>}
+ return <div className="app-root"><div className="portfolio-frame" ref={frameRef} tabIndex={-1} aria-label="Creative portfolio">
+ {page==='hub'&&<div className="scene-panel hub-panel" inert={intro?true:undefined}><OfficeWorld onObject={selectObject}/><nav className="hub-rail" aria-label="Office navigation"><button onClick={()=>setPage('map')}>Office map</button><span className="scene-hint">Select an object to explore</span><button onClick={()=>quick('hub','all')}>All work</button><button aria-label="Replay intro" onClick={()=>{setIntroLift(false);setIntro(true)}}><RotateCcw size={16}/></button></nav></div>}
+ {page==='room'&&<div className="scene-panel" key={room}><OfficeWorld department={room} onProject={selectProject}/><nav className="room-navbar" aria-label="Department navigation"><button onClick={()=>{setRoom(null);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>quick('room',room)}><Menu size={15}/> Room projects</button></nav></div>}
  {page==='map'&&<OfficeMap onClose={()=>setPage('hub')} onChoose={id=>{setRoom(id);setPage('room')}} onQuick={()=>quick('map','all')}/>}
  {page==='focus'&&<Spotlight focus={focus} onBack={back} onExplore={explore}/>}
  {page==='quick'&&<Directory key={quickFilter} initialFilter={quickFilter} onBack={back} onSelect={(id,f)=>openProject(id,'quick',f)} onPerson={id=>openPersonal(id,'quick')}/>}
  {page==='project'&&currentProject&&<ProjectPage key={currentProject.id} project={currentProject} originDepartment={project.department} onBack={back} onOpenRelated={()=>quick('project','all')}/>}
  {page==='person'&&<Personal type={person} onBack={back} onOpen={id=>openPersonal(id,'person')}/>}
  {intro&&<Intro exiting={introLift} onEnter={enter}/>}
- {page==='room'&&!intro&&<button className="floating-record" title="Audio not available in this development build" aria-label="Music controls; soundtrack not yet added" onClick={()=>setMusicTip(v=>!v)}>♫</button>}
- {musicTip&&<div className="music-notice"><span>Music controls are ready for a licensed track. No audio file has been added yet.</span><button aria-label="Dismiss message" onClick={()=>setMusicTip(false)}><X size={15}/></button></div>}
+ 
+ {musicTip&&<div className="music-notice" role="status"><span>Music controls are ready for a licensed track. No audio file has been added yet.</span><button aria-label="Dismiss message" onClick={()=>setMusicTip(false)}><X size={15}/></button></div>}
  </div><div className="below-frame"><span>© Darion Leng · Creative portfolio</span><span>Immersive office <span className="tiny-divider">/</span> Quick navigation</span></div></div>;
 }
