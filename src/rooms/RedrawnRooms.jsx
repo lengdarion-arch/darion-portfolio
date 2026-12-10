@@ -122,6 +122,7 @@ function Research({onProject,Artwork}){
  {[200,520,840].map(x=><g key={x}><path d={'M'+x+' 0V25'} stroke="#aab7a2" strokeWidth="3"/><rect x={x-86} y="22" width="172" height="15" fill="#e2e3c5"/></g>)}
  {[0,1,2].map(i=>{let x=163+i*295;return <g key={i}><path d={'M'+x+' 295V185H'+(x+218)+'V295'} fill="#5a8980" stroke="#9cb8a7" strokeWidth="5"/><path d={'M'+x+' 253H'+(x+218)+'L'+(x+243)+' 295H'+(x-22)+'Z'} fill="#91ad9d"/><rect x={x+37} y="207" width="75" height="60" rx="4" fill="#c0c5a9"/><rect x={x+46} y="213" width="57" height="45" rx="6" fill="#244943"/><path d={'M'+(x+53)+' 248l12 -12l12 5l17 -17'} stroke="#b2c897" strokeWidth="2" fill="none"/><rect x={x+135} y="209" width="58" height="37" fill="#eee5c7" transform={'rotate('+(i%2?2:-4)+' '+(x+160)+' 220)'}/></g>})}
  <path d="M49 487H952L993 579H7Z" fill="#6e9586" stroke="#315a53" strokeWidth="4"/><rect x="7" y="579" width="986" height="46" fill="#385f58"/><path d="M208 579V625M400 579V625M592 579V625M784 579V625" stroke="#2d554f" strokeWidth="5"/>
+ {['instant-noodles','mr-bean'].map((id,i)=>click(id,byId[id].name,onProject,<g transform={'translate('+(334+i*330)+' 255)'}><rect x="-79" y="-34" width="158" height="76" fill={i?'#869b7a':'#c4a15f'} stroke="#e9d4b0" strokeWidth="3"/><rect x="-72" y="-26" width="144" height="58" fill="#e4dec6"/><text y="-1" fontSize="15" fill="#614c37" fontWeight="bold" textAnchor="middle">{i?'MR BEAN':'INSTANT NOODLES'}</text><text y="17" fontSize="10" fill="#5f6b5e" textAnchor="middle">{i?'Brand strategy':'Market research'}</text>{mark(85,-25)}</g>))}
  {ids.map((id,i)=>{let x=149+i*350,depth=1;return click(id,byId[id].name,onProject,<g transform={'translate('+x+' 381)'}>
  <ellipse cy="113" rx="124" ry="12" fill="#173c3c" opacity=".55"/>
  <path d="M-107-75H100V64H-107Z" fill="#d8c7a5" opacity=".2"/>
@@ -131,7 +132,6 @@ function Research({onProject,Artwork}){
  <rect x="-111" y="84" width="219" height="30" fill="#254743"/><text y="103" textAnchor="middle" fontSize="13" fontWeight="bold" fill={ivory}>{id==='handle-with-care'?'KINDNESS MOVEMENT':byId[id].name.toUpperCase()}</text>
  {mark(112,-80)}
  </g>)})}
- {['instant-noodles','mr-bean'].map((id,i)=>click(id,byId[id].name,onProject,<g transform={'translate('+(334+i*330)+' 310)'}><rect x="-79" y="-34" width="158" height="76" fill={i?'#869b7a':'#c4a15f'} stroke="#e9d4b0" strokeWidth="3"/><rect x="-72" y="-26" width="144" height="58" fill="#e4dec6"/><text y="-1" fontSize="15" fill="#614c37" fontWeight="bold" textAnchor="middle">{i?'MR BEAN':'INSTANT NOODLES'}</text><text y="17" fontSize="10" fill="#5f6b5e" textAnchor="middle">{i?'Brand strategy':'Market research'}</text>{mark(85,-25)}</g>))}
  <g transform="translate(92 527) scale(.72)"><rect x="-66" y="-61" width="118" height="84" rx="5" fill="#b6c3aa"/><rect x="-55" y="-51" width="78" height="62" rx="4" fill="#24463d"/><path d="M-43-32H8M-43-18H1M-43-4H15" stroke="#b2c699" strokeWidth="3"/><path d="M-66 23H52L87 50H-98Z" fill="#d9ddc3"/></g>
  </RoomShell>;
 }
