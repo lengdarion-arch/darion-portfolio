@@ -101,3 +101,13 @@
 .gallery-top .eyebrow{letter-spacing:1px}
 @media(max-width:750px){.office-map-view{height:100%;width:100%}.map-top{flex-wrap:wrap;padding:8px;gap:5px}.map-top span{order:-1;width:100%;justify-content:center}.map-bottom{font-size:10px}.map-top button{font-size:10px}.redrawn-office{object-fit:contain}.room-navbar{bottom:8%;}.scene-panel .replay-control{bottom:8%}}
 @media(prefers-reduced-motion:reduce){.r-star,.redrawn-office .flying-blimp,.redrawn-office .vinyl-spin,.redrawn-office .darkroom-lamp,.office-map-view{animation:none!important}.map-tile{transition:none}}
+
+/* Reachable navigation on narrow displays; no extra cover copy. */
+.mobile-scene-nav{display:none}
+.map-bottom{padding-left:68px}
+@media(max-width:750px){
+ .mobile-scene-nav{position:absolute;z-index:14;bottom:16%;left:50%;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
+ .mobile-scene-nav button{border:1px solid #c6b38d;background:#e8dbbc;color:#432e22;padding:9px 12px;font-size:12px;box-shadow:0 3px 9px #14272566}
+ .mobile-scene-nav button:hover{background:#432f25;color:#f0e4c9}
+ .map-bottom{padding-left:64px}
+}
