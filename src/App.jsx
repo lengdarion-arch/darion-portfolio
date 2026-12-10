@@ -21,11 +21,11 @@ export default function App(){
  const openPersonal=(id,from=page)=>{setPerson(id);setPersonOrigin(from);setPage('person')};
  const back=()=>{if(page==='focus')setPage(focus?.kind==='department'?'hub':'room');else if(page==='project')setPage(projectOrigin);else if(page==='person')setPage(personOrigin);else if(page==='map')setPage('hub');else if(page==='quick')setPage(quickOrigin);else if(page==='room'){setRoom(null);setPage('hub')}else setPage('hub')};
  useEffect(()=>{const fn=e=>{if(e.key==='Escape'){if(intro){enter();return}if(page!=='hub')back()}};window.addEventListener('keydown',fn);return()=>window.removeEventListener('keydown',fn)},[intro,page,focus,projectOrigin,quickOrigin,room]);
- useEffect(()=>{if(page!=='project')window.scrollTo?.(0,0)},[page]);
+ useEffect(()=>{if(page!=='project')window.scrollTo?.(0,0);setMusicTip(false)},[page]);
  const currentProject=project&&byId[project.id];
  return <div className="app-root"><div className="portfolio-frame">
  {page==='hub'&&<div className="scene-panel"><OfficeWorld onObject={selectObject}/><button className="pull-cord" onClick={()=>quick('hub','all')} aria-label="Activate Impatient Mode"><span className="cord-line"/><span className="cord-grip">IMPATIENT MODE</span></button><div className="mobile-scene-nav"><button onClick={()=>setPage('map')}>Office map</button><button onClick={()=>quick('hub','all')}>All work</button></div><button className="replay-control" onClick={()=>{setIntroLift(false);setIntro(true)}}><RotateCcw size={14}/> Replay intro</button></div>}
- {page==='room'&&<div className="scene-panel"><OfficeWorld department={room} onProject={selectProject}/><nav className="room-navbar" aria-label="Department navigation"><button onClick={()=>{setRoom(null);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>quick('room',room)}><Menu size={15}/> All work</button></nav></div>}
+ {page==='room'&&<div className="scene-panel" key={room}><OfficeWorld department={room} onProject={selectProject}/><nav className="room-navbar" aria-label="Department navigation"><button onClick={()=>{setRoom(null);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>quick('room',room)}><Menu size={15}/> All work</button></nav></div>}
  {page==='map'&&<OfficeMap onClose={()=>setPage('hub')} onChoose={id=>{setRoom(id);setPage('room')}} onQuick={()=>quick('map','all')}/>}
  {page==='focus'&&<Spotlight focus={focus} onBack={back} onExplore={explore}/>}
  {page==='quick'&&<Directory key={quickFilter} initialFilter={quickFilter} onBack={back} onSelect={(id,f)=>openProject(id,'quick',f)} onPerson={id=>openPersonal(id,'quick')}/>}
