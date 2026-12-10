@@ -1,7 +1,7 @@
 import React from 'react';
 import {byId} from '../data/projects';
 const ivory='#eee2c5';
-const click=(id,name,fn,children)=><g key={id} className="office-object redrawn-target" tabIndex="0" role="button" aria-label={'Open '+name} onClick={()=>fn(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(id)}}><title>{name}</title>{children}</g>;
+const click=(id,name,fn,children)=><g key={id} className="office-object redrawn-target" tabIndex="0" role="button" aria-label={'Open '+name} onClick={()=>fn(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(id)}}}><title>{name}</title>{children}</g>;
 const mark=(x,y)=><g transform={'translate('+x+' '+y+')'} className="marker"><circle r="12" fill="#eadeba" fillOpacity=".14" stroke="#f2e6c7" strokeWidth="1.8"/><circle r="3.5" fill="#f2e6c7"/></g>;
 const plate=(name,x,y,w=180,small=11)=><g transform={'translate('+x+' '+y+')'}><rect x={-w/2} y="-13" width={w} height="26" fill="#243c38" stroke="#ad9975" strokeWidth="1.5"/><text fill={ivory} fontSize={small} fontWeight="bold" textAnchor="middle" letterSpacing=".85" y="4">{name}</text></g>;
 const art=(Artwork,id,x,y,w,h)=><svg x={x} y={y} width={w} height={h} viewBox="0 0 225 145" preserveAspectRatio="xMidYMid slice"><Artwork id={id}/></svg>;
