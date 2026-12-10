@@ -8,6 +8,7 @@ const scenes={
  research:['research-room.webp',[['nintendo','Nintendo',58,301,170,186],['instant-noodles','Instant noodles',231,298,174,188],['mr-bean','Mr Bean',405,298,171,188],['adidas','Adidas',578,296,180,192],['handle-with-care','Handle With Care',761,295,183,194]]],
  video:['video-room.webp',[['business-as-usual','Business as Usual',200,93,253,182],['sp-mad-video','SP MAD Promotional Video',549,96,276,198],['delete-this-memory','Delete This Memory',113,258,400,280],['moving-in-melaka','Moving in Melaka',539,292,364,232]]]
 };
+export const approvedSceneFiles = {hub:'main-office.webp',ux:'ux-room.webp',photo:'photo-room.webp',ad:'advertising-room.webp',research:'research-room.webp',video:'video-room.webp'};
 export default function ApprovedScenes({department,onObject,onProject,fallback}) {
  const [broken,setBroken]=useState(false);
  useEffect(()=>setBroken(false),[department]);
