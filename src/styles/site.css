@@ -111,3 +111,15 @@
  .mobile-scene-nav button:hover{background:#432f25;color:#f0e4c9}
  .map-bottom{padding-left:64px}
 }
+
+/* Dedicated navigation rail: controls never cover room artwork. */
+.scene-panel{display:flex;flex-direction:column;overflow:hidden}
+.scene-panel>.office-svg{flex:1;min-height:0;width:100%;height:auto;overflow:hidden}
+.scene-panel:has(.room-navbar){padding-bottom:54px}
+.room-navbar{position:absolute;inset:auto 0 0;min-height:54px;padding:7px 16px;background:#182e2d;display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;gap:12px;pointer-events:auto;z-index:20}
+.room-navbar button:first-child{grid-column:1;justify-self:start}
+.room-navbar button:last-child{grid-column:3;justify-self:end}
+.floating-record{left:50%;bottom:8px;transform:translateX(-50%);z-index:35}
+.music-notice{left:50%;bottom:60px;transform:translateX(-50%);width:min(320px,90%)}
+.map-bottom{padding:9px 22px}
+@media(max-width:750px){.scene-panel:has(.room-navbar){padding-bottom:64px}.room-navbar{min-height:64px;padding:8px 10px;gap:6px}.room-navbar button{min-height:40px}.floating-record{bottom:13px}.music-notice{bottom:70px}.scene-panel>.office-svg{height:100%;width:100%}}
