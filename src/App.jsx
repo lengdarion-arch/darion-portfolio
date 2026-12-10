@@ -24,7 +24,7 @@ export default function App(){
  const currentProject=project&&byId[project.id];
  return <div className="app-root"><div className="portfolio-frame">
  {page==='hub'&&<div className="scene-panel"><OfficeWorld onObject={selectObject}/><button className="pull-cord" onClick={()=>quick('hub','all')} aria-label="Activate Impatient Mode"><span className="cord-line"/><span className="cord-grip">IMPATIENT MODE</span></button><button className="replay-control" onClick={()=>{setIntroLift(false);setIntro(true)}}><RotateCcw size={14}/> Replay intro</button></div>}
- {page==='room'&&<div className="scene-panel"><OfficeWorld department={room} onProject={selectProject}/><div className={`room-navbar ${room!=='graphic'?'approved-navbar':''}`}><button onClick={()=>{setRoom(null);setPage('hub')}}><ArrowLeft size={15}/> Main office</button>{room==='graphic'&&}<button onClick={()=>quick('room',room)}><Menu size={15}/> Impatient Mode</button></div></div>}
+ {page==='room'&&<div className="scene-panel"><OfficeWorld department={room} onProject={selectProject}/><div className={`room-navbar ${room!=='graphic'?'approved-navbar':''}`}><button onClick={()=>{setRoom(null);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>quick('room',room)}><Menu size={15}/> Impatient Mode</button></div></div>}
  {page==='focus'&&<Spotlight focus={focus} onBack={back} onExplore={explore}/>}
  {page==='quick'&&<Directory key={quickFilter} initialFilter={quickFilter} onBack={back} onSelect={(id,f)=>openProject(id,'quick',f)} onPerson={id=>openPersonal(id,'quick')}/>}
  {page==='project'&&currentProject&&<ProjectPage key={currentProject.id} project={currentProject} originDepartment={project.department} onBack={back} onOpenRelated={()=>quick('project','all')}/>}
