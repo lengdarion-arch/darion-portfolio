@@ -28,12 +28,13 @@ export default function OfficeMap({onClose,onChoose,onQuick}){
     <polygon points={B.join(',')+' '+C.join(',')+' '+C[0]+','+(C[1]+raise)+' '+B[0]+','+(B[1]+raise)} fill="#1b3331"/>
     <polygon points={pts} fill={color} stroke="#ecdcb6" strokeWidth="3" strokeLinejoin="round"/>
     <path d={'M'+(A[0]+11)+' '+(A[1]+9)+'L'+(B[0]-13)+' '+(B[1]-9)} stroke="#f4edd8" opacity=".33" strokeWidth="3"/>
-    <MiniRoom id={id} x={x} y={y}/><g transform={'translate('+center[0]+' '+(center[1]+42)+')'}>
+    <MiniRoom id={id} x={x} y={y}/><g visibility="hidden" transform={'translate('+center[0]+' '+(center[1]+42)+')'}>
      <rect x="-65" y="-10" width="130" height="24" rx="2" fill="#243d39" stroke="#bfae88"/>
      <text textAnchor="middle" y="6" fontSize="12" fontWeight="800" fill="#fbf1d9" paintOrder="stroke" stroke="#203b38" strokeWidth="4">{title}</text>
     </g>
    </g>;
   })}
+  {tiles.map(([id,title,col,row])=>{const [x,y]=iso(col*220+103,40+row*208+175);return <g key={id} pointerEvents="none" transform={'translate('+x+' '+y+')'}><rect x="-65" y="-10" width="130" height="23" rx="2" fill="#243d39" stroke="#bfae88"/><text y="6" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fbf1d9">{title}</text></g>})}
   <path d="M479 517L500 529L521 517L500 505Z" fill="#e6d8b5"/><text x="500" y="554" textAnchor="middle" fill="#e9dfc7" fontSize="11" letterSpacing="2">MAIN OFFICE</text>
   </svg>
   <div className="map-bottom"><span>{chosen?chosen[1]:'Select a department'}</span><span>{chosen?forDepartment(chosen[0]).length+' projects':'Six departments · One portfolio'}</span></div>
