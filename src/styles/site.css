@@ -170,3 +170,12 @@
 @keyframes chart-trace{0%{stroke-dashoffset:70}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:70}}
 .file-drawer{transition:filter .2s}.redrawn-target:hover .file-drawer,.redrawn-target:focus-visible .file-drawer{filter:brightness(1.25) drop-shadow(0 3px 2px #172c29)}
 @media(prefers-reduced-motion:reduce){.sky-drift,.research-chart{animation:none!important}}
+
+.intro-cover .bulb-letters{opacity:1;stroke:#ffe5a4;filter:drop-shadow(0 0 3px #ffc15c) drop-shadow(0 0 8px #ff9d45);animation:marquee-warm 3s ease-in-out infinite}
+@keyframes marquee-warm{0%,100%{stroke-opacity:.95}45%{stroke-opacity:.65}55%{stroke-opacity:1}}
+.drawer-slide{transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+.redrawn-target:hover .drawer-slide,.redrawn-target:focus-visible .drawer-slide{transform:translate(5px,3px)}
+.folder-flap{transform-box:fill-box;transform-origin:bottom;transition:transform .3s}
+.redrawn-target:hover .folder-flap,.redrawn-target:focus-visible .folder-flap{transform:scaleY(.35)}
+.redrawn-office .sky-drift{animation-duration:32s}
+@media(prefers-reduced-motion:reduce){.intro-cover .bulb-letters{animation:none}.drawer-slide,.folder-flap{transition:none}}
