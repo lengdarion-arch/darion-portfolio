@@ -146,3 +146,20 @@
 @keyframes record-orbit{0%{transform:scaleY(.52) rotate(0deg) scaleY(1.923)}100%{transform:scaleY(.52) rotate(360deg) scaleY(1.923)}}
 @media(max-width:750px){.scene-panel.hub-panel{padding-bottom:64px}.hub-rail{min-height:64px;gap:7px;padding:8px 10px}.scene-hint{display:none}.hub-rail button:nth-of-type(2){margin-left:auto}.hub-rail button{min-height:44px}.room-navbar button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.record-orbit{animation:none!important}}
+
+/* Studio atmosphere: motion is contained inside physical surfaces. */
+.crt-noise{opacity:.22;mix-blend-mode:screen;animation:crt-signal 1.7s steps(5,end) infinite}
+@keyframes crt-signal{0%,100%{opacity:.18}25%{opacity:.31}60%{opacity:.12}80%{opacity:.25}}
+.crt-roll{opacity:.13;animation:crt-roll 5s linear infinite}
+@keyframes crt-roll{from{transform:translateY(-15px)}to{transform:translateY(170px)}}
+.equipment-led{animation:equipment-pulse 4s ease-in-out infinite}
+@keyframes equipment-pulse{50%{opacity:.35}}
+.redrawn-office .window-lit{animation:city-window 9s ease-in-out infinite alternate}
+@keyframes city-window{0%,20%{opacity:.18}55%,100%{opacity:.85}}
+.folder-paper{transition:transform .25s ease}
+.redrawn-target:hover .folder-paper,.redrawn-target:focus-visible .folder-paper{transform:translateY(-6px)}
+.redrawn-office .darkroom-lamp{animation:none}
+.redrawn-office .darkroom-lamp ellipse{animation:equipment-pulse 9s ease-in-out infinite}
+.map-tile:hover,.map-tile:focus-visible{filter:brightness(1.1) drop-shadow(0 0 5px #e9dba866)}
+.project-grid{gap:18px}.project-grid>*{min-width:0}.tile-text{line-height:1.4}.case-content{line-height:1.65}
+@media(prefers-reduced-motion:reduce){.crt-noise,.crt-roll,.equipment-led,.window-lit,.darkroom-lamp ellipse{animation:none!important}.folder-paper{transition:none}}
