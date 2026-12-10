@@ -7,7 +7,7 @@ const plate=(name,x,y,w=180,small=11)=><g transform={'translate('+x+' '+y+')'}><
 const art=(Artwork,id,x,y,w,h)=><svg x={x} y={y} width={w} height={h} viewBox="0 0 225 145" preserveAspectRatio="xMidYMid slice"><Artwork id={id}/></svg>;
 const block=(x,y,w,h,color='#334e4e')=><rect x={x} y={y} width={w} height={h} fill={color}/>;
 function D(){return <defs>
- <linearGradient id="phoneEnamel" x2=".3" y2="1"><stop stopColor="#91b49a"/><stop offset=".32" stopColor="#4e806b"/><stop offset=".7" stopColor="#28554a"/><stop offset="1" stopColor="#17362f"/></linearGradient><filter id="contactBlur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="3"/></filter><linearGradient id="glassReflection" x2="1" y2="1"><stop stopColor="#e7e8d5" stopOpacity=".24"/><stop offset=".45" stopColor="#e7e8d5" stopOpacity="0"/><stop offset=".7" stopColor="#e7e8d5" stopOpacity=".09"/><stop offset="1" stopColor="#e7e8d5" stopOpacity="0"/></linearGradient><pattern id="walnutGrain" width="100" height="17" patternUnits="userSpaceOnUse"><path d="M0 3Q25 0 50 4T100 3M0 10Q30 15 60 10T100 10" fill="none" stroke="#402b22" strokeOpacity=".23" strokeWidth=".8"/></pattern><linearGradient id="metalCase" x2="1" y2=".4"><stop stopColor="#aab6a1"/><stop offset=".5" stopColor="#778e80"/><stop offset="1" stopColor="#435e56"/></linearGradient><linearGradient id="rWall" x2="0" y2="1"><stop stopColor="#53776d"/><stop offset="1" stopColor="#375c55"/></linearGradient>
+ <linearGradient id="draftOak" x2=".3" y2="1"><stop stopColor="#d7ae77"/><stop offset=".45" stopColor="#a9784d"/><stop offset="1" stopColor="#65432f"/></linearGradient><linearGradient id="phoneEnamel" x2=".3" y2="1"><stop stopColor="#91b49a"/><stop offset=".32" stopColor="#4e806b"/><stop offset=".7" stopColor="#28554a"/><stop offset="1" stopColor="#17362f"/></linearGradient><filter id="contactBlur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="3"/></filter><linearGradient id="glassReflection" x2="1" y2="1"><stop stopColor="#e7e8d5" stopOpacity=".24"/><stop offset=".45" stopColor="#e7e8d5" stopOpacity="0"/><stop offset=".7" stopColor="#e7e8d5" stopOpacity=".09"/><stop offset="1" stopColor="#e7e8d5" stopOpacity="0"/></linearGradient><pattern id="walnutGrain" width="100" height="17" patternUnits="userSpaceOnUse"><path d="M0 3Q25 0 50 4T100 3M0 10Q30 15 60 10T100 10" fill="none" stroke="#402b22" strokeOpacity=".23" strokeWidth=".8"/></pattern><linearGradient id="metalCase" x2="1" y2=".4"><stop stopColor="#aab6a1"/><stop offset=".5" stopColor="#778e80"/><stop offset="1" stopColor="#435e56"/></linearGradient><linearGradient id="rWall" x2="0" y2="1"><stop stopColor="#53776d"/><stop offset="1" stopColor="#375c55"/></linearGradient>
  <linearGradient id="rWood" x2=".7" y2="1"><stop stopColor="#b5895c"/><stop offset="1" stopColor="#80533c"/></linearGradient>
  <linearGradient id="rDusk" x2="0" y2="1"><stop stopColor="#556077"/><stop offset=".65" stopColor="#938c9c"/><stop offset="1" stopColor="#bd978d"/></linearGradient>
  <linearGradient id="rSunset" x2="0" y2="1"><stop stopColor="#66536b"/><stop offset=".48" stopColor="#b67684"/><stop offset="1" stopColor="#e0a37b"/></linearGradient>
@@ -60,10 +60,10 @@ function UX({onProject,Artwork}){
  return <RoomShell wall="#314651" side="#233743" ceiling="#1a2b38" floor="#475453">
  <City x={117} y={82} w={767} h={272} night panes={4}/><Cabinet x={360} y={366} w={280} h={67} drawers={3}/>
  {['pokepals','home-at-hokkien'].map((id,i)=>{const x=i?734:265;return click(id,byId[id].name,onProject,<g>
- <ellipse cx={x} cy="556" rx="170" ry="12" fill="#13272b" opacity=".55"/>
+ <ellipse cx={x} cy="556" rx="170" ry="12" fill="#13272b" opacity=".55" filter="url(#contactBlur)"/><path d={`M${x-164} 553L${x+164} 553`} stroke="#172b2c" strokeWidth="3" opacity=".45"/>
  <path d={'M'+(x-144)+' 431L'+(x-164)+' 553M'+(x+144)+' 431L'+(x+164)+' 553'} stroke="#8a6648" strokeWidth="13"/>
- <path d={'M'+(x-171)+' 245H'+(x+171)+'V439H'+(x-171)+'Z'} fill="#a47d54" stroke="#4b4034" strokeWidth="7"/>
- <rect x={x-157} y="258" width="314" height="165" fill="#ede2c4"/>
+ <path d={'M'+(x-171)+' 245H'+(x+171)+'V439H'+(x-171)+'Z'} fill="url(#draftOak)" stroke="#4b4034" strokeWidth="7"/>
+ <rect x={x-157} y="258" width="314" height="165" fill="#ede2c4"/><path d={`M${x-167} 249H${x+167}M${x-167} 249V430`} stroke="#f0c68a" strokeWidth="2" fill="none"/><path d={`M${x-145} 439L${x-120} 490H${x+120}L${x+145} 439`} stroke="#8b6649" strokeWidth="7" fill="none"/>
  {art(Artwork,id,x-142,268,284,145)}
  <path d={'M'+(x-165)+' 429H'+(x+165)} stroke="#c1a777" strokeWidth="9"/>
  <path d={'M'+(x-145)+' 439H'+(x+145)} stroke="#6f5037" strokeWidth="7"/>
@@ -72,7 +72,7 @@ function UX({onProject,Artwork}){
  <path d={'M'+(x-176)+' 216H'+(x-112)+'L'+(x-60)+' 275H'+(x-228)+'Z'} fill="url(#rSpot)" opacity=".42" className="lamp-glow"/>
  {plate(byId[id].name.toUpperCase(),x,448,174,13)}{mark(x+174,266)}
  </g>)})}
- <ellipse cx="500" cy="537" rx="35" ry="10" fill="#b18d65"/><path d="M477 543L467 590M523 543L533 590" stroke="#6f5945" strokeWidth="10"/>
+ <ellipse cx="500" cy="591" rx="43" ry="8" fill="#162b2b" opacity=".5" filter="url(#contactBlur)"/><path d="M477 543L467 590M523 543L533 590M470 570H530" stroke="#6f5945" strokeWidth="8"/><ellipse cx="500" cy="539" rx="35" ry="12" fill="#604b37"/><ellipse cx="500" cy="535" rx="35" ry="10" fill="url(#draftOak)"/>
  </RoomShell>;
 }
 function Photo({onProject,Artwork}){
@@ -89,7 +89,7 @@ function Photo({onProject,Artwork}){
   <text x={x+89} y="402" textAnchor="middle" fontSize="12" fill="#483b35" letterSpacing="1.5" fontWeight="800">{['PRODUCT','PORTRAIT','ARCHITECTURE','TRAVEL'][i]}</text>
   {mark(x+169,210)}
  </g>)})}
- <rect x="0" y="486" width="1000" height="139" fill="#41363b"/>{[120,360,600,840].map(x=><g key={x}><path d={`M${x} 545V625`} stroke="#29252d" strokeWidth="3"/><path d={`M${x+40} 568h55`} stroke="#a88d79" strokeWidth="4"/></g>)}<path d="M0 469H1000V488H0Z" fill="#b99b8f"/>
+ <rect x="0" y="486" width="1000" height="139" fill="#41363b"/><rect x="0" y="486" width="1000" height="139" fill="url(#walnutGrain)" opacity=".6"/>{[120,360,600,840].map(x=><g key={x}><path d={`M${x} 545V625`} stroke="#29252d" strokeWidth="3"/><path d={`M${x+40} 568h55`} stroke="#a88d79" strokeWidth="4"/></g>)}<path d="M0 469H1000V488H0Z" fill="#b99b8f"/>
  {[130,386,645].map(x=><g key={x}><path d={'M'+(x-40)+' 474H'+(x+184)+'L'+(x+206)+' 486H'+(x-58)+'Z'} fill="#29252d"/><path d={'M'+(x-19)+' 477H'+(x+165)+'L'+(x+178)+' 483H'+(x-29)+'Z'} fill="#6e4c52"/></g>)}
  <g transform="translate(0 95)"><path d="M925 451V378M893 451H957" stroke="#272c2e" strokeWidth="9"/><rect x="895" y="350" width="58" height="32" fill="#70665b"/></g>
  </RoomShell>;
@@ -97,10 +97,10 @@ function Photo({onProject,Artwork}){
 function Ads({onProject,Artwork}){
  const ids=['adidas','grabfood','handle-with-care'];
  return <RoomShell wall="#81586a" side="#6b455c" ceiling="#3d3047" floor="#796071">
- <g clipPath="url(#rAdWindow)"><City x={130} y={80} w={740} h={388} sunset panes={5}/><g className="flying-blimp"><use href="#rBlimp"/></g></g>
+ <g clipPath="url(#rAdWindow)"><City x={130} y={80} w={740} h={333} sunset panes={5}/><g className="flying-blimp"><use href="#rBlimp"/></g></g>
  <defs><g id="rBlimp"><g transform="translate(0 175) scale(1.2)"><path d="M-46-5L-72-17H-82L-68 0L-82 17H-72L-46 5Z" fill="#624057"/><ellipse rx="71" ry="21" fill="#dcb082"/><path d="M-69 8Q0 28 69 8" stroke="#ac7469" strokeWidth="5" fill="none"/><path d="M-17 20H17V29H-17Z" fill="#715248"/></g></g></defs>
  {lamp(500,44,'#d3a467')}
- {[23,895].map((x,i)=><g key={x}><rect x={x} y="135" width="85" height="171" fill="#6a425b" stroke="#d2ac83" strokeWidth="7"/><rect x={x+9} y="145" width="66" height="150" fill="#f0d9b2"/><circle cx={x+47} cy="194" r="26" fill="#d5ab6b"/><path d={'M'+(x+13)+' 272L'+(x+45)+' 224L'+(x+79)+' 277'} fill="#bd8165"/></g>)}
+ {[23,895].map((x,i)=><g key={x} transform={i?"matrix(.85 -.62 0 1 134 566)":"matrix(.85 .62 0 1 4 -20)"}><rect x={x+3} y="138" width="85" height="171" fill="#382b38" opacity=".5"/><rect x={x} y="135" width="85" height="171" fill="#6a425b" stroke="#d2ac83" strokeWidth="7"/><rect x={x+9} y="145" width="66" height="150" fill="#f0d9b2"/><circle cx={x+47} cy="194" r="26" fill="#d5ab6b"/><path d={'M'+(x+13)+' 272L'+(x+45)+' 224L'+(x+79)+' 277'} fill="#bd8165"/></g>)}
  {ids.map((id,i)=>{const x=163+i*234;return click(id,byId[id].name,onProject,<g><ellipse cx={x+106} cy="475" rx="100" ry="9" fill="#372e37" opacity=".49"/>
  <rect x={x-8} y="271" width="222" height="157" fill="#d2ad79" stroke="#6e4b42" strokeWidth="6"/>
  {art(Artwork,id,x,279,205,139)}
