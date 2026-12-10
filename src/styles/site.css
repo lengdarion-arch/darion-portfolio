@@ -163,3 +163,10 @@
 .map-tile:hover,.map-tile:focus-visible{filter:brightness(1.1) drop-shadow(0 0 5px #e9dba866)}
 .project-grid{gap:18px}.project-grid>*{min-width:0}.tile-text{line-height:1.4}.case-content{line-height:1.65}
 @media(prefers-reduced-motion:reduce){.crt-noise,.crt-roll,.equipment-led,.window-lit,.darkroom-lamp ellipse{animation:none!important}.folder-paper{transition:none}}
+
+.sky-drift{animation:sky-drift 48s linear infinite alternate}
+@keyframes sky-drift{from{transform:translateX(-110px)}to{transform:translateX(110px)}}
+.research-chart{stroke-dasharray:70;animation:chart-trace 8s ease-in-out infinite}
+@keyframes chart-trace{0%{stroke-dashoffset:70}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:70}}
+.file-drawer{transition:filter .2s}.redrawn-target:hover .file-drawer,.redrawn-target:focus-visible .file-drawer{filter:brightness(1.25) drop-shadow(0 3px 2px #172c29)}
+@media(prefers-reduced-motion:reduce){.sky-drift,.research-chart{animation:none!important}}
