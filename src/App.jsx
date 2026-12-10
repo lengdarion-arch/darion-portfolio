@@ -25,14 +25,14 @@ export default function App(){
  const currentProject=project&&byId[project.id];
  return <div className="app-root"><div className="portfolio-frame">
  {page==='hub'&&<div className="scene-panel"><OfficeWorld onObject={selectObject}/><button className="pull-cord" onClick={()=>quick('hub','all')} aria-label="Activate Impatient Mode"><span className="cord-line"/><span className="cord-grip">IMPATIENT MODE</span></button><div className="mobile-scene-nav"><button onClick={()=>setPage('map')}>Office map</button><button onClick={()=>quick('hub','all')}>All work</button></div><button className="replay-control" onClick={()=>{setIntroLift(false);setIntro(true)}}><RotateCcw size={14}/> Replay intro</button></div>}
- {page==='room'&&<div className="scene-panel"><OfficeWorld department={room} onProject={selectProject}/><div className="room-navbar"><button onClick={()=>{setRoom(null);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>quick('room',room)}><Menu size={15}/> All work</button></div></div>}
+ {page==='room'&&<div className="scene-panel"><OfficeWorld department={room} onProject={selectProject}/><nav className="room-navbar" aria-label="Department navigation"><button onClick={()=>{setRoom(null);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>quick('room',room)}><Menu size={15}/> All work</button></nav></div>}
  {page==='map'&&<OfficeMap onClose={()=>setPage('hub')} onChoose={id=>{setRoom(id);setPage('room')}} onQuick={()=>quick('map','all')}/>}
  {page==='focus'&&<Spotlight focus={focus} onBack={back} onExplore={explore}/>}
  {page==='quick'&&<Directory key={quickFilter} initialFilter={quickFilter} onBack={back} onSelect={(id,f)=>openProject(id,'quick',f)} onPerson={id=>openPersonal(id,'quick')}/>}
  {page==='project'&&currentProject&&<ProjectPage key={currentProject.id} project={currentProject} originDepartment={project.department} onBack={back} onOpenRelated={()=>quick('project','all')}/>}
  {page==='person'&&<Personal type={person} onBack={back} onOpen={id=>openPersonal(id,'person')}/>}
  {intro&&<Intro exiting={introLift} onEnter={enter}/>}
- {page!=='hub'&&page!=='focus'&&!intro&&<button className="floating-record" title="Audio not available in this development build" aria-label="Music controls; soundtrack not yet added" onClick={()=>setMusicTip(v=>!v)}>♫</button>}
+ {page==='room'&&!intro&&<button className="floating-record" title="Audio not available in this development build" aria-label="Music controls; soundtrack not yet added" onClick={()=>setMusicTip(v=>!v)}>♫</button>}
  {musicTip&&<div className="music-notice"><span>Music controls are ready for a licensed track. No audio file has been added yet.</span><button aria-label="Dismiss message" onClick={()=>setMusicTip(false)}><X size={15}/></button></div>}
  </div><div className="below-frame"><span>© Darion Leng · Creative portfolio</span><span>Immersive office <span className="tiny-divider">/</span> Quick navigation</span></div></div>;
 }
