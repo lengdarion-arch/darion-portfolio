@@ -7,7 +7,19 @@ const tiles=[
 const iso=(x,y)=>[400+(x-y)*.86,70+(x+y)*.43];
 const poly=(pts)=>pts.map(([x,y,z=0])=>{const [a,b]=iso(x,y);return a+','+(b-z)}).join(' ');
 function Furniture({x,y,w,d,h,color='#b18b61'}){return <g pointerEvents="none"><polygon points={poly([[x,y],[x+w,y],[x+w,y+d],[x,y+d]])} fill="#182b29" opacity=".35"/><polygon points={poly([[x,y+d],[x+w,y+d],[x+w,y+d,h],[x,y+d,h]])} fill="#6c5140"/><polygon points={poly([[x+w,y],[x+w,y+d],[x+w,y+d,h],[x+w,y,h]])} fill="#493e34"/><polygon points={poly([[x,y,h],[x+w,y,h],[x+w,y+d,h],[x,y+d,h]])} fill={color} stroke="#e2cba1" strokeWidth=".8"/></g>}
-function MiniRoom({id,x,y}){return <g pointerEvents="none"><Furniture x={x+8} y={y+8} w={191} d={8} h={40} color="#c6bca0"/><Furniture x={x+8} y={y+16} w={8} d={145} h={40} color="#a8b4a2"/>{[0,1].map(i=><g key={i}><Furniture x={x+29+i*86} y={y+30} w={69} d={45} h={23}/><Furniture x={x+43+i*86} y={y+39} w={36} d={15} h={id==='video'?51:35} color={id==='photo'?'#503b40':'#324e50'}/><Furniture x={x+48+i*86} y={y+88} w={30} d={28} h={13} color="#738c79"/></g>)}<Furniture x={x+150} y={y+120} w={40} d={44} h={31} color="#9b8060"/>{id==='research'&&<Furniture x={x+105} y={y+24} w={6} d={90} h={38} color="#c0c6ad"/>}{id==='graphic'&&<Furniture x={x+27} y={y+125} w={76} d={32} h={18} color="#e3d2ad"/>}</g>}
+function MiniRoom({id,x,y}){
+ const F=({u,v,w,d,h,color})=><Furniture x={x+u} y={y+v} w={w} d={d} h={h} color={color}/>;
+ const desk=(u,v,w=72)=><><F u={u} v={v} w={w} d={38} h={24}/><F u={u+8} v={v+5} w={w-16} d={20} h={26} color="#d8c9a6"/></>;
+ const chair=(u,v)=><><F u={u} v={v} w={25} d={25} h={12} color="#718a78"/><F u={u} v={v+20} w={25} d={5} h={28} color="#718a78"/></>;
+ return <g pointerEvents="none"><F u={8} v={8} w={191} d={7} h={40} color="#c6bca0"/><F u={8} v={15} w={7} d={145} h={40} color="#a8b4a2"/>
+ {id==='ux'&&<>{desk(27,28,135)}<F u={38} v={34} w={55} d={5} h={47} color="#e4dfc7"/><F u={107} v={34} w={45} d={5} h={43} color="#354e58"/>{chair(72,78)}<F u={125} v={116} w={55} d={36} h={25} color="#b99b73"/></>}
+ {id==='ad'&&<><F u={25} v={18} w={145} d={6} h={57} color="#d6b68b"/>{desk(40,70,120)}{chair(53,117)}{chair(122,117)}<F u={165} v={35} w={20} d={30} h={33} color="#a96c57"/></>}
+ {id==='research'&&<>{desk(24,26,70)}{desk(111,26,70)}<F u={101} v={19} w={6} d={78} h={42} color="#b4bca3"/>{[35,122].map(u=><g key={u}><F u={u} v={31} w={36} d={15} h={42} color="#3d5551"/>{chair(u+7,75)}</g>)}<F u={146} v={115} w={39} d={35} h={55} color="#829a89"/><F u={24} v={125} w={75} d={30} h={24}/></>}
+ {id==='photo'&&<><F u={23} v={25} w={155} d={34} h={26} color="#60464a"/>{[32,80,128].map(u=><F key={u} u={u} v={31} w={34} d={23} h={28} color="#b97568"/>)}<F u={35} v={86} w={28} d={25} h={49} color="#393b3e"/><F u={105} v={112} w={75} d={37} h={24} color="#a38b77"/></>}
+ {id==='graphic'&&<>{desk(25,30,145)}<F u={38} v={35} w={52} d={27} h={35} color="#e6d5af"/><F u={105} v={35} w={47} d={27} h={35} color="#d3a87a"/>{chair(72,78)}<F u={30} v={120} w={145} d={30} h={18} color="#b69a70"/></>}
+ {id==='video'&&<><F u={25} v={23} w={145} d={35} h={26} color="#8c735d"/>{[35,83,131].map(u=><F key={u} u={u} v={28} w={35} d={14} h={48} color="#354c50"/>)}{chair(77,78)}<F u={32} v={120} w={28} d={25} h={48} color="#485351"/><F u={112} v={112} w={66} d={42} h={22} color="#698078"/></>}
+ </g>;
+}
 export default function OfficeMap({onClose,onChoose,onQuick}){
  const [hover,setHover]=useState(null);
  const chosen=tiles.find(t=>t[0]===hover);
