@@ -134,17 +134,18 @@ function Video({onProject,Artwork}){
 }
 function Graphic({onProject,Artwork}){
  const ids=['toastology','wellplayed','moving-in-melaka','kopi-kompanion','connections-that-care','handle-with-care'];
- return <RoomShell wall="#978564" side="#5c5545" ceiling="#4d473a" floor="#776e5c">
- {lamp(300,35)}{lamp(700,35)}
- <rect x="114" y="99" width="772" height="337" fill="#b7a47d" stroke="#6c5b46" strokeWidth="8"/>
- {ids.map((id,i)=>{const x=143+i%3*242,y=124+Math.floor(i/3)*156;return click(id,byId[id].name,onProject,<g>
- <rect x={x-7} y={y-7} width="220" height="124" fill="#e2cfab" stroke="#896f4f" strokeWidth="2"/>
- {art(Artwork,id,x,y,206,110)}
- {plate(byId[id].name,x+102,y+131,212,byId[id].name.length>19?10:12)}
- {mark(x+201,y+6)}
- </g>)})}
- <path d="M200 480H800L891 568H109Z" fill="url(#rWood)" stroke="#664a36" strokeWidth="5"/><rect x="110" y="568" width="780" height="19" fill="#735039"/><path d="M141 587V625M858 587V625" stroke="#674b34" strokeWidth="13"/>
- <g transform="translate(410 524)"><path d="M-92-28Q-46-41 0-23Q46-41 92-28L84 38Q42 25 0 44Q-42 25-84 38Z" fill="#e8ddc4"/><path d="M0-23V44" stroke="#b39d78" strokeWidth="3"/><circle cx="-36" cy="-3" r="17" fill="#b56a51"/><path d="M20-15H70M20 0H70M20 15H60" stroke="#688777" strokeWidth="4"/></g><g transform="translate(670 520)"><path d="M-55-19H46L63 13H-68Z" fill="#e5d4ac" stroke="#795c42"/><path d="M-46-12H38M-39-4H43M-32 4H49" stroke="#a28e6c" strokeWidth="2"/><path d="M-40 21L40-25" stroke="#a95f42" strokeWidth="5"/></g>
+ return <RoomShell wall="#b19b73" side="#665e4a" ceiling="#484c43" floor="#8b785e">
+ <City x={112} y={85} w={245} h={218} panes={2}/>
+ <path d="M105 303H365V315H105Z" fill="url(#draftOak)"/>
+ <rect x="392" y="87" width="480" height="290" fill="#73684e" stroke="#4e4637" strokeWidth="5"/><rect x="402" y="97" width="460" height="270" fill="#c2ae85"/>
+ {ids.map((id,i)=>{let x=418+i%3*145,y=110+Math.floor(i/3)*126;return click(id,byId[id].name,onProject,<g transform={`translate(${x} ${y})`}><rect x="3" y="4" width="132" height="110" fill="#504332" opacity=".4"/><rect width="132" height="110" fill="#f2dfb7" stroke="#9b8059"/>{art(Artwork,id,6,6,120,81)}<text x="66" y="101" textAnchor="middle" fontSize="8" fill="#40372c">{byId[id].name.slice(0,25)}</text><circle cx="66" cy="3" r="2.5" fill="#a34c36"/></g>)})}
+ <Cabinet x={405} y={388} w={460} h={85} drawers={3}/>
+ <g transform="translate(175 375)"><ellipse cx="60" cy="120" rx="95" ry="12" fill="#302e25" opacity=".45"/><path d="M0 0H155L180 37H-25Z" fill="#54736a" stroke="#354b43" strokeWidth="4"/><path d="M-25 37H180V64H-25Z" fill="#3e554d"/><path d="M-12 64V119M167 64V119" stroke="#443e31" strokeWidth="12"/><path d="M5 0V-65H150V0" fill="#527168" stroke="#354b43" strokeWidth="5"/><rect x="12" y="-54" width="130" height="25" rx="12" fill="#b4b4a0" stroke="#454c44" strokeWidth="3"/><path d="M17-44H137" stroke="#e5d5b4" strokeWidth="3"/><path d="M30-18H122L140 22H13Z" fill="#ead9b7"/><path d="M45-9H110M39 1H115M32 12H120" stroke="#b46a49" strokeWidth="3"/><path d="M150-42H170V-15" stroke="#443e31" strokeWidth="5" fill="none"/><circle cx="170" cy="-12" r="7" fill="#bd8150"/></g>
+ {lamp(620,32,'#c59a57')}
+ <path d="M330 492H765L890 625H210Z" fill="url(#draftOak)" stroke="#503b2e" strokeWidth="5"/><path d="M330 492H765L890 625H210Z" fill="url(#walnutGrain)"/>
+ <g transform="translate(470 553) rotate(-8)"><rect x="-100" y="-36" width="200" height="90" fill="#f0dfbc" stroke="#947b59"/><text x="-85" y="-4" fontSize="27" fontFamily="Georgia" fill="#a64e37">Aa Bb Cc</text><path d="M-85 8H85M-85 17H65M-85 26H78" stroke="#7b7760"/><path d="M-80 40H80" stroke="#436c64" strokeWidth="6"/></g>
+ <g transform="translate(710 555)">{['#b95039','#d9a33f','#426d65','#304c66','#e1d1ac'].map((c,i)=><g key={c} transform={`rotate(${-36+i*18})`}><rect x="-10" y="-62" width="25" height="73" rx="2" fill="#e6d5b4" stroke="#887455"/><rect x="-7" y="-58" width="19" height="48" fill={c}/></g>)}<circle r="4" fill="#77634c"/></g>
+ <path d="M580 610L650 527" stroke="#d3b477" strokeWidth="8"/><path d="M650 527l5-9-9 4Z" fill="#35352e"/>
  </RoomShell>;
 }
 export default function RedrawnRooms({department,onObject,onProject,Artwork,Definitions}){
