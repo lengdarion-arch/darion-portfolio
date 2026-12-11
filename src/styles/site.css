@@ -191,3 +191,5 @@
 .redrawn-office .sky-drift{animation-duration:23s}
 .redrawn-office .window-lit{animation-timing-function:steps(1,end)}
 @media(prefers-reduced-motion:reduce){.hanging-print,.tray-ripple,.redrawn-office .lamp-glow{animation:none!important}}
+
+.intro-cover .impatient-cord{position:absolute;top:0;right:4%;width:70px;height:30%;background:none;border:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:5;transform-origin:top center;animation:cord-idle 5s ease-in-out infinite}.impatient-cord .cord-line{display:block;width:3px;height:75%;background:repeating-linear-gradient(135deg,#e3c9a0 0 2px,#92734c 2px 4px)}.impatient-cord .cord-grip{display:block;width:17px;height:34px;border-radius:8px;background:linear-gradient(90deg,#71502d,#e4c184 40%,#a47b43 75%,#604225);box-shadow:2px 4px 6px #0008}.impatient-label{font-size:10px;color:#e8d7b6;white-space:nowrap;margin-top:9px}.impatient-cord:active{transform:translateY(9px);animation:none}@keyframes cord-idle{0%,100%{rotate:-1deg}50%{rotate:1deg}}@media(prefers-reduced-motion:reduce){.intro-cover .impatient-cord{animation:none}}
