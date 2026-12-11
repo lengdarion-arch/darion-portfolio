@@ -123,22 +123,13 @@ function Research({onProject,Artwork}){
  </RoomShell>;
 }
 function Video({onProject,Artwork}){
- const tvs=[['business-as-usual',295,186,.78],['sp-mad-video',705,186,.78],['delete-this-memory',295,407,.98],['moving-in-melaka',705,407,.98]];
- return <RoomShell wall="#2a4a4a" side="#1c3538" ceiling="#1d3234" floor="#4b5752">
- <rect x="80" y="102" width="840" height="421" fill="#1d393b"/><path d="M80 106H920V135H80Z" fill="#9e734d"/><path d="M112 271H888V286H112Z" fill="#ad8962"/><path d="M126 286V302M874 286V302" stroke="#6c513d" strokeWidth="8"/><path d="M60 512H940V558H60Z" fill="#a47b53"/><path d="M80 558V600M920 558V600" stroke="#704c38" strokeWidth="12"/>
- {lamp(268,35)}{lamp(740,35)}
- {tvs.map(([id,x,y,s])=>click(id,byId[id].name,onProject,<g transform={'translate('+x+' '+y+') scale('+s+')'}>
- <ellipse cy="108" rx="160" ry="5" fill="#152c2d" opacity=".72"/>
- <rect x="-174" y="-108" width="348" height="211" rx="19" fill={id==='business-as-usual'?'#727c72':id==='moving-in-melaka'?'#d2c7aa':'#916548'} stroke="#4d4438" strokeWidth="6"/>
- <rect x="-163" y="-97" width="272" height="182" rx="29" fill="#243b39" stroke="#d5d0af" strokeWidth="6"/>
- {art(Artwork,id,-153,-86,252,158)}
- <svg x="-153" y="-86" width="252" height="158" viewBox="0 0 252 158" overflow="hidden" pointerEvents="none"><rect width="252" height="158" filter="url(#rNoise)" className="crt-noise"/><rect width="252" height="158" fill="url(#rScan)"/><rect width="252" height="12" fill="#d8ead5" className="crt-roll"/></svg><circle cx="155" cy="84" r="3" fill="#e7a96b" className="equipment-led"/>
- <path d="M-149-56L94-80V-52L-149 5Z" fill="#dce3d0" opacity=".1"/>
- <circle cx="140" cy="-52" r="16" fill="#d0c5a9" stroke="#514a3d" strokeWidth="4"/><circle cx="140" cy="2" r="11" fill="#c8c0a8"/>
- {[36,51,66].map(n=><path key={n} d={'M116 '+n+'H162'} stroke="#483f35" strokeWidth="5"/>)}
- 
- {mark(170,-92)}
- </g>))}
+ const tvs=[['business-as-usual',280,210],['sp-mad-video',720,210],['delete-this-memory',280,422],['moving-in-melaka',720,422]];
+ return <RoomShell wall="#304747" side="#1b3037" ceiling="#18292e" floor="#615849">
+ <defs><linearGradient id="tvWalnut" x2=".3" y2="1"><stop stopColor="#c39a66"/><stop offset=".4" stopColor="#8d5e3e"/><stop offset="1" stopColor="#483328"/></linearGradient><radialGradient id="tvGlass"><stop stopColor="#a7c7b8" stopOpacity=".13"/><stop offset=".8" stopColor="#193a3c" stopOpacity=".12"/><stop offset="1" stopColor="#101e23" stopOpacity=".8"/></radialGradient></defs>
+ <rect x="114" y="83" width="772" height="415" fill="#192f32" stroke="#9c805c" strokeWidth="5"/>{Array.from({length:35},(_,i)=><path key={i} d={`M${120+i*22} 87V494`} stroke="#688078" strokeOpacity=".17" strokeWidth="3"/>)}{lamp(280,23,'#bd945e')}{lamp(720,23,'#bd945e')}
+ {[298,510].map(y=><g key={y}><path d={`M120 ${y-12}H880L902 ${y}H98Z`} fill="url(#draftOak)"/><path d={`M98 ${y}H902V${y+13}H98Z`} fill="#61412e"/><path d={`M130 ${y+13}v22l30-22M840 ${y+13}v22l30-22`} fill="#44382d"/></g>)}
+ {tvs.map(([id,x,y],i)=>click(id,byId[id].name,onProject,<g transform={`translate(${x} ${y})`}><ellipse cy="85" rx="154" ry="9" fill="#101f24" opacity=".7"/><path d="M-155-75L-137-89H155L174-75V71L155 84H-155Z" fill="#49382d"/><rect x="-155" y="-75" width="310" height="159" rx="15" fill="url(#tvWalnut)" stroke="#49382d" strokeWidth="4"/><rect x="-155" y="-75" width="310" height="159" rx="15" fill="url(#walnutGrain)"/><path d="M-35-76L-55-113M-35-76L-7-118" stroke="#b9b5a2" strokeWidth="3"/><circle cx="-55" cy="-113" r="3" fill="#c8c3a9"/><circle cx="-7" cy="-118" r="3" fill="#c8c3a9"/><rect x="-145" y="-65" width="229" height="139" rx="21" fill="#a8a38d" stroke="#4c4c42" strokeWidth="3"/><svg x="-136" y="-56" width="211" height="121" viewBox="0 0 211 121" overflow="hidden"><defs><clipPath id={`screen-${i}`}><rect width="211" height="121" rx="16"/></clipPath></defs><g clipPath={`url(#screen-${i})`}>{art(Artwork,id,0,0,211,121)}<rect width="211" height="121" fill="url(#tvGlass)"/><rect width="211" height="121" filter="url(#rNoise)" className="crt-noise"/><rect width="211" height="121" fill="url(#rScan)"/><rect width="211" height="10" fill="#d8ead5" className="crt-roll"/></g></svg><circle cx="119" cy="-36" r="17" fill="#bdb29a" stroke="#4b4238" strokeWidth="4"/><path d="M119-49V-37" stroke="#564d40" strokeWidth="3"/><circle cx="119" cy="2" r="10" fill="#bdb29a"/>{Array.from({length:6},(_,j)=><path key={j} d={`M97 ${25+j*6}H141`} stroke="#3d332b" strokeWidth="2"/>)}<circle cx="145" cy="72" r="3" fill="#f4a65d" className="equipment-led"/>{mark(145,-64)}</g>))}
+ <path d="M155 550H845L930 625H70Z" fill="url(#draftOak)" stroke="#4b392d" strokeWidth="4"/><path d="M155 550H845L930 625H70Z" fill="url(#walnutGrain)"/><g transform="translate(480 581)"><path d="M-170-20H170L190 32H-190Z" fill="#344346" stroke="#9a9984" strokeWidth="3"/>{Array.from({length:12},(_,i)=><g key={i} transform={`translate(${-150+i*27} 0)`}><path d="M0-12V24" stroke="#1c282b" strokeWidth="5"/><rect x="-6" y={i%3*7-8} width="12" height="8" fill="#b8b49d"/><rect x="-4" y="-16" width="8" height="4" fill="#b9d89b" className="equipment-led" style={{animationDelay:`-${i*.3}s`}}/></g>)}</g>
  </RoomShell>;
 }
 function Graphic({onProject,Artwork}){
