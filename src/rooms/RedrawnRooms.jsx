@@ -82,42 +82,30 @@ function UX({onProject,Artwork}){
 }
 function Photo({onProject,Artwork}){
  const ids=['product-photography','portrait-photography','architecture-photography','moving-in-melaka'];
- return <RoomShell wall="#5e383e" side="#29252d" ceiling="#211f26" floor="#55464b">
- <g className="darkroom-lamp">{lamp(500,70,'#61323b')}<ellipse cx="500" cy="95" rx="47" ry="10" fill="#ec6551"/><path d="M452 94H548L768 462H232Z" fill="url(#rRed)"/></g>
- <rect x="111" y="114" width="109" height="77" fill="#282e33" stroke="#9e8580" strokeWidth="4"/>{[124,137,150,163,176].map(y=><path key={y} d={'M123 '+y+'H208'} stroke="#8b6563" strokeWidth="4"/>)}
- <circle cx="846" cy="150" r="36" fill="#ded5bc" stroke="#393539" strokeWidth="9"/><path d="M846 127V150L865 160" stroke="#5c4d4a" strokeWidth="3" fill="none"/>
- <path d="M111 192Q500 224 889 190" stroke="#d2b08f" strokeWidth="3" fill="none"/>
- {ids.map((id,i)=>{const x=119+i*195,rot=i%2?1.5:-1.5;return click(id,byId[id].name,onProject,<g transform={'rotate('+rot+' '+(x+88)+' 293)'}>
-  <rect x={x-5} y="192" width="178" height="228" fill="#e9dec8" stroke="#4b353a" strokeWidth="2"/>
-  {art(Artwork,id,x+9,207,162,165)}
-  <rect x={x+67} y="180" width="13" height="23" fill="#a99881"/>
-  <text x={x+89} y="402" textAnchor="middle" fontSize="12" fill="#483b35" letterSpacing="1.5" fontWeight="800">{['PRODUCT','PORTRAIT','ARCHITECTURE','TRAVEL'][i]}</text>
-  {mark(x+169,210)}
- </g>)})}
- <rect x="0" y="486" width="1000" height="139" fill="#41363b"/><rect x="0" y="486" width="1000" height="139" fill="url(#walnutGrain)" opacity=".6"/>{[120,360,600,840].map(x=><g key={x}><path d={`M${x} 545V625`} stroke="#29252d" strokeWidth="3"/><path d={`M${x+40} 568h55`} stroke="#a88d79" strokeWidth="4"/></g>)}<path d="M0 469H1000V488H0Z" fill="#b99b8f"/>
- {[130,386,645].map(x=><g key={x}><path d={'M'+(x-40)+' 474H'+(x+184)+'L'+(x+206)+' 486H'+(x-58)+'Z'} fill="#29252d"/><path d={'M'+(x-19)+' 477H'+(x+165)+'L'+(x+178)+' 483H'+(x-29)+'Z'} fill="#6e4c52"/></g>)}
- <g transform="translate(0 95)"><path d="M925 451V378M893 451H957" stroke="#272c2e" strokeWidth="9"/><rect x="895" y="350" width="58" height="32" fill="#70665b"/></g>
+ return <RoomShell wall="#54353c" side="#24232d" ceiling="#191c25" floor="#645451">
+ <defs><linearGradient id="darkSteel" x2="0" y2="1"><stop stopColor="#a29a8d"/><stop offset=".35" stopColor="#605e5c"/><stop offset="1" stopColor="#272c31"/></linearGradient><radialGradient id="redPool"><stop stopColor="#f76748" stopOpacity=".52"/><stop offset="1" stopColor="#f76748" stopOpacity="0"/></radialGradient></defs>
+ <ellipse cx="530" cy="280" rx="360" ry="240" fill="url(#redPool)" className="lamp-glow"/>{lamp(535,48,'#73313a')}
+ <rect x="123" y="100" width="748" height="240" fill="#352c32" stroke="#a17c68" strokeWidth="6"/><path d="M128 106H866V335H128Z" fill="url(#shellPlaster)"/>
+ <path d="M143 135Q500 151 851 135" stroke="#c8a88b" strokeWidth="2" fill="none"/>
+ {ids.map((id,i)=>{let x=160+i*176;return click(id,byId[id].name,onProject,<g transform={`translate(${x} 139)`}><g style={{transformOrigin:'70px 0px'}} className="hanging-print"><rect x="3" y="7" width="145" height="179" fill="#1b2026" opacity=".5"/><rect width="145" height="179" fill="#e6d8ba" stroke="#9c806e"/>{art(Artwork,id,8,9,129,136)}<text x="72" y="163" textAnchor="middle" fontSize="10" letterSpacing="1" fill="#4c3733">{['PRODUCT','PORTRAIT','ARCHITECTURE','TRAVEL'][i]}</text><rect x="65" y="-9" width="12" height="23" rx="2" fill="#b59c78"/><path d="M68-6V10" stroke="#e1c69d"/></g></g>)})}
+ <Cabinet x={126} y={380} w={720} h={86} drawers={5} color="#665046"/><path d="M105 369L137 342H845L875 369V383H105Z" fill="url(#darkSteel)" stroke="#322e30" strokeWidth="3"/>
+ <g transform="translate(215 340)"><ellipse cx="0" cy="20" rx="65" ry="9" fill="#211d23" opacity=".7"/><path d="M-55 11H55L69 27H-69Z" fill="#b7a58c" stroke="#494347" strokeWidth="3"/><path d="M35 13V-150" stroke="#222b30" strokeWidth="14"/><path d="M32 13V-150" stroke="#a29d8e" strokeWidth="4"/><path d="M-40-147H36V-95H-40Z" fill="url(#darkSteel)" stroke="#292a30" strokeWidth="4"/><path d="M-34-95H25L15-72H-24Z" fill="#292d31"/><path d="M-24-72H15V-55H-24Z" fill="#76766b" stroke="#272c31" strokeWidth="4"/><ellipse cx="-5" cy="-55" rx="20" ry="5" fill="#e8b183"/><path d="M-25-55H15L45 12H-55Z" fill="url(#rSpot)" opacity=".65"/><circle cx="39" cy="-113" r="9" fill="#b4a18a" stroke="#33343a" strokeWidth="3"/></g>
+ {[400,555,710].map((x,i)=><g key={x} transform={`translate(${x} 354)`}><path d="M-62-12H62L75 12V25H-75V12Z" fill={['#8d6558','#526a65','#857b62'][i]} stroke="#302e31" strokeWidth="3"/><path d="M-55-7H55L64 10H-64Z" fill="#322e36"/><path d="M-49-4H49L56 8H-56Z" fill="#ad8d7d" opacity=".6"/><path className="tray-ripple" d="M-40 2Q0-4 40 2M-30 6Q0 1 30 6" fill="none" stroke="#edb59c" opacity=".5"/></g>)}
+ <path d="M125 532H875L965 625H35Z" fill="url(#draftOak)" stroke="#49362e" strokeWidth="5"/><path d="M125 532H875L965 625H35Z" fill="url(#walnutGrain)"/><g transform="translate(280 570)"><rect x="-60" y="-25" width="120" height="50" rx="8" fill="#282e32" stroke="#a6a095" strokeWidth="3"/><circle r="32" fill="url(#darkSteel)" stroke="#22282c" strokeWidth="5"/><circle r="22" fill="#1a353b" stroke="#6d8a8c" strokeWidth="3"/><circle r="12" fill="#17262e"/><path d="M-13-12Q0-22 14-10" stroke="#c2d4c9" strokeWidth="3" fill="none"/></g><g transform="translate(650 572) rotate(-8)">{Array.from({length:5},(_,i)=><g key={i} transform={`translate(${i*7} ${-i*4})`}><rect x="-72" y="-30" width="144" height="62" fill="#e4d3b4" stroke="#8e7563"/><rect x="-63" y="-23" width="126" height="44" fill="#5a6663"/></g>)}</g>
  </RoomShell>;
 }
 function Ads({onProject,Artwork}){
  const ids=['adidas','grabfood','handle-with-care'];
- return <RoomShell wall="#81586a" side="#6b455c" ceiling="#3d3047" floor="#796071">
- <g clipPath="url(#rAdWindow)"><City x={130} y={80} w={740} h={333} sunset panes={5}/><g className="flying-blimp"><use href="#rBlimp"/></g></g>
- <defs><g id="rBlimp"><g transform="translate(0 175) scale(1.2)"><path d="M-46-5L-72-17H-82L-68 0L-82 17H-72L-46 5Z" fill="#624057"/><ellipse rx="71" ry="21" fill="#dcb082"/><path d="M-69 8Q0 28 69 8" stroke="#ac7469" strokeWidth="5" fill="none"/><path d="M-17 20H17V29H-17Z" fill="#715248"/></g></g></defs>
- {lamp(500,44,'#d3a467')}
- {[23,895].map((x,i)=><g key={x} transform={i?"matrix(.85 -.62 0 1 134 566)":"matrix(.85 .62 0 1 4 -20)"}><rect x={x+3} y="138" width="85" height="171" fill="#382b38" opacity=".5"/><rect x={x} y="135" width="85" height="171" fill="#6a425b" stroke="#d2ac83" strokeWidth="7"/><rect x={x+9} y="145" width="66" height="150" fill="#f0d9b2"/><circle cx={x+47} cy="194" r="26" fill="#d5ab6b"/><path d={'M'+(x+13)+' 272L'+(x+45)+' 224L'+(x+79)+' 277'} fill="#bd8165"/></g>)}
- {ids.map((id,i)=>{const x=163+i*234;return click(id,byId[id].name,onProject,<g><ellipse cx={x+106} cy="475" rx="100" ry="9" fill="#372e37" opacity=".49"/>
- <rect x={x-8} y="271" width="222" height="157" fill="#d2ad79" stroke="#6e4b42" strokeWidth="6"/>
- {art(Artwork,id,x,279,205,139)}
- <path d={'M'+(x+20)+' 429V474M'+(x+188)+' 429V474'} stroke="#a28054" strokeWidth="9"/>
- <rect x={x-3} y="434" width="212" height="28" fill="#e8d9b6"/>
- <text x={x+103} y="452" fontSize="12" fontWeight="800" fill="#5e4033" letterSpacing="1" textAnchor="middle">{id==='handle-with-care'?'KINDNESS MOVEMENT':byId[id].name.toUpperCase()}</text>
- {mark(x+104,476)}
- </g>)})}
- <Cabinet x={30} y={430} w={105} h={76} drawers={2}/>
- {[214,745].map(x=><g key={x} transform="translate(0 26)"><path d={'M'+x+' 566Q'+(x+12)+' 507 '+(x+67)+' 515Q'+(x+110)+' 530 '+(x+101)+' 581'} fill="#c88d57" stroke="#7b4c48" strokeWidth="8"/></g>)}
- <path d="M145 590Q500 530 855 590L969 625H31Z" fill="url(#rWood)" stroke="#ebba81" strokeWidth="4"/><g transform="translate(450 590)"><ellipse rx="28" ry="7" fill="#e0c7a0"/><path d="M-16-22H16L12 4H-12Z" fill="#f0ddbc"/><ellipse cy="-22" rx="16" ry="5" fill="#735038"/><path className="steam" d="M0-30Q-10-41 0-51" stroke="#ffedc9" strokeWidth="2" fill="none"/></g>
- <rect x="568" y="575" width="90" height="36" fill="#e9d5b7" transform="rotate(6 568 575)"/>
+ return <RoomShell wall="#73505b" side="#493745" ceiling="#302637" floor="#776052">
+ <City x={410} y={85} w={460} h={245} sunset panes={4}/>
+ <path d="M401 330H880V344H401Z" fill="url(#draftOak)" stroke="#503a32" strokeWidth="2"/>
+ <g transform="translate(0 0)"><rect x="125" y="100" width="253" height="222" fill="#48343d" stroke="#c49a6a" strokeWidth="5"/><rect x="137" y="112" width="229" height="198" fill="#b69c7b"/>{Array.from({length:7},(_,i)=><g key={i} transform={`translate(${145+i%3*71} ${122+Math.floor(i/3)*61}) rotate(${i%2?3:-3})`}><rect width="63" height="51" fill={['#e8d5ac','#c48462','#72928a'][i%3]} stroke="#806a55"/><path d="M7 12H53M7 18H43M7 39H50" stroke="#5d5147" opacity=".6"/><circle cx="30" cy="29" r="8" fill="#a85f4d"/><circle cx="31" cy="3" r="2" fill="#bd754b"/></g>)}</g>
+ {lamp(490,28,'#d3a467')}
+ <Cabinet x={126} y={357} w={245} h={91} drawers={3}/>
+ <g transform="translate(0 0)"><path d="M407 365H856L884 410H379Z" fill="url(#draftOak)" stroke="#513b30" strokeWidth="3"/><path d="M407 365H856L884 410H379Z" fill="url(#walnutGrain)"/><path d="M379 410H884V425H379Z" fill="#664431"/><path d="M395 425V482M868 425V482" stroke="#513b30" strokeWidth="10"/></g>
+ {ids.map((id,i)=>{let x=410+i*149;return click(id,byId[id].name,onProject,<g transform={`translate(${x} 269)`}><path d="M10 98L3 136M128 98L139 136" stroke="#684e37" strokeWidth="7"/><path d="M0 0H137V101H0Z" fill="url(#draftOak)" stroke="#553e31" strokeWidth="4"/>{art(Artwork,id,6,6,125,80)}<rect x="6" y="86" width="125" height="13" fill="#e6d5b3"/><text x="68" y="95" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#48392f">{['ADIDAS','GRABFOOD','KINDNESS'][i]}</text></g>)})}
+ <ellipse cx="490" cy="600" rx="395" ry="28" fill="#29272b" opacity=".5" filter="url(#contactBlur)"/><path d="M120 555Q490 475 860 555L925 625H55Z" fill="url(#draftOak)" stroke="#52382e" strokeWidth="5"/><path d="M120 555Q490 475 860 555L925 625H55Z" fill="url(#walnutGrain)"/><path d="M120 555Q490 475 860 555" fill="none" stroke="#e0b47e" strokeWidth="3"/>
+ <g transform="translate(330 555) rotate(-8)"><rect x="-75" y="-22" width="150" height="60" fill="#d8c6a5" stroke="#80644b"/><path d="M-65-12H65M-65-5H25M-65 26H65" stroke="#7e7968"/><rect x="-60" y="2" width="35" height="18" fill="#b66c55"/><rect x="-18" y="2" width="35" height="18" fill="#657f78"/></g><g transform="translate(625 550)"><ellipse rx="30" ry="9" fill="#d7c4a5"/><path d="M-18-28H18L13 4H-13Z" fill="#e8d8b8"/><ellipse cy="-28" rx="18" ry="6" fill="#6b4936"/><path d="M18-22q24-3 13 15q-5 5-17 3" stroke="#e8d8b8" strokeWidth="5" fill="none"/><path className="steam" d="M0-36Q-13-49 0-63" stroke="#ffedc9" strokeWidth="2" fill="none"/></g>
  </RoomShell>;
 }
 function Research({onProject,Artwork}){
