@@ -179,3 +179,15 @@
 .redrawn-target:hover .folder-flap,.redrawn-target:focus-visible .folder-flap{transform:scaleY(.35)}
 .redrawn-office .sky-drift{animation-duration:32s}
 @media(prefers-reduced-motion:reduce){.intro-cover .bulb-letters{animation:none}.drawer-slide,.folder-flap{transition:none}}
+
+/* Ambient motion, anchored to physical objects. */
+.hanging-print{animation:print-sway 6s ease-in-out infinite alternate}
+.redrawn-target:nth-of-type(2n) .hanging-print{animation-delay:-2.7s}
+@keyframes print-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.tray-ripple{animation:liquid-shimmer 3.8s ease-in-out infinite alternate}
+@keyframes liquid-shimmer{from{opacity:.18;transform:translateX(-3px)}to{opacity:.8;transform:translateX(3px)}}
+.redrawn-office .lamp-glow{animation:room-light-breathe 11s ease-in-out infinite}
+@keyframes room-light-breathe{0%,100%{opacity:.68}50%{opacity:1}}
+.redrawn-office .sky-drift{animation-duration:23s}
+.redrawn-office .window-lit{animation-timing-function:steps(1,end)}
+@media(prefers-reduced-motion:reduce){.hanging-print,.tray-ripple,.redrawn-office .lamp-glow{animation:none!important}}
