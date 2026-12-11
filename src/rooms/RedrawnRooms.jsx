@@ -62,14 +62,14 @@ function Hub({onObject}){
  </RoomShell>;
 }
 function UX({onProject,Artwork}){
- return <RoomShell wall="#314651" side="#233743" ceiling="#1a2b38" floor="#475453">
- <City x={117} y={82} w={767} h={272} night panes={4}/><Cabinet x={360} y={366} w={280} h={67} drawers={3}/>
+ return <RoomShell wall="#316b70" side="#23454c" ceiling="#243b40" floor="#94704f">
+ <City x={117} y={82} w={767} h={272} night panes={4}/><g opacity=".8">{Array.from({length:9},(_,i)=><path key={i} d={`M117 ${95+i*19}H884`} stroke="#b5b9a0" strokeWidth="3"/>)}</g><path d="M117 354H884V366H117Z" fill="#bc8950"/><path d="M120 355L300 355L610 625H410Z" fill="#eeb16a" opacity=".15"/><Cabinet x={360} y={366} w={280} h={67} drawers={3}/>
  {['pokepals','home-at-hokkien'].map((id,i)=>{const x=i?734:265;return click(id,byId[id].name,onProject,<g>
  <ellipse cx={x} cy="556" rx="170" ry="12" fill="#13272b" opacity=".55" filter="url(#contactBlur)"/><path d={`M${x-164} 553L${x+164} 553`} stroke="#172b2c" strokeWidth="3" opacity=".45"/>
  <path d={'M'+(x-144)+' 431L'+(x-164)+' 553M'+(x+144)+' 431L'+(x+164)+' 553'} stroke="#8a6648" strokeWidth="13"/>
  <path d={'M'+(x-171)+' 245H'+(x+171)+'V439H'+(x-171)+'Z'} fill="url(#draftOak)" stroke="#4b4034" strokeWidth="7"/>
- <rect x={x-157} y="258" width="314" height="165" fill="#ede2c4"/><path d={`M${x-167} 249H${x+167}M${x-167} 249V430`} stroke="#f0c68a" strokeWidth="2" fill="none"/><path d={`M${x-145} 439L${x-120} 490H${x+120}L${x+145} 439`} stroke="#8b6649" strokeWidth="7" fill="none"/>
- {art(Artwork,id,x-142,268,284,145)}
+ <path d={`M${x-171} 245l16-12h342l-16 12Z`} fill="#d9aa6b"/><path d={`M${x+171} 245l16-12v194l-16 12Z`} fill="#765037"/><rect x={x-157} y="258" width="314" height="165" fill="#ede2c4"/><path d={`M${x-167} 249H${x+167}M${x-167} 249V430`} stroke="#f0c68a" strokeWidth="2" fill="none"/><path d={`M${x-145} 439L${x-120} 490H${x+120}L${x+145} 439`} stroke="#8b6649" strokeWidth="7" fill="none"/>
+ {art(Artwork,id,x-142,268,284,145)}<path d={`M${x-150} 260H${x+150}L${x+90} 300H${x-150}Z`} fill="#fff0bd" opacity=".13"/><rect x={x-138} y="416" width="78" height="4" rx="2" fill="#bd633e"/><rect x={x+95} y="416" width="38" height="4" rx="2" fill="#427e77"/>
  <path d={'M'+(x-165)+' 429H'+(x+165)} stroke="#c1a777" strokeWidth="9"/>
  <path d={'M'+(x-145)+' 439H'+(x+145)} stroke="#6f5037" strokeWidth="7"/>
  <path d={'M'+(x-157)+' 245V207H'+(x-116)} stroke="#a3b4ac" strokeWidth="6" fill="none"/>
@@ -96,7 +96,7 @@ function Photo({onProject,Artwork}){
 }
 function Ads({onProject,Artwork}){
  const ids=['adidas','grabfood','handle-with-care'];
- return <RoomShell wall="#73505b" side="#493745" ceiling="#302637" floor="#776052">
+ return <RoomShell wall="#a45c46" side="#643d40" ceiling="#393e49" floor="#a37c58">
  <City x={410} y={85} w={460} h={245} sunset panes={4}/>
  <path d="M401 330H880V344H401Z" fill="url(#draftOak)" stroke="#503a32" strokeWidth="2"/>
  <g transform="translate(0 0)"><rect x="125" y="100" width="253" height="222" fill="#48343d" stroke="#c49a6a" strokeWidth="5"/><rect x="137" y="112" width="229" height="198" fill="#b69c7b"/>{Array.from({length:7},(_,i)=><g key={i} transform={`translate(${145+i%3*71} ${122+Math.floor(i/3)*61}) rotate(${i%2?3:-3})`}><rect width="63" height="51" fill={['#e8d5ac','#c48462','#72928a'][i%3]} stroke="#806a55"/><path d="M7 12H53M7 18H43M7 39H50" stroke="#5d5147" opacity=".6"/><circle cx="30" cy="29" r="8" fill="#a85f4d"/><circle cx="31" cy="3" r="2" fill="#bd754b"/></g>)}</g>
@@ -134,7 +134,7 @@ function Video({onProject,Artwork}){
 }
 function Graphic({onProject,Artwork}){
  const ids=['toastology','wellplayed','moving-in-melaka','kopi-kompanion','connections-that-care','handle-with-care'];
- return <RoomShell wall="#b19b73" side="#665e4a" ceiling="#484c43" floor="#8b785e">
+ return <RoomShell wall="#c6a36c" side="#765343" ceiling="#354f4d" floor="#a06e48">
  <City x={112} y={85} w={245} h={218} panes={2}/>
  <path d="M105 303H365V315H105Z" fill="url(#draftOak)"/>
  <rect x="392" y="87" width="480" height="290" fill="#73684e" stroke="#4e4637" strokeWidth="5"/><rect x="402" y="97" width="460" height="270" fill="#c2ae85"/>
