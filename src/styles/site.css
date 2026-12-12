@@ -233,3 +233,5 @@
 .hub-sunwash{animation:hub-sun-breathe 18s ease-in-out infinite alternate}@keyframes hub-sun-breathe{from{opacity:.16}to{opacity:.36}}.spotlight-object svg{max-width:100%;max-height:100%;overflow:visible}@media(prefers-reduced-motion:reduce){.hub-sunwash,.hub-glass-glint,.hub-plant{animation:none}}
 
 .redrawn-target{transition:filter .25s ease}.redrawn-target:hover,.redrawn-target:focus-visible{filter:drop-shadow(0 0 8px #ffda8c) brightness(1.18)}
+
+.hub-night-sky{opacity:0;animation:hub-nightfall 300s linear forwards}.hub-daylight{animation:hub-day-fade 300s linear forwards}.hub-evening-lamp{animation:hub-lamp-rise 300s linear forwards}@keyframes hub-nightfall{0%,12%{opacity:0}100%{opacity:1}}@keyframes hub-day-fade{0%,12%{opacity:1}100%{opacity:.12}}@keyframes hub-lamp-rise{0%{opacity:.3}100%{opacity:1}}@media(prefers-reduced-motion:reduce){.hub-night-sky,.hub-daylight,.hub-evening-lamp{animation:none}}
