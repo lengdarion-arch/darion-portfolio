@@ -247,7 +247,7 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 /* Celestial bodies have non-overlapping visibility windows in the office cycle. */
 .hub-solar-disc{animation:hub-solar-visibility 420s linear infinite}.hub-lunar-disc{opacity:0;animation:hub-lunar-visibility 420s linear infinite}@keyframes hub-solar-visibility{0%,8%,100%{opacity:1}28%,85%{opacity:0}}@keyframes hub-lunar-visibility{0%,30%,78%,100%{opacity:0}42%,62%{opacity:1}}@media(prefers-reduced-motion:reduce){.hub-solar-disc{animation:none;opacity:1}.hub-lunar-disc{animation:none;opacity:0}}
 
-.hub-aircraft{animation:hub-plane-pass 120s linear infinite}.hub-bird-flight{animation:hub-flock-pass 120s linear infinite}@keyframes hub-plane-pass{0%{transform:translate(-60px,95px);opacity:1}34%{transform:translate(800px,60px);opacity:1}35%,100%{transform:translate(800px,60px);opacity:0}}@keyframes hub-flock-pass{0%,39%{transform:translate(-130px,70px);opacity:0}40%{transform:translate(-130px,70px);opacity:1}65%{transform:translate(780px,105px);opacity:1}66%,72%{transform:translate(780px,105px);opacity:0}73%{transform:translate(780px,38px) scale(-.8,.8);opacity:1}96%{transform:translate(-30px,85px) scale(-.8,.8);opacity:1}97%,100%{transform:translate(-130px,70px);opacity:0}}@media(prefers-reduced-motion:reduce){.hub-aircraft,.hub-bird-flight{animation:none;opacity:0}}
+.hub-aircraft{animation:hub-plane-pass 64s linear infinite}.hub-bird-flight{animation:hub-flock-pass 64s linear infinite}@keyframes hub-plane-pass{0%{transform:translate(-60px,95px);opacity:1}34%{transform:translate(800px,60px);opacity:1}35%,100%{transform:translate(800px,60px);opacity:0}}@keyframes hub-flock-pass{0%,39%{transform:translate(-130px,70px);opacity:0}40%{transform:translate(-130px,70px);opacity:1}65%{transform:translate(780px,105px);opacity:1}66%,72%{transform:translate(780px,105px);opacity:0}73%{transform:translate(780px,38px) scale(-.8,.8);opacity:1}96%{transform:translate(-30px,85px) scale(-.8,.8);opacity:1}97%,100%{transform:translate(-130px,70px);opacity:0}}@media(prefers-reduced-motion:reduce){.hub-aircraft,.hub-bird-flight{animation:none;opacity:0}}
 
 .hub-flip-digit{transform-box:fill-box;transform-origin:center;animation:hub-flip .22s ease-out both}@keyframes hub-flip{0%{transform:scaleY(.15);opacity:.65}65%{transform:scaleY(1.04);opacity:1}100%{transform:scaleY(1);opacity:1}}@media(prefers-reduced-motion:reduce){.hub-flip-digit{animation:none}}
 
@@ -282,3 +282,10 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 @keyframes photo-record-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.photo-record-spin{animation:none}}
 @media(max-width:750px){.portfolio-frame{width:calc(100vw - 12px);min-height:0;border-width:3px}.portfolio-frame:not(:has(>.scene-panel)){min-height:calc(100svh - 12px)}.portfolio-frame .hub-rail .scene-hint{display:none}.portfolio-frame .hub-rail{gap:4px}.portfolio-frame .hub-rail button{padding:3px 6px}}
+
+/* Alternating skyline traffic: plane first, flock second. */
+.hub-aircraft{animation:hub-plane-pass 64s linear infinite}
+.hub-bird-flight{animation:hub-flock-pass 64s linear infinite}
+@keyframes hub-plane-pass{0%{transform:translate(-60px,95px);opacity:1}47%{transform:translate(800px,60px);opacity:1}48%,100%{transform:translate(800px,60px);opacity:0}}
+@keyframes hub-flock-pass{0%,49%{transform:translate(800px,70px) scale(-1,1);opacity:0}50%{transform:translate(800px,70px) scale(-1,1);opacity:1}98%{transform:translate(-60px,105px) scale(-1,1);opacity:1}99%,100%{transform:translate(-60px,105px) scale(-1,1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hub-aircraft,.hub-bird-flight{animation:none;opacity:0}}
