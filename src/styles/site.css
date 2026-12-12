@@ -280,3 +280,15 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 /* Outer surround must match the cabinet, not the previous teal page. */
 :root,body{background:#171411}.app-root{background:radial-gradient(ellipse at 50% 25%,#332a22,#151310 80%);padding:12px;box-sizing:border-box}.portfolio-frame{width:min(calc(100vw - 24px),calc(160vh - 38px));border:7px solid #39291f;border-radius:22px;background:#201914;box-shadow:0 0 0 1px #a18b69,0 0 0 3px #1c1814,0 12px 30px #0007,inset 0 0 0 1px #8c7455}.scene-panel{background:#211b17}.room-navbar,.hub-rail{background:linear-gradient(#4b3527,#2b211b)}
 @media(max-width:700px){.app-root{padding:5px}.portfolio-frame{width:calc(100vw - 10px);border-width:4px;border-radius:12px}}
+
+/* Compact CRT cabinet: reserve one control row, never overlay the picture. */
+.app-root{padding:5px;display:grid;place-content:center;min-height:100svh;background:#171411}
+.portfolio-frame:has(.scene-panel){--tv-bezel:48px;width:min(calc(100vw - 12px),calc((100svh - 60px)*1.6));height:auto;min-height:0;aspect-ratio:auto;border:4px solid #513b2b;border-radius:13px;box-sizing:border-box}
+.portfolio-frame:has(.scene-panel) .scene-panel{position:relative;inset:auto;display:flex;flex-direction:column;height:auto;padding:0!important;overflow:hidden;border-radius:9px}
+.portfolio-frame:has(.scene-panel) .scene-panel>.office-svg{display:block;flex:none;width:100%;height:auto;aspect-ratio:1000/625;object-fit:contain;border:0;border-radius:8px 8px 3px 3px;box-shadow:none}
+.room-navbar,.hub-rail{position:relative;inset:auto;flex:none;height:48px;min-height:48px;max-height:48px;box-sizing:border-box;padding:4px 10px!important;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;background:repeating-linear-gradient(2deg,#ffffff03 0 1px,transparent 1px 5px),linear-gradient(#503829,#2c211a);border-top:2px solid #a18a65}
+.room-navbar button,.hub-rail button{flex:none;min-height:32px;height:32px;padding:4px 10px;margin:0;font-size:11px}
+.room-navbar:after{content:none}
+.room-navbar:before{content:"";order:0;flex:0 1 180px;height:28px;background:radial-gradient(circle at 16px 14px,#e1d2ad 0 2px,transparent 3px),radial-gradient(circle at 16px 14px,#665a47 0 8px,#c1a87d 9px 11px,#332b23 12px,transparent 13px),radial-gradient(circle at calc(100% - 16px) 14px,#e1d2ad 0 2px,transparent 3px),radial-gradient(circle at calc(100% - 16px) 14px,#665a47 0 8px,#c1a87d 9px 11px,#332b23 12px,transparent 13px),repeating-linear-gradient(0deg,#191612 0 2px,#80664b 2px 3px);border:1px solid #947957;border-radius:4px;pointer-events:none}
+.room-navbar button:first-child{order:-1}.room-navbar button:last-child{order:1}
+@media(max-width:700px){.portfolio-frame:has(.scene-panel){width:calc(100vw - 10px);border-width:3px}.room-navbar:before{flex-basis:85px}.hub-rail .scene-hint{display:none}.hub-rail{gap:4px}.hub-rail button{padding:4px 6px}}
