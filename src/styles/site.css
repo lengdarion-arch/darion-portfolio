@@ -297,3 +297,9 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 .office-impatient-cord .office-skip-label{position:absolute;top:85px;right:calc(100% + 5px);margin:0;pointer-events:none}
 .impatient-cord:hover .impatient-label,.office-impatient-cord:hover .impatient-label,.office-impatient-cord:focus-visible .impatient-label{background:#51402a;border-color:#ffe1a0;color:#fff3d3}
 @media(max-width:600px){.impatient-label{font-size:9px;padding:4px 5px}.impatient-label small{font-size:9px}.intro-cover .impatient-cord{right:8%}.office-impatient-cord .office-skip-label{top:45px}}
+
+/* Keep CRT texture and marquee detail while reducing repaint work. */
+.hub-crt-static{filter:none;animation-timing-function:steps(1,end);animation-duration:.55s}
+.hub-crt-screen{isolation:isolate;contain:paint}
+.intro-cover .cover-lit .bulb-letters{will-change:auto}
+@media(prefers-reduced-motion:reduce){.hub-crt-static{animation:none}}
