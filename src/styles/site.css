@@ -289,3 +289,11 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 @keyframes hub-plane-pass{0%{transform:translate(-60px,95px);opacity:1}47%{transform:translate(800px,60px);opacity:1}48%,100%{transform:translate(800px,60px);opacity:0}}
 @keyframes hub-flock-pass{0%,49%{transform:translate(800px,70px) scale(-1,1);opacity:0}50%{transform:translate(800px,70px) scale(-1,1);opacity:1}98%{transform:translate(-60px,105px) scale(-1,1);opacity:1}99%,100%{transform:translate(-60px,105px) scale(-1,1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.hub-aircraft,.hub-bird-flight{animation:none;opacity:0}}
+
+/* Readable period-style instruction tags for both skip cords. */
+.impatient-label{display:block;width:max-content;max-width:145px;padding:6px 9px;border:1px solid #c5a36a;border-radius:3px;background:#27221b;color:#ffe4a9;font-size:11px;font-weight:700;letter-spacing:.07em;line-height:1.25;text-align:center;box-shadow:0 2px 5px #0005;white-space:normal}
+.impatient-label small{display:block;margin-top:3px;font-size:10px;font-weight:400;letter-spacing:0;color:#f4e5c8}
+.intro-cover .impatient-cord{right:7%;width:90px}.impatient-cord .cord-grip{width:22px;background:linear-gradient(90deg,#99703c,#ffe1a0 45%,#b98b4e 75%,#79532e)}
+.office-impatient-cord .office-skip-label{position:absolute;top:85px;right:calc(100% + 5px);margin:0;pointer-events:none}
+.impatient-cord:hover .impatient-label,.office-impatient-cord:hover .impatient-label,.office-impatient-cord:focus-visible .impatient-label{background:#51402a;border-color:#ffe1a0;color:#fff3d3}
+@media(max-width:600px){.impatient-label{font-size:9px;padding:4px 5px}.impatient-label small{font-size:9px}.intro-cover .impatient-cord{right:8%}.office-impatient-cord .office-skip-label{top:45px}}
