@@ -235,3 +235,5 @@
 .redrawn-target{transition:filter .25s ease}.redrawn-target:hover,.redrawn-target:focus-visible{filter:drop-shadow(0 0 8px #ffda8c) brightness(1.18)}
 
 .hub-night-sky{opacity:0;animation:hub-nightfall 300s linear forwards}.hub-daylight{animation:hub-day-fade 300s linear forwards}.hub-evening-lamp{animation:hub-lamp-rise 300s linear forwards}@keyframes hub-nightfall{0%,12%{opacity:0}100%{opacity:1}}@keyframes hub-day-fade{0%,12%{opacity:1}100%{opacity:.12}}@keyframes hub-lamp-rise{0%{opacity:.3}100%{opacity:1}}@media(prefers-reduced-motion:reduce){.hub-night-sky,.hub-daylight,.hub-evening-lamp{animation:none}}
+
+.hub-night-sky{animation:hub-cycle-night 600s linear infinite}.hub-daylight{animation:hub-cycle-day 600s linear infinite}.hub-evening-lamp{animation:hub-cycle-lamp 600s linear infinite}@keyframes hub-cycle-night{0%,8%,100%{opacity:0}42%,62%{opacity:1}}@keyframes hub-cycle-day{0%,8%,100%{opacity:1}42%,62%{opacity:.12}}@keyframes hub-cycle-lamp{0%,8%,100%{opacity:.3}42%,62%{opacity:1}}@media(prefers-reduced-motion:reduce){.hub-night-sky,.hub-daylight,.hub-evening-lamp{animation:none}}
