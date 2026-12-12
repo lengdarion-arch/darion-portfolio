@@ -243,3 +243,6 @@
 svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outline:none}svg [role="button"]:focus-visible,svg [role="slider"]:focus-visible,.redrawn-target:focus-visible{outline:none;filter:drop-shadow(0 0 3px #e6bd79)}
 
 .intro-cover .cover-sunset{opacity:.86}.intro-cover.cover-lit .cover-sunset{opacity:1}.cover-clouds.far{animation-duration:32s}.cover-clouds.near{animation-duration:19s}@media(prefers-reduced-motion:reduce){.cover-clouds.far,.cover-clouds.near{animation:none}}
+
+/* Celestial bodies have non-overlapping visibility windows in the office cycle. */
+.hub-solar-disc{animation:hub-solar-visibility 600s linear infinite}.hub-lunar-disc{opacity:0;animation:hub-lunar-visibility 600s linear infinite}@keyframes hub-solar-visibility{0%,8%,100%{opacity:1}28%,85%{opacity:0}}@keyframes hub-lunar-visibility{0%,30%,78%,100%{opacity:0}42%,62%{opacity:1}}@media(prefers-reduced-motion:reduce){.hub-solar-disc{animation:none;opacity:1}.hub-lunar-disc{animation:none;opacity:0}}
