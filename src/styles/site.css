@@ -254,3 +254,13 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 .hub-flip-digit{animation-duration:.35s;animation-timing-function:ease-in-out}
 
 .hub-window-occupancy{animation-name:hub-window-occupancy;animation-iteration-count:infinite;animation-timing-function:linear}@keyframes hub-window-occupancy{0%,29%{opacity:.18}30%,69%{opacity:.88}70%,100%{opacity:.18}}@media(prefers-reduced-motion:reduce){.hub-window-occupancy{animation:none;opacity:.4}}
+
+/* Keep cover artwork intact; animate opacity rather than the glow filter. */
+@keyframes cover-ignite-lightweight{0%{opacity:.28}12%{opacity:.85}20%{opacity:.42}45%,100%{opacity:1}}
+.intro-cover.cover-lit .bulb-letters{stroke:#ffe5a4;filter:drop-shadow(0 0 4px #ffc15c) drop-shadow(0 0 12px #ff9d45);transition:opacity .65s;animation:cover-ignite-lightweight 1.1s .25s both}
+.intro-cover.cover-lit.exiting .bulb-letters{animation:none}
+.hub-crt-static{animation-duration:.36s}
+.hub-crt-band{top:-12px;animation-name:hub-band-transform}
+@keyframes hub-band-transform{from{transform:translateY(0)}to{transform:translateY(var(--hub-scan-distance,100px))}}
+.hub-crt-screen{container-type:size;--hub-scan-distance:calc(100cqh + 12px)}
+@media(prefers-reduced-motion:reduce){.intro-cover.cover-lit .bulb-letters,.hub-crt-static,.hub-crt-band{animation:none}}
