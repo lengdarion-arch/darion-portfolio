@@ -276,3 +276,7 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 @keyframes photo-record-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.photo-record-spin{animation:none}}
 @media(max-width:600px){.portfolio-frame{border-radius:8px}.scene-panel>.office-svg{border-radius:7px}.room-navbar:after{width:22px}}
+
+/* Outer surround must match the cabinet, not the previous teal page. */
+:root,body{background:#171411}.app-root{background:radial-gradient(ellipse at 50% 25%,#332a22,#151310 80%);padding:12px;box-sizing:border-box}.portfolio-frame{width:min(calc(100vw - 24px),calc(160vh - 38px));border:7px solid #39291f;border-radius:22px;background:#201914;box-shadow:0 0 0 1px #a18b69,0 0 0 3px #1c1814,0 12px 30px #0007,inset 0 0 0 1px #8c7455}.scene-panel{background:#211b17}.room-navbar,.hub-rail{background:linear-gradient(#4b3527,#2b211b)}
+@media(max-width:700px){.app-root{padding:5px}.portfolio-frame{width:calc(100vw - 10px);border-width:4px;border-radius:12px}}
