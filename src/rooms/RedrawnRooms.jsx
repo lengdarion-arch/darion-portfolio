@@ -128,36 +128,53 @@ function Photo({onProject,onObject,Artwork}){
  </RoomShell>;
 }
 function Ads({onProject,Artwork}){
- return <RoomShell wall="#c8bda1" side="#565c55" ceiling="#343b3b" floor="#797568">
- <defs><linearGradient id="adWalnut" x2=".2" y2="1"><stop stopColor="#936748"/><stop offset="1" stopColor="#49352c"/></linearGradient><linearGradient id="adPaper" x2="0" y2="1"><stop stopColor="#fff0cc"/><stop offset="1" stopColor="#cbb895"/></linearGradient><radialGradient id="adLight"><stop stopColor="#fff2c5" stopOpacity=".46"/><stop offset="1" stopColor="#fff2c5" stopOpacity="0"/></radialGradient></defs>
- {/* Architectural glazing and timber partitions */}
- <City x={105} y={72} w={360} h={260} sunset panes={3}/>
- <path d="M105 72H465V332H105Z" fill="none" stroke="#343d3b" strokeWidth="8"/><path d="M105 190H465" stroke="#343d3b" strokeWidth="5"/>
- <rect x="478" y="65" width="424" height="350" fill="#72513c"/><rect x="478" y="65" width="424" height="350" fill="url(#walnutGrain)"/>
- {Array.from({length:14},(_,i)=><path key={i} d={`M${480+i*31} 65V415`} stroke="#342b25" opacity=".55"/>)}
- <rect x="499" y="84" width="335" height="42" fill="#263d3c"/><text x="516" y="102" fontSize="9" letterSpacing="3" fill="#d7c8a5">CREATIVE DEPARTMENT</text><text x="516" y="119" fontSize="17" fontWeight="bold" fill="#f4e5c7">IDEAS INTO ACTION.</text>
- {/* Large campaign proof wall, inspired by period agency display corridors */}
- <rect x="498" y="139" width="338" height="225" fill="#343d39" stroke="#b69c73" strokeWidth="4"/>
- <path d="M510 155H824M510 345H824" stroke="#b7a17b" strokeWidth="2"/>
- {click('adidas',byId.adidas.name,onProject,<g transform="translate(515 166) rotate(-2 72 82)"><rect width="145" height="171" fill="#171e20" opacity=".35" transform="translate(4 5)"/><rect width="145" height="171" fill="url(#adPaper)"/><text x="10" y="18" fontSize="10" fontWeight="bold" letterSpacing="1" fill="#343d39">01 / ADIDAS</text>{art(Artwork,'adidas',8,26,129,111)}<path d="M10 146H120M10 152H98" stroke="#80715c"/><circle cx="72" cy="3" r="3" fill="#c39b59"/>{mark(132,156)}</g>)}
- {click('grabfood',byId.grabfood.name,onProject,<g transform="translate(672 165) rotate(2 72 82)"><rect width="145" height="171" fill="#171e20" opacity=".35" transform="translate(4 5)"/><rect width="145" height="171" fill="url(#adPaper)"/><text x="10" y="18" fontSize="10" fontWeight="bold" letterSpacing="1" fill="#343d39">02 / GRABFOOD</text>{art(Artwork,'grabfood',8,26,129,111)}<path d="M10 146H120M10 152H98" stroke="#80715c"/><circle cx="72" cy="3" r="3" fill="#c39b59"/>{mark(132,156)}</g>)}
- {/* Low credenza and proof storage */}
- <rect x="495" y="377" width="340" height="70" rx="2" fill="url(#adWalnut)" stroke="#392d27" strokeWidth="2"/><path d="M495 377H835V385H495Z" fill="#c19a69"/>{[505,615,725].map(x=><g key={x}><rect x={x} y="391" width="100" height="45" fill="#9b7655" stroke="#4b392c"/><path d={`M${x+37} 403h26`} stroke="#d6c4a0" strokeWidth="3"/></g>)}<path d="M512 447v17m306-17v17" stroke="#3e3028" strokeWidth="7"/>
- {/* Drafting station: angled board, pedestal and adjustable task light */}
- <ellipse cx="278" cy="501" rx="181" ry="24" fill="#292c2b" opacity=".35"/>
- <path d="M200 398L185 503M364 398L386 503M195 477H375" stroke="#3b4140" strokeWidth="10" fill="none"/><path d="M211 409L360 409" stroke="#a4a49a" strokeWidth="4"/>
- <path d="M120 303L375 281L432 397L150 428Z" fill="#48372b" stroke="#332b25" strokeWidth="4"/><path d="M120 295L375 273L432 389L150 420Z" fill="url(#draftOak)" stroke="#5a4534" strokeWidth="3"/>
- {click('handle-with-care',byId['handle-with-care'].name,onProject,<g transform="translate(163 309) rotate(-5)"><rect width="212" height="94" fill="#f2e3c3" stroke="#9a8568"/>{art(Artwork,'handle-with-care',5,5,145,84)}<text x="155" y="19" fontSize="8" fontWeight="bold" fill="#463e32">03 /</text><text x="155" y="32" fontSize="8" fill="#463e32">KINDNESS</text><path d="M155 43h48m-48 6h40m-40 6h45m-45 6h30" stroke="#a28b6b"/>{mark(196,80)}</g>)}
- <path d="M140 410L420 379" stroke="#d9c49b" strokeWidth="6"/><path d="M136 402L416 371" stroke="#64553e" strokeWidth="1" strokeDasharray="1 6"/>
- <g transform="translate(132 282)"><ellipse rx="20" ry="6" fill="#3c4541"/><path d="M0 0L-12 -57L37 -93" stroke="#b9b7a1" strokeWidth="5" fill="none"/><circle cx="-12" cy="-57" r="5" fill="#525d55"/><path d="M26 -98Q49 -116 67 -93L72 -79H22Z" fill="#c1a35c" stroke="#544a36"/><ellipse cx="47" cy="-79" rx="25" ry="4" fill="#fff1b8"/></g><ellipse cx="230" cy="333" rx="115" ry="55" fill="url(#adLight)" pointerEvents="none"/>
- {/* Chrome cantilever chair with ochre upholstery */}
- <g transform="translate(376 470)"><path d="M-45 -19L-47 51Q-47 60 -35 60H38Q50 60 50 48V-2" stroke="#b8bcb1" strokeWidth="6" fill="none"/><path d="M-53 -52Q-53 -63 -42 -63H33Q45 -63 45 -52V-17H-53Z" fill="#b28a46" stroke="#5b4d36" strokeWidth="2"/><path d="M-52 -13L45 -13L59 8L-39 8Z" fill="#c49b55" stroke="#5b4d36" strokeWidth="2"/></g>
- {/* Foreground copywriter desk, asymmetrical composition */}
- <path d="M522 479L847 465L946 558L565 582Z" fill="url(#adWalnut)" stroke="#3f3029" strokeWidth="4"/><path d="M522 479L847 465L946 558L565 582Z" fill="url(#walnutGrain)"/><path d="M565 582L946 558V577L565 601Z" fill="#4b3529"/><path d="M585 598V625M921 579V625" stroke="#3b3029" strokeWidth="12"/>
- <g transform="translate(665 512) rotate(-5)"><path d="M-60 -20H60L75 31H-75Z" fill="#596d65" stroke="#263d3a" strokeWidth="3"/><rect x="-48" y="-43" width="96" height="30" rx="4" fill="#34433e"/><rect x="-35" y="-77" width="70" height="55" fill="#eee0be" stroke="#a99a7b"/><path d="M-26 -64H26M-26 -57H15M-26 -50H22" stroke="#847b68"/>{Array.from({length:4},(_,i)=><g key={i}>{Array.from({length:10},(_,j)=><rect key={j} x={-52+j*11+i%2*3} y={-12+i*9} width="8" height="6" rx="1" fill="#ded2b3"/>)}</g>)}<rect x="-28" y="24" width="56" height="5" fill="#d2c6a9"/></g>
- <g transform="translate(817 518) rotate(8)"><rect x="-45" y="-25" width="90" height="65" fill="#e5d5b1" stroke="#877358"/><text x="-36" y="-12" fontSize="9" fontWeight="bold" fill="#4b453a">COPY NOTES</text><path d="M-36 -4H35M-36 4H28M-36 12H33M-36 20H15" stroke="#887a65"/><path d="M-20 32L39 -19" stroke="#a75039" strokeWidth="3"/></g>
- <g transform="translate(883 541)"><ellipse rx="22" ry="7" fill="#c9b99a"/><path d="M-14 -22H14L10 3H-10Z" fill="#e9d9b6"/><ellipse cy="-22" rx="14" ry="4" fill="#523b2d"/><path d="M14 -17q17-3 12 10q-4 5-13 3" fill="none" stroke="#e9d9b6" strokeWidth="4"/></g>
- </RoomShell>;
+ return <g>
+ <defs>
+ <linearGradient id="adSky" x2="0" y2="1"><stop stopColor="#78516a"/><stop offset=".48" stopColor="#e37b4d"/><stop offset="1" stopColor="#f5b267"/></linearGradient>
+ <linearGradient id="adWall" x2="1" y2=".3"><stop stopColor="#75432d"/><stop offset=".5" stopColor="#4b2e25"/><stop offset="1" stopColor="#302824"/></linearGradient>
+ <linearGradient id="adDesk" x2=".4" y2="1"><stop stopColor="#c98745"/><stop offset="1" stopColor="#71432b"/></linearGradient>
+ <linearGradient id="adLeather" x2=".4" y2="1"><stop stopColor="#bd7139"/><stop offset="1" stopColor="#743a28"/></linearGradient>
+ <linearGradient id="adBeam" x2="0" y2="1"><stop stopColor="#ffca78" stopOpacity=".55"/><stop offset="1" stopColor="#ffca78" stopOpacity="0"/></linearGradient>
+ <clipPath id="adWindow"><path d="M0 26L318 128L274 367L0 367Z"/></clipPath>
+ <pattern id="adPanelGrain" width="37" height="113" patternUnits="userSpaceOnUse"><path d="M3 0Q8 35 3 65T3 113M17 0Q12 48 19 80T17 113M31 0V113" stroke="#d09b66" strokeOpacity=".10" fill="none" strokeWidth=".8"/></pattern>
+ </defs>
+ <rect width="1000" height="625" fill="#343c36"/>
+ <path d="M0 0H1000V44L395 44L330 0Z" fill="#30352e"/>
+ <path d="M330 0L395 44V498L330 457Z" fill="#603321"/>
+ <path d="M395 44H1000V498H395Z" fill="url(#adWall)"/>
+ <path d="M395 44H1000V498H395Z" fill="url(#adPanelGrain)"/>
+ {Array.from({length:15},(_,i)=><path key={i} d={`M${400+i*42} 44V498`} stroke="#221c19" strokeOpacity=".38"/>)}
+ <path d="M0 457L330 457L395 498H1000V625H0Z" fill="#b39b72"/>
+ <path d="M0 457L330 457L395 498H1000" stroke="#292722" strokeWidth="8" fill="none"/>
+ <path d="M0 457L330 457L395 498L220 625H0Z" fill="#45463b"/>
+ <path d="M510 625L706 512H1000V625Z" fill="#91492f"/><path d="M615 625L785 512H840L700 625ZM860 625L950 512H1000V625Z" fill="#bd6940" opacity=".75"/>
+ <path d="M395 498L590 625M550 498L755 625M730 498L925 625M0 554H1000M0 594H1000" stroke="#5b4b3b" opacity=".23" fill="none"/>
+ <g clipPath="url(#adWindow)"><rect width="340" height="380" fill="url(#adSky)"/><circle cx="68" cy="235" r="44" fill="#ffc47d" opacity=".8"/>{[80,140,190].map((y,i)=><path key={y} d={`M-20 ${y}Q65 ${y-15} 125 ${y+4}T350 ${y-3}V${y+6}H-20Z`} fill="#f8a66d" opacity=".32"/>)}{Array.from({length:12},(_,i)=>{let x=i*29-8,h=45+(i*47)%150,y=367-h;return <g key={i}><path d={`M${x} ${y}h24v${h}h-24Z`} fill={i%2?"#4c4248":"#3b3c45"}/><path d={`M${x+10} ${y}v-12`} stroke="#423b3e" strokeWidth="2"/>{Array.from({length:Math.floor(h/12)},(_,j)=><path key={j} d={`M${x+5} ${y+7+j*12}h3v5h-3Z M${x+15} ${y+7+j*12}h3v5h-3Z`} fill="#e6a36a" opacity={.25+(i+j)%3*.18}/>)}</g>})}
+ {Array.from({length:11},(_,i)=><path key={i} d={`M-10 ${12+i*10}L330 ${121+i*8}`} stroke="#30332f" strokeWidth="6"/>)}</g>
+ <path d="M0 26L318 128L274 367H0M155 76L113 367M318 128L274 367" fill="none" stroke="#242d2b" strokeWidth="10"/><path d="M0 371H280L291 381H0Z" fill="#c19a62"/>
+ <path d="M330 103L395 148V318L330 264Z" fill="#db773d" opacity=".8"/>{Array.from({length:6},(_,i)=><path key={i} d={`M330 ${155+i*19}L395 ${202+i*19}`} stroke="#59392d" strokeWidth="6" opacity=".65"/>)}
+ <path d="M395 180L566 310L566 395L395 264Z" fill="#d68a48" opacity=".12"/>
+ {['adidas','grabfood','handle-with-care'].map((id,i)=>{let x=420+i*151;return <g key={id} transform={`translate(${x} 0)`}>
+ <path d="M8 133H143V353H8Z" fill="#211b18" opacity=".5" transform="translate(5 6)"/>
+ {click(id,byId[id].name,onProject,<g><rect x="0" y="128" width="140" height="220" fill="#231e1a" stroke="#9b7045" strokeWidth="2"/><rect x="6" y="134" width="128" height="208" fill="#e8c997"/><rect x="12" y="141" width="116" height="194" fill="#d9bc8e"/><svg x="13" y="151" width="114" height="174" viewBox="0 0 225 145" preserveAspectRatio="xMidYMid meet"><Artwork id={id}/></svg><rect x="12" y="141" width="116" height="194" fill="none" stroke="#a88a60"/>{mark(126,333)}<rect x="88" y="357" width="52" height="15" fill="#b98c57"/><text x="114" y="367" textAnchor="middle" fontSize="6.5" fill="#33291f">{['ADIDAS','GRABFOOD','KINDNESS'][i]}</text></g>)}
+ <path d="M70 101V92" stroke="#b99353" strokeWidth="3"/><rect x="15" y="101" width="110" height="7" rx="2" fill="#b98b45"/><rect x="48" y="108" width="44" height="3" fill="#ffe5a0"/><path d="M48 111H92L135 267H5Z" fill="url(#adBeam)" pointerEvents="none"/>
+ </g>})}
+ <ellipse cx="245" cy="502" rx="150" ry="20" fill="#252b27" opacity=".45"/>
+ <path d="M164 325L128 507M306 325L350 510M145 469H336" stroke="#34352d" strokeWidth="10" fill="none"/>
+ <path d="M96 274L263 288L365 436L179 448Z" fill="#6d3c27" stroke="#3d3025" strokeWidth="4"/>
+ <path d="M102 267L268 280L365 426L177 438Z" fill="url(#adDesk)" stroke="#d3a061" strokeWidth="2"/>
+ <path d="M121 282L257 292L344 414L183 424Z" fill="#e6c797"/>
+ <g transform="matrix(1 .08 .55 .88 133 293)" stroke="#9b7952" fill="none" strokeWidth=".8">{[0,46,92].map(y=><g key={y}><rect x="0" y={y} width="54" height="36"/><path d={`M4 ${y+7}h45m-45 7h31m-31 15l15-10 18 10 12-8`}/><rect x="64" y={y} width="54" height="36" fill={y===46?"#a95c3b":"#c4a276"}/></g>)}</g>
+ <path d="M177 438L365 426" stroke="#d18b46" strokeWidth="8"/>
+ <path d="M124 278L105 249L265 198" stroke="#242d2b" strokeWidth="5" fill="none"/><circle cx="105" cy="249" r="5" fill="#c6a467"/><path d="M257 196Q278 170 299 197L311 217Q283 230 245 218Z" fill="#242c28" stroke="#a88b52" strokeWidth="2"/><ellipse cx="278" cy="217" rx="32" ry="7" fill="#f4c879"/>
+ <g transform="translate(400 464)"><path d="M-48 -15L-52 52H58L65 -9M-50 52L-56 70M58 52L65 70" stroke="#b9b4a0" strokeWidth="5" fill="none"/><path d="M-59 -84Q-59 -96 -45 -96H15Q31 -96 35 -80L48 -22H-44Z" fill="url(#adLeather)" stroke="#4e3025" strokeWidth="2"/><path d="M-49 -59H30M-20 -94L-9 -25" stroke="#e4a05a" opacity=".6"/><path d="M-44 -22L48 -22L69 0L-35 5Z" fill="#b96c37" stroke="#633c28" strokeWidth="2"/><path d="M-55 -34H-27M37 -34H65" stroke="#d3b17b" strokeWidth="6"/></g>
+ <g transform="translate(795 510)"><path d="M-72 0L-63 65M70 0L62 65M0 0V70" stroke="#302923" strokeWidth="6"/><ellipse rx="112" ry="23" fill="#583827" transform="translate(0 5)"/><ellipse rx="112" ry="23" fill="url(#adDesk)" stroke="#d3a15e"/><rect x="-25" y="-18" width="68" height="10" fill="#d9bd8c" stroke="#71583e"/><rect x="-29" y="-25" width="68" height="8" fill="#5a6a5b" stroke="#403e32"/></g>
+ <g transform="translate(958 487)"><path d="M0 0Q-25 -70 -38 -112M0 0Q8 -86 25 -131M0 0Q-3 -105 -5 -151" stroke="#68734b" strokeWidth="4" fill="none"/>{[-1,1].map((d,i)=><g key={d} transform={`scale(${d} 1)`}><path d="M0 -65Q-50 -116 -70 -81Q-45 -60 0 -65M0 -110Q-42 -161 -55 -135Q-40 -112 0 -110" fill={i?"#8d8c4a":"#485b3c"}/></g>)}<path d="M-27 -4H27L21 57H-20Z" fill="#c7a16a" stroke="#765d40"/></g>
+ <path d="M0 529L355 505L554 566L0 625Z" fill="url(#adDesk)" stroke="#4b3225" strokeWidth="4"/><path d="M0 529L355 505L554 566L0 625Z" fill="url(#walnutGrain)"/><path d="M0 625L554 566V581L190 625Z" fill="#4a3025"/>
+ <g transform="translate(218 552) rotate(-5)"><path d="M-60 -20H60L75 31H-75Z" fill="#303c36" stroke="#1c2825" strokeWidth="3"/><rect x="-48" y="-43" width="96" height="30" rx="4" fill="#34433e"/><rect x="-35" y="-77" width="70" height="55" fill="#eee0be" stroke="#a99a7b"/><path d="M-26 -64H26M-26 -57H15M-26 -50H22" stroke="#847b68"/>{Array.from({length:4},(_,i)=><g key={i}>{Array.from({length:10},(_,j)=><rect key={j} x={-52+j*11+i%2*3} y={-12+i*9} width="8" height="6" rx="2" fill="#ded2b3"/>)}</g>)}<rect x="-28" y="24" width="56" height="5" fill="#d2c6a9"/></g>
+ <g transform="translate(352 546)"><ellipse rx="24" ry="7" fill="#c9b99a"/><path d="M-15 -31H15L12 3H-12Z" fill="#e9d9b6"/><ellipse cy="-31" rx="15" ry="4" fill="#523b2d"/>{[-7,5].map(x=><circle key={x} cx={x} cy="-16" r="5" fill="#a84d35"/>)}<path d="M15 -25q17-3 12 10q-4 5-13 3" fill="none" stroke="#e9d9b6" strokeWidth="4"/></g>
+ <path d="M26 545L104 538L121 554L42 563Z" fill="#e3c79a"/><path d="M42 563L121 554V570L42 579Z" fill="#9b5137"/><path d="M12 530L90 523L107 539L28 548Z" fill="#b2a57a"/><path d="M28 548L107 539V550L28 560Z" fill="#4b6050"/>
+ </g>;
 }
 function Research({onProject,Artwork}){
  const ids=['nintendo','adidas','handle-with-care','instant-noodles','mr-bean'];
