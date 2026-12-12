@@ -303,3 +303,7 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 .hub-crt-screen{isolation:isolate;contain:paint}
 .intro-cover .cover-lit .bulb-letters{will-change:auto}
 @media(prefers-reduced-motion:reduce){.hub-crt-static{animation:none}}
+
+/* Office express cord: stack instruction tag below the actual handle. */
+.office-impatient-cord{display:flex!important;flex-direction:column!important;align-items:center!important;width:130px;max-width:18%;right:1%!important;padding:0!important;gap:0}
+.office-impatient-cord .office-skip-label{position:static!important;inset:auto!important;transform:none!important;margin:6px 0 0!important;width:100%;box-sizing:border-box;max-width:130px;pointer-events:none}
