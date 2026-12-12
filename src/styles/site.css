@@ -264,3 +264,15 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 @keyframes hub-band-transform{from{transform:translateY(0)}to{transform:translateY(var(--hub-scan-distance,100px))}}
 .hub-crt-screen{container-type:size;--hub-scan-distance:calc(100cqh + 12px)}
 @media(prefers-reduced-motion:reduce){.intro-cover.cover-lit .bulb-letters,.hub-crt-static,.hub-crt-band{animation:none}}
+
+/* Slim mid-century television cabinet, with functional lower control bezel. */
+.portfolio-frame{background:#211b17;border:1px solid #8e7658;border-radius:16px;box-shadow:0 12px 30px #0006,inset 0 0 0 3px #392a20;isolation:isolate}
+.scene-panel{background:linear-gradient(90deg,#30241d,#50382a 48%,#30241d);border-radius:12px}
+.scene-panel>.office-svg{border-radius:12px 12px 7px 7px;border:2px solid #171512;box-shadow:0 0 0 1px #8b7458;box-sizing:border-box}
+.room-navbar,.hub-rail{background:linear-gradient(180deg,#4b3527,#2b211b);border-top:1px solid #9a805c;box-shadow:inset 0 2px 0 #171310; color:#e9d9b9}
+.room-navbar button,.hub-rail button{background:linear-gradient(#39332c,#201d19);border:1px solid #9a815e;border-radius:4px;color:#f1e2c7;box-shadow:inset 0 1px 0 #ffffff19}
+.room-navbar:after{content:"";grid-column:2;grid-row:1;justify-self:center;width:38px;height:18px;background:repeating-linear-gradient(0deg,#1c1713 0 2px,#6d553d 2px 3px);border:1px solid #947957;border-radius:3px;pointer-events:none}
+.photo-record-spin{animation:photo-record-turn 3.6s linear infinite;transform-origin:0 0}
+@keyframes photo-record-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.photo-record-spin{animation:none}}
+@media(max-width:600px){.portfolio-frame{border-radius:8px}.scene-panel>.office-svg{border-radius:7px}.room-navbar:after{width:22px}}
