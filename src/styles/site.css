@@ -307,3 +307,5 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 /* Office express cord: stack instruction tag below the actual handle. */
 .office-impatient-cord{display:flex!important;flex-direction:column!important;align-items:center!important;width:130px;max-width:18%;right:1%!important;padding:0!important;gap:0}
 .office-impatient-cord .office-skip-label{position:static!important;inset:auto!important;transform:none!important;margin:6px 0 0!important;width:100%;box-sizing:border-box;max-width:130px;pointer-events:none}
+
+.room-express-overlay>.room-express-cord{width:100%;max-width:none;right:0!important;visibility:visible!important;opacity:1!important;z-index:1!important}
