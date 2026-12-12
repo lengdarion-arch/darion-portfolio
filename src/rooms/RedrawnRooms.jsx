@@ -128,17 +128,35 @@ function Photo({onProject,onObject,Artwork}){
  </RoomShell>;
 }
 function Ads({onProject,Artwork}){
- const ids=['adidas','grabfood','handle-with-care'];
- return <RoomShell wall="#a45c46" side="#643d40" ceiling="#393e49" floor="#a37c58">
- <City x={410} y={85} w={460} h={245} sunset panes={4}/>
- <path d="M401 330H880V344H401Z" fill="url(#draftOak)" stroke="#503a32" strokeWidth="2"/>
- <g transform="translate(0 0)"><rect x="125" y="100" width="253" height="222" fill="#48343d" stroke="#c49a6a" strokeWidth="5"/><rect x="137" y="112" width="229" height="198" fill="#b69c7b"/>{Array.from({length:7},(_,i)=><g key={i} transform={`translate(${145+i%3*71} ${122+Math.floor(i/3)*61}) rotate(${i%2?3:-3})`}><rect width="63" height="51" fill={['#e8d5ac','#c48462','#72928a'][i%3]} stroke="#806a55"/><path d="M7 12H53M7 18H43M7 39H50" stroke="#5d5147" opacity=".6"/><circle cx="30" cy="29" r="8" fill="#a85f4d"/><circle cx="31" cy="3" r="2" fill="#bd754b"/></g>)}</g>
- {lamp(490,28,'#d3a467')}
- <Cabinet x={126} y={357} w={245} h={91} drawers={3}/>
- <g transform="translate(0 0)"><path d="M407 365H856L884 410H379Z" fill="url(#draftOak)" stroke="#513b30" strokeWidth="3"/><path d="M407 365H856L884 410H379Z" fill="url(#walnutGrain)"/><path d="M379 410H884V425H379Z" fill="#664431"/><path d="M395 425V482M868 425V482" stroke="#513b30" strokeWidth="10"/></g>
- {ids.map((id,i)=>{let x=410+i*149;return click(id,byId[id].name,onProject,<g transform={`translate(${x} 269)`}><path d="M10 98L3 136M128 98L139 136" stroke="#684e37" strokeWidth="7"/><path d="M0 0H137V101H0Z" fill="url(#draftOak)" stroke="#553e31" strokeWidth="4"/>{art(Artwork,id,6,6,125,80)}<rect x="6" y="86" width="125" height="13" fill="#e6d5b3"/><text x="68" y="95" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#48392f">{['ADIDAS','GRABFOOD','KINDNESS'][i]}</text></g>)})}
- <ellipse cx="490" cy="600" rx="395" ry="28" fill="#29272b" opacity=".5" filter="url(#contactBlur)"/><path d="M120 555Q490 475 860 555L925 625H55Z" fill="url(#draftOak)" stroke="#52382e" strokeWidth="5"/><path d="M120 555Q490 475 860 555L925 625H55Z" fill="url(#walnutGrain)"/><path d="M120 555Q490 475 860 555" fill="none" stroke="#e0b47e" strokeWidth="3"/>
- <g transform="translate(330 555) rotate(-8)"><rect x="-75" y="-22" width="150" height="60" fill="#d8c6a5" stroke="#80644b"/><path d="M-65-12H65M-65-5H25M-65 26H65" stroke="#7e7968"/><rect x="-60" y="2" width="35" height="18" fill="#b66c55"/><rect x="-18" y="2" width="35" height="18" fill="#657f78"/></g><g transform="translate(625 550)"><ellipse rx="30" ry="9" fill="#d7c4a5"/><path d="M-18-28H18L13 4H-13Z" fill="#e8d8b8"/><ellipse cy="-28" rx="18" ry="6" fill="#6b4936"/><path d="M18-22q24-3 13 15q-5 5-17 3" stroke="#e8d8b8" strokeWidth="5" fill="none"/><path className="steam" d="M0-36Q-13-49 0-63" stroke="#ffedc9" strokeWidth="2" fill="none"/></g>
+ return <RoomShell wall="#c8bda1" side="#565c55" ceiling="#343b3b" floor="#797568">
+ <defs><linearGradient id="adWalnut" x2=".2" y2="1"><stop stopColor="#936748"/><stop offset="1" stopColor="#49352c"/></linearGradient><linearGradient id="adPaper" x2="0" y2="1"><stop stopColor="#fff0cc"/><stop offset="1" stopColor="#cbb895"/></linearGradient><radialGradient id="adLight"><stop stopColor="#fff2c5" stopOpacity=".46"/><stop offset="1" stopColor="#fff2c5" stopOpacity="0"/></radialGradient></defs>
+ {/* Architectural glazing and timber partitions */}
+ <City x={105} y={72} w={360} h={260} sunset panes={3}/>
+ <path d="M105 72H465V332H105Z" fill="none" stroke="#343d3b" strokeWidth="8"/><path d="M105 190H465" stroke="#343d3b" strokeWidth="5"/>
+ <rect x="478" y="65" width="424" height="350" fill="#72513c"/><rect x="478" y="65" width="424" height="350" fill="url(#walnutGrain)"/>
+ {Array.from({length:14},(_,i)=><path key={i} d={`M${480+i*31} 65V415`} stroke="#342b25" opacity=".55"/>)}
+ <rect x="499" y="84" width="335" height="42" fill="#263d3c"/><text x="516" y="102" fontSize="9" letterSpacing="3" fill="#d7c8a5">CREATIVE DEPARTMENT</text><text x="516" y="119" fontSize="17" fontWeight="bold" fill="#f4e5c7">IDEAS INTO ACTION.</text>
+ {/* Large campaign proof wall, inspired by period agency display corridors */}
+ <rect x="498" y="139" width="338" height="225" fill="#343d39" stroke="#b69c73" strokeWidth="4"/>
+ <path d="M510 155H824M510 345H824" stroke="#b7a17b" strokeWidth="2"/>
+ {click('adidas',byId.adidas.name,onProject,<g transform="translate(515 166) rotate(-2 72 82)"><rect width="145" height="171" fill="#171e20" opacity=".35" transform="translate(4 5)"/><rect width="145" height="171" fill="url(#adPaper)"/><text x="10" y="18" fontSize="10" fontWeight="bold" letterSpacing="1" fill="#343d39">01 / ADIDAS</text>{art(Artwork,'adidas',8,26,129,111)}<path d="M10 146H120M10 152H98" stroke="#80715c"/><circle cx="72" cy="3" r="3" fill="#c39b59"/>{mark(132,156)}</g>)}
+ {click('grabfood',byId.grabfood.name,onProject,<g transform="translate(672 165) rotate(2 72 82)"><rect width="145" height="171" fill="#171e20" opacity=".35" transform="translate(4 5)"/><rect width="145" height="171" fill="url(#adPaper)"/><text x="10" y="18" fontSize="10" fontWeight="bold" letterSpacing="1" fill="#343d39">02 / GRABFOOD</text>{art(Artwork,'grabfood',8,26,129,111)}<path d="M10 146H120M10 152H98" stroke="#80715c"/><circle cx="72" cy="3" r="3" fill="#c39b59"/>{mark(132,156)}</g>)}
+ {/* Low credenza and proof storage */}
+ <rect x="495" y="377" width="340" height="70" rx="2" fill="url(#adWalnut)" stroke="#392d27" strokeWidth="2"/><path d="M495 377H835V385H495Z" fill="#c19a69"/>{[505,615,725].map(x=><g key={x}><rect x={x} y="391" width="100" height="45" fill="#9b7655" stroke="#4b392c"/><path d={`M${x+37} 403h26`} stroke="#d6c4a0" strokeWidth="3"/></g>)}<path d="M512 447v17m306-17v17" stroke="#3e3028" strokeWidth="7"/>
+ {/* Drafting station: angled board, pedestal and adjustable task light */}
+ <ellipse cx="278" cy="501" rx="181" ry="24" fill="#292c2b" opacity=".35"/>
+ <path d="M200 398L185 503M364 398L386 503M195 477H375" stroke="#3b4140" strokeWidth="10" fill="none"/><path d="M211 409L360 409" stroke="#a4a49a" strokeWidth="4"/>
+ <path d="M120 303L375 281L432 397L150 428Z" fill="#48372b" stroke="#332b25" strokeWidth="4"/><path d="M120 295L375 273L432 389L150 420Z" fill="url(#draftOak)" stroke="#5a4534" strokeWidth="3"/>
+ {click('handle-with-care',byId['handle-with-care'].name,onProject,<g transform="translate(163 309) rotate(-5)"><rect width="212" height="94" fill="#f2e3c3" stroke="#9a8568"/>{art(Artwork,'handle-with-care',5,5,145,84)}<text x="155" y="19" fontSize="8" fontWeight="bold" fill="#463e32">03 /</text><text x="155" y="32" fontSize="8" fill="#463e32">KINDNESS</text><path d="M155 43h48m-48 6h40m-40 6h45m-45 6h30" stroke="#a28b6b"/>{mark(196,80)}</g>)}
+ <path d="M140 410L420 379" stroke="#d9c49b" strokeWidth="6"/><path d="M136 402L416 371" stroke="#64553e" strokeWidth="1" strokeDasharray="1 6"/>
+ <g transform="translate(132 282)"><ellipse rx="20" ry="6" fill="#3c4541"/><path d="M0 0L-12 -57L37 -93" stroke="#b9b7a1" strokeWidth="5" fill="none"/><circle cx="-12" cy="-57" r="5" fill="#525d55"/><path d="M26 -98Q49 -116 67 -93L72 -79H22Z" fill="#c1a35c" stroke="#544a36"/><ellipse cx="47" cy="-79" rx="25" ry="4" fill="#fff1b8"/></g><ellipse cx="230" cy="333" rx="115" ry="55" fill="url(#adLight)" pointerEvents="none"/>
+ {/* Chrome cantilever chair with ochre upholstery */}
+ <g transform="translate(376 470)"><path d="M-45 -19L-47 51Q-47 60 -35 60H38Q50 60 50 48V-2" stroke="#b8bcb1" strokeWidth="6" fill="none"/><path d="M-53 -52Q-53 -63 -42 -63H33Q45 -63 45 -52V-17H-53Z" fill="#b28a46" stroke="#5b4d36" strokeWidth="2"/><path d="M-52 -13L45 -13L59 8L-39 8Z" fill="#c49b55" stroke="#5b4d36" strokeWidth="2"/></g>
+ {/* Foreground copywriter desk, asymmetrical composition */}
+ <path d="M522 479L847 465L946 558L565 582Z" fill="url(#adWalnut)" stroke="#3f3029" strokeWidth="4"/><path d="M522 479L847 465L946 558L565 582Z" fill="url(#walnutGrain)"/><path d="M565 582L946 558V577L565 601Z" fill="#4b3529"/><path d="M585 598V625M921 579V625" stroke="#3b3029" strokeWidth="12"/>
+ <g transform="translate(665 512) rotate(-5)"><path d="M-60 -20H60L75 31H-75Z" fill="#596d65" stroke="#263d3a" strokeWidth="3"/><rect x="-48" y="-43" width="96" height="30" rx="4" fill="#34433e"/><rect x="-35" y="-77" width="70" height="55" fill="#eee0be" stroke="#a99a7b"/><path d="M-26 -64H26M-26 -57H15M-26 -50H22" stroke="#847b68"/>{Array.from({length:4},(_,i)=><g key={i}>{Array.from({length:10},(_,j)=><rect key={j} x={-52+j*11+i%2*3} y={-12+i*9} width="8" height="6" rx="1" fill="#ded2b3"/>)}</g>)}<rect x="-28" y="24" width="56" height="5" fill="#d2c6a9"/></g>
+ <g transform="translate(817 518) rotate(8)"><rect x="-45" y="-25" width="90" height="65" fill="#e5d5b1" stroke="#877358"/><text x="-36" y="-12" fontSize="9" fontWeight="bold" fill="#4b453a">COPY NOTES</text><path d="M-36 -4H35M-36 4H28M-36 12H33M-36 20H15" stroke="#887a65"/><path d="M-20 32L39 -19" stroke="#a75039" strokeWidth="3"/></g>
+ <g transform="translate(883 541)"><ellipse rx="22" ry="7" fill="#c9b99a"/><path d="M-14 -22H14L10 3H-10Z" fill="#e9d9b6"/><ellipse cy="-22" rx="14" ry="4" fill="#523b2d"/><path d="M14 -17q17-3 12 10q-4 5-13 3" fill="none" stroke="#e9d9b6" strokeWidth="4"/></g>
  </RoomShell>;
 }
 function Research({onProject,Artwork}){
