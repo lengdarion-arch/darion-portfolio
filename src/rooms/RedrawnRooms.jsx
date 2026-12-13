@@ -167,14 +167,46 @@ function Research({onProject,Artwork}){
  </RoomShell>;
 }
 function Video({onProject,Artwork}){
- const tvs=[['business-as-usual',280,210],['sp-mad-video',720,210],['delete-this-memory',280,422],['moving-in-melaka',720,422]];
- return <RoomShell wall="#304747" side="#1b3037" ceiling="#18292e" floor="#615849">
- <defs><linearGradient id="tvWalnut" x2=".3" y2="1"><stop stopColor="#c39a66"/><stop offset=".4" stopColor="#8d5e3e"/><stop offset="1" stopColor="#483328"/></linearGradient><radialGradient id="tvGlass"><stop stopColor="#a7c7b8" stopOpacity=".13"/><stop offset=".8" stopColor="#193a3c" stopOpacity=".12"/><stop offset="1" stopColor="#101e23" stopOpacity=".8"/></radialGradient></defs>
- <rect x="114" y="83" width="772" height="415" fill="#192f32" stroke="#9c805c" strokeWidth="5"/>{Array.from({length:35},(_,i)=><path key={i} d={`M${120+i*22} 87V494`} stroke="#688078" strokeOpacity=".17" strokeWidth="3"/>)}{lamp(280,23,'#bd945e')}{lamp(720,23,'#bd945e')}
- {[298,510].map(y=><g key={y}><path d={`M120 ${y-12}H880L902 ${y}H98Z`} fill="url(#draftOak)"/><path d={`M98 ${y}H902V${y+13}H98Z`} fill="#61412e"/><path d={`M130 ${y+13}v22l30-22M840 ${y+13}v22l30-22`} fill="#44382d"/></g>)}
- {tvs.map(([id,x,y],i)=>click(id,byId[id].name,onProject,<g transform={`translate(${x} ${y})`}><ellipse cy="85" rx="154" ry="9" fill="#101f24" opacity=".7"/><path d="M-155-75L-137-89H155L174-75V71L155 84H-155Z" fill="#49382d"/><rect x="-155" y="-75" width="310" height="159" rx="15" fill="url(#tvWalnut)" stroke="#49382d" strokeWidth="4"/><rect x="-155" y="-75" width="310" height="159" rx="15" fill="url(#walnutGrain)"/><path d="M-35-76L-55-113M-35-76L-7-118" stroke="#b9b5a2" strokeWidth="3"/><circle cx="-55" cy="-113" r="3" fill="#c8c3a9"/><circle cx="-7" cy="-118" r="3" fill="#c8c3a9"/><rect x="-145" y="-65" width="229" height="139" rx="21" fill="#a8a38d" stroke="#4c4c42" strokeWidth="3"/><svg x="-136" y="-56" width="211" height="121" viewBox="0 0 211 121" overflow="hidden"><defs><clipPath id={`screen-${i}`}><rect width="211" height="121" rx="16"/></clipPath></defs><g clipPath={`url(#screen-${i})`}>{art(Artwork,id,0,0,211,121)}<rect width="211" height="121" fill="url(#tvGlass)"/><rect width="211" height="121" filter="url(#rNoise)" className="crt-noise"/><rect width="211" height="121" fill="url(#rScan)"/><rect width="211" height="10" fill="#d8ead5" className="crt-roll"/></g></svg><circle cx="119" cy="-36" r="17" fill="#bdb29a" stroke="#4b4238" strokeWidth="4"/><path d="M119-49V-37" stroke="#564d40" strokeWidth="3"/><circle cx="119" cy="2" r="10" fill="#bdb29a"/>{Array.from({length:6},(_,j)=><path key={j} d={`M97 ${25+j*6}H141`} stroke="#3d332b" strokeWidth="2"/>)}<circle cx="145" cy="72" r="3" fill="#f4a65d" className="equipment-led"/>{mark(145,-64)}</g>))}
- <path d="M155 550H845L930 625H70Z" fill="url(#draftOak)" stroke="#4b392d" strokeWidth="4"/><path d="M155 550H845L930 625H70Z" fill="url(#walnutGrain)"/><g transform="translate(480 581)"><path d="M-170-20H170L190 32H-190Z" fill="#344346" stroke="#9a9984" strokeWidth="3"/>{Array.from({length:12},(_,i)=><g key={i} transform={`translate(${-150+i*27} 0)`}><path d="M0-12V24" stroke="#1c282b" strokeWidth="5"/><rect x="-6" y={i%3*7-8} width="12" height="8" fill="#b8b49d"/><rect x="-4" y="-16" width="8" height="4" fill="#b9d89b" className="equipment-led" style={{animationDelay:`-${i*.3}s`}}/></g>)}</g>
- </RoomShell>;
+ const ids=['business-as-usual','sp-mad-video','delete-this-memory','moving-in-melaka'];
+ return <g>
+ <defs>
+ <linearGradient id="phSky" x2="0" y2="1"><stop stopColor="#101a36"/><stop offset="1" stopColor="#4b526e"/></linearGradient>
+ <linearGradient id="phStone" x2=".8" y2="1"><stop stopColor="#77766e"/><stop offset=".5" stopColor="#a39a85"/><stop offset="1" stopColor="#484b4c"/></linearGradient>
+ <linearGradient id="phGold" x2="0" y2="1"><stop stopColor="#60432b"/><stop offset=".24" stopColor="#e8c48a"/><stop offset=".48" stopColor="#fff0ba"/><stop offset=".72" stopColor="#9e7042"/><stop offset="1" stopColor="#493326"/></linearGradient>
+ <linearGradient id="phSign" x2="0" y2="1"><stop stopColor="#fff0c4"/><stop offset=".6" stopColor="#e8c38a"/><stop offset="1" stopColor="#aa7040"/></linearGradient>
+ <linearGradient id="phBack" x2="0" y2="1"><stop stopColor="#241e23"/><stop offset=".55" stopColor="#795039"/><stop offset="1" stopColor="#352b2a"/></linearGradient>
+ <linearGradient id="phFloor" x2="0" y2="1"><stop stopColor="#45484a"/><stop offset="1" stopColor="#172731"/></linearGradient>
+ <radialGradient id="phGlow"><stop stopColor="#ffcf80" stopOpacity=".65"/><stop offset="1" stopColor="#ffb35b" stopOpacity="0"/></radialGradient>
+ <filter id="phBlur"><feGaussianBlur stdDeviation="12"/></filter>
+ <filter id="phTexture"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <clipPath id="phPavement"><path d="M0 494H1000V625H0Z"/></clipPath>
+ </defs>
+ <rect width="1000" height="625" fill="url(#phSky)"/>
+ {Array.from({length:38},(_,i)=><circle key={i} cx={(i*137+43)%1000} cy={(i*31+9)%106} r={i%5===0?1.2:.55} fill="#e8e5cf" opacity=".65"/>)}
+ <circle cx="858" cy="38" r="19" fill="#e7dfc2"/><circle cx="865" cy="32" r="18" fill="#202b46"/>
+ <path d="M0 112H40V75H76V112H115V90H146V145H0ZM850 145V86H889V112H920V67H956V102H1000V145Z" fill="#192638"/>
+ <rect x="28" y="76" width="944" height="430" rx="12" fill="url(#phStone)"/>
+ <rect x="28" y="76" width="944" height="430" rx="12" filter="url(#phTexture)" opacity=".055"/>
+ {[70,930].map(x=><path key={x} d={'M'+x+' 86V496'} stroke="#393c3c" opacity=".45"/>)}
+ <path d="M52 166Q52 148 74 148H926Q948 148 948 166V472Q948 493 926 493H74Q52 493 52 472Z" fill="#392e2a" stroke="url(#phGold)" strokeWidth="6"/>
+ <path d="M83 170H917L838 226H162Z" fill="#b07b48"/>
+ <path d="M83 170L162 226V425L83 472Z" fill="#554035"/>
+ <path d="M917 170L838 226V425L917 472Z" fill="#45332d"/>
+ <path d="M162 226H838V425H162Z" fill="url(#phBack)"/>
+ <path d="M162 425H838L917 472H83Z" fill="#aa8054"/>
+ {[250,500,750].map(x=><g key={x}><ellipse cx={x} cy="197" rx="17" ry="5" fill="#30251f"/><ellipse cx={x} cy="197" rx="13" ry="3.5" fill="#fff0c1"/><ellipse cx={x} cy="310" rx="110" ry="125" fill="url(#phGlow)"/><ellipse cx={x} cy="447" rx="85" ry="12" fill="url(#phGlow)"/></g>)}
+ {ids.map((id,i)=>{const x=178+i*164;return click(id,byId[id].name,onProject,<g transform={'translate('+x+' 253)'}><rect x="5" y="6" width="148" height="157" rx="5" fill="#1d1717" opacity=".65"/><rect width="148" height="157" rx="5" fill="url(#phGold)"/><rect x="5" y="5" width="138" height="147" rx="3" fill="#302923"/>{art(Artwork,id,10,10,128,106)}<rect x="10" y="120" width="128" height="26" fill="#e9d1a1"/><text x="74" y="131" textAnchor="middle" fontSize="8" fontWeight="700" fill="#513a2b">{byId[id].name.length>25?byId[id].name.slice(0,24)+'…':byId[id].name}</text><text x="74" y="141" textAnchor="middle" fontSize="6" letterSpacing="1" fill="#513a2b">VIEW PROJECT</text></g>)})}
+ <path d="M83 472H917Q948 472 948 452V480Q948 499 917 499H83Q52 499 52 480V452Q52 472 83 472Z" fill="#244348" stroke="url(#phGold)" strokeWidth="5"/>
+ <path d="M0 503H1000V625H0Z" fill="url(#phFloor)"/>
+ <g clipPath="url(#phPavement)" stroke="#101e27" strokeWidth="1.6" opacity=".8">{Array.from({length:15},(_,i)=><path key={i} d={'M500 390L'+(-650+i*165)+' 625'}/>)}{[510,520,534,553,579,615].map(y=><path key={y} d={'M0 '+y+'H1000'}/>)}</g>
+ {[250,500,750].map(x=><ellipse key={x} cx={x} cy="553" rx="40" ry="49" fill="url(#phGlow)" opacity=".38" filter="url(#phBlur)"/>)}
+ <path d="M45 91Q45 72 82 72H918Q955 72 955 91V149Q955 170 918 170H82Q45 170 45 149Z" fill="#392b23" stroke="#49382c" strokeWidth="5"/>
+ <path d="M45 87Q45 66 82 66H918Q955 66 955 87V140Q955 159 918 159H82Q45 159 45 140Z" fill="url(#phSign)" stroke="url(#phGold)" strokeWidth="7"/>
+ <path d="M53 137Q53 124 90 124H910Q947 124 947 137" fill="none" stroke="#a77a48" strokeWidth="2"/>
+ <text x="500" y="113" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="45" fontWeight="900" letterSpacing="7" fill="#603b28">PICTURE HOUSE</text>
+ {[0,1,2].map(i=><g key={i} stroke="#91643c" strokeWidth="2"><path d={'M'+(105+i*15)+' '+(89+i*8)+'H270'}/><path d={'M730 '+(89+i*8)+'H'+(895-i*15)}/></g>)}
+ <path d="M470 65V52H481V42H493V27H507V42H519V52H530V65Z" fill="url(#phGold)" stroke="#63472e" strokeWidth="2"/>
+ </g>;
 }
 function Graphic({onProject,Artwork}){
  const ids=['toastology','wellplayed','moving-in-melaka','kopi-kompanion','connections-that-care','handle-with-care'];
