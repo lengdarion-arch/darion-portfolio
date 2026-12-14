@@ -231,7 +231,7 @@ function Video(){
 <path d="M183 520V216Q183 171 235 171H765Q817 171 817 216V520Z" fill="url(#vfRecess)"/>
 
 <g clipPath="url(#vfOpening)" stroke="#bc905b" strokeWidth="1.5" strokeLinejoin="miter">
-<g fill="none" opacity=".55"><path d="M183 482H318V452H365M817 482H682V452H635M183 405L310 472H345M817 405L690 472H655M205 190L450 440M795 190L550 440"/></g>
+<g fill="none" opacity=".55"><path d="M183 482H318V452H365M817 482H682V452H635M183 405L318 482M817 405L682 482M205 190L450 440M795 190L550 440"/></g>
 {[[350,415,380,405,463,502,450,502],[375,390,412,378,475,502,463,502],[410,360,455,348,487,502,475,502],[450,325,480,318,495,502,487,502]].map((q,i)=><g key={i}><polygon points={q.join(" ")} fill="url(#vfRelief)" strokeLinejoin="round"/><polygon points={q.map((n,j)=>j%2===0?1000-n:n).join(" ")} fill="url(#vfRelief)"/></g>)}
 <path d="M480 171H520L505 502H495Z" fill="url(#vfRelief)"/>
 </g><path d="M183 510H817" stroke="#211912" strokeWidth="18"/><rect x="183" y="498" width="634" height="13" fill="url(#vfBeam)"/><path d="M183 498H817" stroke="#d7ad75" strokeWidth="1.5"/>
@@ -239,15 +239,15 @@ function Video(){
 <rect x="82" y="101" width="836" height="50" fill="#211d19" stroke="#a78556" strokeWidth="2"/>
 <path d="M132 109H868L891 126L868 143H132L109 126Z" fill="none" stroke="#a78556" strokeWidth="2"/>
 <rect y="151" width="1000" height="12" fill="url(#vfBeam)"/>
-{[87,813].map(x=><g key={x}>
-<rect x={x+8} y="163" width="104" height="357" fill="#17120e" opacity=".65"/>
+{[false,true].map(mirror=>{const x=87;return <g key={String(mirror)} transform={mirror?"translate(1000 0) scale(-1 1)":undefined}>
+<rect x={x+8} y="163" width="96" height="357" fill="#17120e" opacity=".65"/>
 <path d={`M${x+90} 180l14 -8v286l-14 8Z`} fill="#594533"/>
 <rect x={x+8} y="180" width="82" height="276" fill="url(#vfStone)"/>
 {Array.from({length:6},(_,i)=><rect key={i} x={x+17+i*11} y="193" width="7" height="252" fill="url(#vfFlute)"/>)}
 {[[0,151,104,12],[5,163,94,12],[10,175,84,12],[7,450,90,10],[0,460,104,10]].map(([dx,y,w,h],i)=><rect key={i} x={x+dx} y={y} width={w} height={h} fill="url(#vfBeam)" stroke="#74583a" strokeWidth=".7"/>)}
 <path d={`M${x+96} 470l12 -7v49l-12 8Z`} fill="#100e0c"/>
-<rect x={x} y="470" width="96" height="43" fill="#24211d" stroke="#765b3d"/><rect x={x+9} y="477" width="78" height="29" fill="url(#vfPlinth)" stroke="#d0a46b" strokeWidth="1.5"/><rect x={x-4} y="513" width="108" height="7" fill="#171411"/>
-</g>)}
+<rect x={x} y="470" width="96" height="43" fill="#24211d" stroke="#765b3d"/><rect x={x+9} y="477" width="78" height="29" fill="url(#vfPlinth)" stroke="#d0a46b" strokeWidth="1.5"/><rect x={x-4} y="513" width="104" height="7" fill="#171411"/>
+</g>})}
 <path d="M183 222V214Q183 165 235 165H765Q817 165 817 214V222" fill="none" stroke="#20170f" strokeWidth="17"/>
 <path d="M183 222V214Q183 165 235 165H765Q817 165 817 214V222" fill="none" stroke="url(#vfArch)" strokeWidth="10"/>
 <path d="M183 222V214Q183 165 235 165H765Q817 165 817 214V222" fill="none" stroke="#f0cc96" strokeWidth="1.8"/>
