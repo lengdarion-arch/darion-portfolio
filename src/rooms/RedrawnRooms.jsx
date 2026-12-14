@@ -215,7 +215,31 @@ function Video(){
  return <g>
  <defs><clipPath id="vidFloorClip"><rect y="520" width="1000" height="105"/></clipPath><clipPath id="vidInnerMosaic"><polygon points={band(42,958,76)}/></clipPath><linearGradient id="vidTileShade" x2="0" y2="1"><stop stopColor="#000" stopOpacity=".19"/><stop offset="1" stopColor="#000" stopOpacity="0"/></linearGradient><radialGradient id="vidAmbient"><stop stopColor="#fff0d8" stopOpacity=".22"/><stop offset="1" stopColor="#171411" stopOpacity=".28"/></radialGradient><radialGradient id="vidPolish"><stop stopColor="#fff5df" stopOpacity=".29"/><stop offset="1" stopColor="#fff5df" stopOpacity="0"/></radialGradient><linearGradient id="vidEdgeShade" x2="0" y2="1"><stop stopColor="#181410" stopOpacity=".38"/><stop offset=".22" stopColor="#181410" stopOpacity="0"/><stop offset=".8" stopColor="#181410" stopOpacity="0"/><stop offset="1" stopColor="#181410" stopOpacity=".16"/></linearGradient></defs>
  <rect width="1000" height="625" fill="#777"/><rect width="1000" height="520" fill="url(#vidAmbient)"/>
- <g clipPath="url(#vidFloorClip)">
+ <g>
+<defs>
+<linearGradient id="vfStone"><stop stopColor="#65503a"/><stop offset=".18" stopColor="#d5b68b"/><stop offset=".48" stopColor="#b89a73"/><stop offset=".8" stopColor="#e1c49a"/><stop offset="1" stopColor="#51402e"/></linearGradient>
+<linearGradient id="vfGold" x2="0" y2="1"><stop stopColor="#f3d4a0"/><stop offset=".25" stopColor="#987044"/><stop offset=".55" stopColor="#47301d"/><stop offset=".8" stopColor="#b88b50"/><stop offset="1" stopColor="#e4bc80"/></linearGradient>
+<linearGradient id="vfWall"><stop stopColor="#32271e"/><stop offset=".5" stopColor="#655344"/><stop offset="1" stopColor="#241d18"/></linearGradient>
+<linearGradient id="vfFan"><stop stopColor="#75502e"/><stop offset=".5" stopColor="#e7c28c"/><stop offset="1" stopColor="#a17442"/></linearGradient>
+</defs>
+<rect width="1000" height="520" fill="url(#vfWall)"/>
+<g fill="#d7ad78" opacity=".12">{[0,1,2,3].map(i=><path key={i} d={`M0 ${i*65}L390 ${i*65+320}L350 ${i*65+320}L0 ${i*65+35}Z`}/>)}</g>
+<path d="M155 520V222Q155 163 222 163H778Q845 163 845 222V520" fill="#18130f" opacity=".36"/>
+{[80,820].map(x=><g key={x}>
+<rect x={x+9} y="155" width="100" height="365" fill="#100c09" opacity=".6"/>
+<rect x={x+8} y="176" width="84" height="288" fill="url(#vfStone)"/>
+{Array.from({length:7},(_,i)=><g key={i}><rect x={x+17+i*10} y="190" width="5" height="263" fill="#60482f"/><rect x={x+22+i*10} y="190" width="1.5" height="263" fill="#ead0a6"/></g>)}
+{[[0,151,100,12],[5,163,90,14],[9,177,82,10],[4,454,92,10],[0,464,100,8]].map(([dx,y,w,h],i)=><rect key={i} x={x+dx} y={y} width={w} height={h} fill="url(#vfStone)" stroke="#725536"/>)}
+<rect x={x} y="472" width="100" height="48" fill="#191613" stroke="#8e6b43"/><rect x={x+12} y="480" width="76" height="40" fill="#24201b" stroke="#b48a52" strokeWidth="2"/>
+</g>)}
+<path d="M170 231V220Q170 165 230 165H770Q830 165 830 220V231" fill="none" stroke="#1a120c" strokeWidth="20"/>
+<path d="M170 231V220Q170 165 230 165H770Q830 165 830 220V231" fill="none" stroke="url(#vfGold)" strokeWidth="10"/>
+<path d="M170 231V220Q170 165 230 165H770Q830 165 830 220V231" fill="none" stroke="#332216" strokeWidth="3"/>
+<rect x="95" y="94" width="810" height="62" rx="30" fill="#15120f" stroke="url(#vfGold)" strokeWidth="7"/>
+{[107,119,131,143].map(y=><path key={y} d={`M102 ${y}H898`} stroke="url(#vfGold)" strokeWidth="3"/>)}
+<g stroke="url(#vfGold)" strokeWidth="3" strokeLinejoin="miter">{[[414,94,443,94,484,153,468,153],[438,82,469,82,492,153,480,153],[461,68,487,68,499,153,490,153],[483,56,517,56,510,153,490,153],[513,68,539,68,510,153,501,153],[531,82,562,82,520,153,508,153],[557,94,586,94,532,153,516,153]].map((q,i)=><polygon key={i} points={q.join(" ")} fill="url(#vfFan)"/>)}</g>
+</g>
+<g clipPath="url(#vidFloorClip)">
  <rect y="520" width="1000" height="105" fill="#211e1b"/>{tiles()}
  {[[0,1000,100,"#624332"],[4,996,98,"#e8d5b4"],[8,992,96,"#704832"],[12,988,94,"#ead8bb"],[16,984,92,"#292827"],[32,968,81,"#ead8bb"],[36,964,79,"#704832"],[40,960,77,"#ead8bb"],[42,958,76,"#211e1b"]].map(([l,r,b,c],i)=><polygon key={i} points={band(l,r,b)} fill={c}/>)}
  <g clipPath="url(#vidInnerMosaic)">{tiles()}</g>
