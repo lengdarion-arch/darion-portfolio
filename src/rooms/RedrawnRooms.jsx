@@ -206,7 +206,7 @@ function Research({onProject,Artwork}){
  {ids.slice(0,3).map((id,i)=>click(id,byId[id].name,onProject,<g transform={`translate(${300+i*150} 578) rotate(${i===1?3:-5})`}><ellipse cy="19" rx="66" ry="9" fill="#352a22" opacity=".5"/><path d="M-58-27H-18L-10-34H48L63 21H-65Z" fill={['#b46b51','#777f70','#c4a16c'][i]} stroke="#e2cfaa" strokeWidth="2"/><path className="folder-paper" d="M-49-21H43L52 9H-55Z" fill="#e9dfc5"/><path d="M-40-14H35M-38-8H20" stroke="#8b8b78"/><path className="folder-flap" d="M-65 21L63 21L52 4H-55Z" fill="#a27c4d" stroke="#72533a"/><text y="2" textAnchor="middle" fontSize="10" fill="#34483d">{byId[id].name.slice(0,18)}</text></g>))}
  </RoomShell>;
 }
-function Video(){
+function Video({onProject,Artwork}){
  const P=(x,y)=>{const t=y/100;const k=.83/(1-.17*t);return [500+(x-500)*k,520+105*t*k]};
  const poly=pts=>pts.map(([x,y])=>P(x,y).join(",")).join(" ");
  const band=(l,r,b)=>poly([[l,-4],[r,-4],[r,b],[l,b]]);
@@ -261,6 +261,22 @@ function Video(){
 <path d="M183 222V214Q183 165 235 165H765Q817 165 817 214V222" fill="none" stroke="url(#vfArch)" strokeWidth="10"/>
 <path d="M183 222V214Q183 165 235 165H765Q817 165 817 214V222" fill="none" stroke="#f0cc96" strokeWidth="1.8"/>
 <g stroke="#9c7547" strokeWidth="1.4" strokeLinejoin="miter">{Array.from({length:5},(_,i)=>{const x=294+i*34,y=96-i*20,b=453+i*8;const q=[x,y,x+48,y-9,b+12,149,b,149];return <g key={i}><polygon points={q.join(" ")} fill="url(#vfFan)"/><path d={`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}`} fill="none" stroke="#e8c995" strokeWidth="1.1"/><polygon points={q.map((n,j)=>j%2===0?1000-n:n).join(" ")} fill="url(#vfFanR)"/></g>})}<path d="M462 1H538L512 149H488Z" fill="url(#vfFan)"/></g><rect x="467" y="149" width="66" height="5" fill="url(#vfBeam)"/>
+</g>
+<defs><radialGradient id="tvGlass"><stop stopColor="#a7c7b8" stopOpacity=".13"/><stop offset=".8" stopColor="#193a3c" stopOpacity=".12"/><stop offset="1" stopColor="#101e23" stopOpacity=".8"/></radialGradient><linearGradient id="vidCabinet" x2="0" y2="1"><stop stopColor="#b99565"/><stop offset="1" stopColor="#483022"/></linearGradient></defs>
+<g>
+<rect x="397" y="194" width="206" height="326" fill="#100d0a" stroke="url(#vfTrim)" strokeWidth="5"/>
+<rect x="405" y="223" width="190" height="297" fill="url(#vfRecess)" stroke="#98764c" strokeWidth="2"/>
+{[false,true].map(m=><g key={String(m)} transform={m?"translate(1000 0) scale(-1 1)":undefined}>{[0,1,2,3].map(i=><path key={i} d={`M496 514L${414+i*19} ${380-i*40}L${425+i*19} ${372-i*40}Z`} fill="url(#vfRelief)" stroke="#a78656" strokeWidth="1.2"/>)}</g>)}
+<path d="M500 224V520" stroke="#0a0806" strokeWidth="3"/><path d="M477 215A23 17 0 0 1 523 215Z" fill="url(#vfTrim)" stroke="#3c2a1b"/><path d="M500 213L509 202" stroke="#35251a" strokeWidth="2"/><rect x="607" y="344" width="8" height="23" rx="2" fill="#a48659"/><circle cx="611" cy="351" r="2.5" fill="#ffe0a0"/>
+{[193,623].map(x=><g key={x}><rect x={x} y="222" width="184" height="270" rx="4" fill="#17120e" stroke="#80603d"/>{[355,490].map(y=><g key={y}><path d={`M${x} ${y-5}h184l5 5h-194Z`} fill="#98774e"/><rect x={x-5} y={y} width="194" height="7" fill="url(#vfBeam)"/></g>)}</g>)}
+{[['business-as-usual',285,289],['sp-mad-video',715,289],['delete-this-memory',285,424],['moving-in-melaka',715,424]].map(([id,x,y],i)=>click(id,byId[id].name,onProject,<g transform={`translate(${x} ${y})`}>
+<ellipse cy="60" rx="82" ry="5" fill="#080604" opacity=".8"/>
+<g transform="scale(.70 .72)"><rect x="-123" y="-75" width="246" height={i===0?148:159} rx={[28,19,5,10][i]} fill={["#c1a77e","#b9a68b","url(#vidCabinet)","#705b46"][i]} stroke="#4b3828" strokeWidth="4"/>
+<rect x="-116" y="-68" width="232" height="145" rx={[25,16,5,9][i]} fill="none" stroke="#d1b78c" strokeWidth="2"/>
+<g transform="translate(20 0) scale(.91 1)"><svg x="-136" y="-56" width="211" height="121" viewBox="0 0 211 121" overflow="hidden"><defs><clipPath id={`screen-${i}`}><rect width="211" height="121" rx="16"/></clipPath></defs><g clipPath={`url(#screen-${i})`}>{art(Artwork,id,0,0,211,121)}<rect width="211" height="121" fill="url(#tvGlass)"/><rect width="211" height="121" filter="url(#rNoise)" className="crt-noise"/><rect width="211" height="121" fill="url(#rScan)"/><rect width="211" height="10" fill="#d8ead5" className="crt-roll"/></g></svg></g>
+<circle cx="102" cy="-32" r={i===1?10:8} fill="#cbb58e" stroke="#51402d" strokeWidth="2"/><circle cx="102" cy="-7" r="6" fill="#b39a73"/>{Array.from({length:5},(_,j)=><path key={j} d={`M94 ${17+j*7}h16`} stroke="#453527" strokeWidth="2"/>)}<circle cx="102" cy="65" r="3" fill="#f4a65d" className="equipment-led"/>
+{i===0&&<path d="M-25 76H25L35 84H-35Z" fill="#bfa477"/>}
+</g></g>))}
 </g>
 <g clipPath="url(#vidFloorClip)">
  <rect y="520" width="1000" height="105" fill="#211e1b"/>{tiles()}
