@@ -207,29 +207,20 @@ function Research({onProject,Artwork}){
  </RoomShell>;
 }
 function Video(){
- const P=(x,y)=>[500+(x-500)*(.92+.08*y/105),520+y];
- const poly=(pts)=>pts.map(([x,y])=>P(x,y).join(",")).join(" ");
- const rect=(l,t,r,b)=>poly([[l,t],[r,t],[r,b],[l,b]]);
- const tile=(x,y)=>poly([[x+10,y],[x+50,y],[x+60,y+4],[x+60,y+16],[x+50,y+20],[x+10,y+20],[x,y+16],[x,y+4]]);
+ const P=(x,y)=>{const t=y/100;const k=.83/(1-.17*t);return [500+(x-500)*k,520+105*t*k]};
+ const poly=pts=>pts.map(([x,y])=>P(x,y).join(",")).join(" ");
+ const band=(l,r,b)=>poly([[l,-4],[r,-4],[r,b],[l,b]]);
+ const tile=(x,y)=>poly([[x+11,y],[x+49,y],[x+60,y+6],[x+60,y+24],[x+49,y+30],[x+11,y+30],[x,y+24],[x,y+6]]);
+ const tiles=()=>Array.from({length:5},(_,j)=>Array.from({length:24},(_,i)=><polygon key={j+"-"+i} points={tile(i*60-220,j*30-12)} fill={(i+j)%5===0?"#d9c9b3":"#e8dac4"} stroke="#958777" strokeWidth=".4"/>));
  return <g>
- <defs><clipPath id="vidFloorClip"><rect y="520" width="1000" height="105"/></clipPath><linearGradient id="vidTileShade" x2="0" y2="1"><stop stopColor="#000" stopOpacity=".12"/><stop offset="1" stopColor="#000" stopOpacity="0"/></linearGradient></defs>
+ <defs><clipPath id="vidFloorClip"><rect y="520" width="1000" height="105"/></clipPath><clipPath id="vidInnerMosaic"><polygon points={band(42,958,76)}/></clipPath><linearGradient id="vidTileShade" x2="0" y2="1"><stop stopColor="#000" stopOpacity=".19"/><stop offset="1" stopColor="#000" stopOpacity="0"/></linearGradient></defs>
  <rect width="1000" height="625" fill="#777"/>
  <g clipPath="url(#vidFloorClip)">
- <rect y="520" width="1000" height="105" fill="#181716"/>
- {Array.from({length:7},(_,j)=>Array.from({length:22},(_,i)=><polygon key={j+"-"+i} points={tile(i*60-160,j*20-2)} fill={(i+j)%4===0?"#d9c9b4":"#e3d5c2"} stroke="#82786b" strokeWidth=".35"/>))}
- <polygon points={rect(8,0,992,96)} fill="#3b3029"/>
- <polygon points={rect(12,2,988,94)} fill="#ead7b7"/>
- <polygon points={rect(15,4,985,92)} fill="#754c35"/>
- <polygon points={rect(19,6,981,90)} fill="#e9d5b4"/>
- <polygon points={rect(23,8,977,88)} fill="#292929"/>
- <polygon points={rect(38,67,962,73)} fill="#e9d5b4"/>
- <polygon points={rect(37,0,963,68)} fill="#ead7b7"/>
- <polygon points={rect(41,0,959,66)} fill="#754c35"/>
- <polygon points={rect(44,0,956,64)} fill="#181716"/>
- <defs><clipPath id="vidInnerMosaic"><polygon points={rect(46,0,954,63)}/></clipPath></defs>
- <g clipPath="url(#vidInnerMosaic)">{Array.from({length:4},(_,j)=>Array.from({length:20},(_,i)=><polygon key={j+"-"+i} points={tile(i*60-100,j*20-2)} fill={(i+j)%5===0?"#dfcfba":"#e7d9c6"} stroke="#82786b" strokeWidth=".35"/>))}</g>
- {Array.from({length:6},(_,i)=>{const x=26+i*158;return <g key={i}><polygon points={poly([[x+19,80],[x+30,74],[x+137,74],[x+148,80],[x+137,86],[x+30,86]])} fill="#55504b" stroke="#e8d3b1" strokeWidth="1.2"/><polygon points={poly([[x,80],[x+12,74],[x+24,80],[x+12,86]])} fill="#262321" stroke="#ead7b7" strokeWidth="1.5"/><polyline points={poly([[x-4,73],[x+12,80],[x-4,87]])} fill="none" stroke="#ead7b7" strokeWidth="1.3"/></g>})}
- {[30,970].map(x=><g key={x}>{[13,35,57].map(y=><polygon key={y} points={poly([[x,y-7],[x+5,y],[x,y+7],[x-5,y]])} fill="#55504b" stroke="#ead7b7" strokeWidth="1.2"/>)}</g>)}
+ <rect y="520" width="1000" height="105" fill="#211e1b"/>{tiles()}
+ {[[0,1000,100,"#624332"],[4,996,98,"#e8d5b4"],[8,992,96,"#704832"],[12,988,94,"#ead8bb"],[16,984,92,"#292827"],[32,968,81,"#ead8bb"],[36,964,79,"#704832"],[40,960,77,"#ead8bb"],[42,958,76,"#211e1b"]].map(([l,r,b,c],i)=><polygon key={i} points={band(l,r,b)} fill={c}/>)}
+ <g clipPath="url(#vidInnerMosaic)">{tiles()}</g>
+ {Array.from({length:7},(_,i)=>{const x=65+i*145;return <g key={i}><polygon points={poly([[x-15,86.5],[x,81],[x+15,86.5],[x,92]])} fill="#292827" stroke="#ead8bb" strokeWidth="2"/><polyline points={poly([[x-27,81],[x-12,86.5],[x-27,92]])} fill="none" stroke="#ead8bb" strokeWidth="1.8"/><polyline points={poly([[x+27,81],[x+12,86.5],[x+27,92]])} fill="none" stroke="#ead8bb" strokeWidth="1.8"/></g>})}
+ {[24,976].map(x=><g key={x}>{[12,42,72].map(y=><polygon key={y} points={poly([[x,y-9],[x+8,y],[x,y+9],[x-8,y]])} fill="#292827" stroke="#ead8bb" strokeWidth="1.6"/>)}</g>)}
  <rect y="520" width="1000" height="105" fill="url(#vidTileShade)"/>
  </g></g>;
 }
