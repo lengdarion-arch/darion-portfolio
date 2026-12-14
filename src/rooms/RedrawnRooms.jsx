@@ -225,11 +225,7 @@ function Video(){
  {[145,380,615,850].map((x,i)=><path key={i} d={`M${x} 529l-10 37`} stroke="#111" strokeWidth="1"/>)}
  <path d="M0 554H1000M0 560H1000" stroke="#d4d4d4" strokeWidth="1.5"/>
  <path d="M0 557H1000" stroke="#080808" strokeWidth="2"/>
- <path d="M160 529H205L325 566H250Z M640 529H680L790 566H730Z" fill="#fff" opacity=".34"/>
- <path d="M180 529H190L288 566H276Z M655 529H663L764 566H753Z" fill="#fff" opacity=".55"/>
  </g>
- <path d="M0 520H145L310 566H70Z M380 520H485L690 566H520Z M770 520H880L1000 549V566H930Z" fill="#050505" opacity=".83"/>
- <path d="M145 520H157L326 566H310Z M485 520H491L701 566H690Z" fill="#ddd" opacity=".45"/>
  <rect y="566" width="1000" height="10" fill="#171717"/><path d="M0 568H1000" stroke="#666" strokeWidth="1"/>{Array.from({length:9},(_,i)=><path key={i} d={`M${i*137-8} 567v8`} stroke="#050505" strokeWidth="2"/>)}
  <path d="M0 566H1000" stroke="#d0d0d0" strokeWidth="2"/>
  <path d="M0 575H1000" stroke="#080808" strokeWidth="3"/>
