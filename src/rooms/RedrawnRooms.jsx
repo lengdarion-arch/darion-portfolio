@@ -220,10 +220,15 @@ function Video(){
  <path d="M0 520H1000V525H0Z" fill="#171717"/>
  <path d="M0 525H1000V529H0Z" fill="#222" opacity=".5"/>
  <g clipPath="url(#vidMarbleClip)">
- {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${i*137-65} 0)`}><path d="M0 529H137L151 566H-8Z" fill={i%3===0?"#999":i%3===1?"#303030":"#626262"} opacity=".45"/><path d="M12 529l23 9 12 -2 19 11 24 4 18 15M35 538l-8 9 -19 8M66 547l12 -9 19 -9M90 551l22 -4 19 4" fill="none" stroke="#ddd" strokeWidth=".65" opacity=".55"/><path d="M0 529L-8 566" stroke="#080808" strokeWidth="1.3"/><path d="M1 529L-7 566" stroke="#aaa" strokeWidth=".5"/></g>)}
- <path d="M180 529H265L370 566H245Z M620 529H688L810 566H710Z" fill="#eee" opacity=".32"/>
+ <rect y="529" width="1000" height="37" fill="#252525"/>
+ {Array.from({length:17},(_,i)=><path key={i} d={`M-30 ${525+i*3} C110 ${507+i*3} 175 ${550+i*3} 310 ${535+i*3} S490 ${516+i*3} 620 ${537+i*3} S850 ${516+i*3} 1030 ${541+i*3}`} fill="none" stroke={i%4===0?"#aaa":i%3===0?"#555":"#393939"} strokeWidth={i%4===0?1.2:2.4} opacity=".8"/>)}
+ {[145,380,615,850].map((x,i)=><path key={i} d={`M${x} 529l-10 37`} stroke="#111" strokeWidth="1"/>)}
+ <path d="M0 554H1000M0 560H1000" stroke="#d4d4d4" strokeWidth="1.5"/>
+ <path d="M0 557H1000" stroke="#080808" strokeWidth="2"/>
+ <path d="M160 529H205L325 566H250Z M640 529H680L790 566H730Z" fill="#fff" opacity=".34"/>
+ <path d="M180 529H190L288 566H276Z M655 529H663L764 566H753Z" fill="#fff" opacity=".55"/>
  </g>
- <path d="M0 520H145L310 566H70Z M380 520H485L690 566H520Z M770 520H880L1000 549V566H930Z" fill="#050505" opacity=".88"/>
+ <path d="M0 520H145L310 566H70Z M380 520H485L690 566H520Z M770 520H880L1000 549V566H930Z" fill="#050505" opacity=".83"/>
  <path d="M145 520H157L326 566H310Z M485 520H491L701 566H690Z" fill="#ddd" opacity=".45"/>
  <rect y="566" width="1000" height="10" fill="#171717"/><path d="M0 568H1000" stroke="#666" strokeWidth="1"/>{Array.from({length:9},(_,i)=><path key={i} d={`M${i*137-8} 567v8`} stroke="#050505" strokeWidth="2"/>)}
  <path d="M0 566H1000" stroke="#d0d0d0" strokeWidth="2"/>
