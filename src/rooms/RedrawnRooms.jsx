@@ -154,7 +154,8 @@ function Ads({onProject,onObject}){
 
 function Research({onProject,Artwork}){
  const ids=['nintendo','adidas','handle-with-care','instant-noodles','mr-bean'];
- return <RoomShell wall="#39706b" side="#24454a" ceiling="#24383d" floor="#a07b55" carpet>
+ return <RoomShell wall="#39706b" side="#24454a" ceiling="#24383d" floor="#a07b55">
+ <g pointerEvents="none" clipPath="url(#shellFloorClip)"><path d="M98 422H902L1000 515V625H0V515Z" fill="#51291f"/>{Array.from({length:12},(_,row)=>Array.from({length:25},(_,col)=>{const x=(col-12)*96+(row%2)*48,z=row*83-42;const project=(u,v)=>{const s=1/(1+v*.0018);return [500+u*s,625-v*.55*s]};const hex=(r)=>Array.from({length:6},(_,i)=>{const a=(i*60+30)*Math.PI/180;return project(x+r*Math.cos(a),z+r*Math.sin(a)).join(',')}).join(' ');return <g key={row+'-'+col}><polygon points={hex(55.4)} fill="#e8780b"/><polygon points={hex(39)} fill="#51291f"/><polygon points={hex(24)} fill="#a52b20"/></g>}))}<path d="M98 422H902L1000 515V625H0V515Z" fill="url(#shellFloor)" opacity=".3"/></g>
  <City x={142} y={88} w={710} h={210} night panes={5}/>
  <g pointerEvents="none">{Array.from({length:4},(_,i)=><g key={i}><path d={`M147 ${96+i*12}H847`} stroke="#a49c83" strokeWidth="6"/><path d={`M147 ${99+i*12}H847`} stroke="#172e33" strokeWidth="2"/></g>)}<path d="M168 297L318 297L680 625H460Z" fill="#e8c38a" opacity=".12"/>{Array.from({length:7},(_,i)=><path key={i} d={`M${180+i*18} 297L${210+i*18} 297L${510+i*32} 625H${470+i*32}Z`} fill="#f2d6a1" opacity=".055"/>)}</g>
  <g pointerEvents="none"><path d="M103 305H897V319H103Z" fill="#b78b58"/><path d="M103 319H897V325H103Z" fill="#483c30"/><rect x="110" y="332" width="780" height="84" fill="#254b49" opacity=".55"/><path d="M112 333H888" stroke="#d3b37a" strokeWidth="2"/></g>{lamp(310,35,'#bd8d50')}{lamp(680,35,'#bd8d50')}
