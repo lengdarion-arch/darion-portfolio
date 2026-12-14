@@ -212,18 +212,20 @@ function Video(){
  <linearGradient id="vidRoad" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#080808"/><stop offset=".25" stopColor="#292929"/><stop offset=".7" stopColor="#161616"/><stop offset="1" stopColor="#080808"/></linearGradient>
  <linearGradient id="vidPave" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#393939"/><stop offset=".65" stopColor="#858585"/><stop offset="1" stopColor="#aaa"/></linearGradient>
  <linearGradient id="vidGlint" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#eee" stopOpacity=".7"/><stop offset="1" stopColor="#aaa" stopOpacity="0"/></linearGradient>
- <clipPath id="vidGroundClip"><rect y="520" width="1000" height="105"/></clipPath>
+ <linearGradient id="vidMarble" x2="0" y2="1"><stop stopColor="#161616"/><stop offset=".42" stopColor="#555"/><stop offset=".75" stopColor="#242424"/><stop offset="1" stopColor="#777"/></linearGradient><clipPath id="vidMarbleClip"><rect y="529" width="1000" height="37"/></clipPath><clipPath id="vidGroundClip"><rect y="520" width="1000" height="105"/></clipPath>
  </defs>
  <rect width="1000" height="625" fill="#777"/>
  <g clipPath="url(#vidGroundClip)">
- <rect y="520" width="1000" height="46" fill="url(#vidPave)"/>
+ <rect y="520" width="1000" height="46" fill="url(#vidMarble)"/>
  <path d="M0 520H1000V525H0Z" fill="#171717"/>
  <path d="M0 525H1000V529H0Z" fill="#222" opacity=".5"/>
- <path d="M0 550H1000" stroke="#242424" strokeOpacity=".45"/>
- {[-80,155,390,625,860].map((x,i)=><path key={i} d={`M${x} 520l-14 30m${i%2?100:120} 0l-9 16`} stroke="#292929" strokeOpacity=".65" fill="none"/>)}
- <path d="M0 520H145L310 566H70Z M380 520H485L690 566H520Z M770 520H880L1000 549V566H930Z" fill="#111" opacity=".85"/>
+ <g clipPath="url(#vidMarbleClip)">
+ {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${i*137-65} 0)`}><path d="M0 529H137L151 566H-8Z" fill={i%3===0?"#999":i%3===1?"#303030":"#626262"} opacity=".45"/><path d="M12 529l23 9 12 -2 19 11 24 4 18 15M35 538l-8 9 -19 8M66 547l12 -9 19 -9M90 551l22 -4 19 4" fill="none" stroke="#ddd" strokeWidth=".65" opacity=".55"/><path d="M0 529L-8 566" stroke="#080808" strokeWidth="1.3"/><path d="M1 529L-7 566" stroke="#aaa" strokeWidth=".5"/></g>)}
+ <path d="M180 529H265L370 566H245Z M620 529H688L810 566H710Z" fill="#eee" opacity=".32"/>
+ </g>
+ <path d="M0 520H145L310 566H70Z M380 520H485L690 566H520Z M770 520H880L1000 549V566H930Z" fill="#050505" opacity=".88"/>
  <path d="M145 520H157L326 566H310Z M485 520H491L701 566H690Z" fill="#ddd" opacity=".45"/>
- <rect y="566" width="1000" height="10" fill="#242424"/>
+ <rect y="566" width="1000" height="10" fill="#171717"/><path d="M0 568H1000" stroke="#666" strokeWidth="1"/>{Array.from({length:9},(_,i)=><path key={i} d={`M${i*137-8} 567v8`} stroke="#050505" strokeWidth="2"/>)}
  <path d="M0 566H1000" stroke="#d0d0d0" strokeWidth="2"/>
  <path d="M0 575H1000" stroke="#080808" strokeWidth="3"/>
  <rect y="577" width="1000" height="48" fill="url(#vidRoad)"/>
@@ -270,5 +272,5 @@ function Graphic({onProject,onObject,Artwork}){
 }
 export default function RedrawnRooms({department,onObject,onProject,Artwork,Definitions}){
  const render=department==='ux'?<UX onProject={onProject} Artwork={Artwork}/>:department==='photo'?<Photo onProject={onProject} onObject={onObject} Artwork={Artwork}/>:department==='ad'?<Ads onProject={onProject} onObject={onObject} Artwork={Artwork}/>:department==='research'?<Research onProject={onProject} Artwork={Artwork}/>:department==='video'?<Video onProject={onProject} Artwork={Artwork}/>:department==='graphic'?<Graphic onProject={onProject} onObject={onObject} Artwork={Artwork}/>:<Hub onObject={onObject}/>;
- return <svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" className="office-svg redrawn-office"  role="group" aria-label={department?'Interactive '+department+' office':'Interactive creative office'}><D/><Definitions/>{render}<rect width="1000" height="625" fill="url(#rVignette)" opacity={department==="graphic"?.08:1} pointerEvents="none"/>{department&&<g transform={department==="ad"?"translate(35 22)":"translate(18 22)"} pointerEvents="none"><rect width="272" height="32" fill={department==="graphic"?"#171717":"#1b3434"} fillOpacity=".86" stroke={department==="graphic"?"#bdbdbd":"#d1bb92"} strokeOpacity=".6"/><text x="136" y="21" textAnchor="middle" fontSize="11" letterSpacing="2.1" fill={department==="graphic"?"#ffffff":"#f4e6cb"}>{({ux:"UX & INTERACTIVE DESIGN",photo:"PHOTOGRAPHY",ad:"ADVERTISING & CAMPAIGNS",research:"RESEARCH & STRATEGY",graphic:"GRAPHIC DESIGN",video:"VIDEO & CONTENT PRODUCTION"})[department]}</text></g>}<rect width="1000" height="625" fill="url(#rGrain)" opacity={department==="graphic"?.025:.456} pointerEvents="none"/></svg>;
+ return <svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" className="office-svg redrawn-office"  role="group" aria-label={department?'Interactive '+department+' office':'Interactive creative office'}><D/><Definitions/>{render}<rect width="1000" height="625" fill="url(#rVignette)" opacity={department==="video"?0:(department==="graphic"||department==="video")?.08:1} pointerEvents="none"/>{department&&<g transform={department==="ad"?"translate(35 22)":"translate(18 22)"} pointerEvents="none"><rect width="272" height="32" fill={(department==="graphic"||department==="video")?"#171717":"#1b3434"} fillOpacity=".86" stroke={(department==="graphic"||department==="video")?"#bdbdbd":"#d1bb92"} strokeOpacity=".6"/><text x="136" y="21" textAnchor="middle" fontSize="11" letterSpacing="2.1" fill={(department==="graphic"||department==="video")?"#ffffff":"#f4e6cb"}>{({ux:"UX & INTERACTIVE DESIGN",photo:"PHOTOGRAPHY",ad:"ADVERTISING & CAMPAIGNS",research:"RESEARCH & STRATEGY",graphic:"GRAPHIC DESIGN",video:"VIDEO & CONTENT PRODUCTION"})[department]}</text></g>}<rect width="1000" height="625" fill="url(#rGrain)" opacity={department==="video"?0:(department==="graphic"||department==="video")?.025:.456} pointerEvents="none"/></svg>;
 }
