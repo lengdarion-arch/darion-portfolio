@@ -211,19 +211,19 @@ function Video(){
  const poly=(pts)=>pts.map(([x,y])=>project(x,y).join(",")).join(" ");
  const tile=(x,y)=>poly([[x+10,y],[x+50,y],[x+60,y+10],[x+60,y+30],[x+50,y+40],[x+10,y+40],[x,y+30],[x,y+10]]);
  return <g>
- <defs><clipPath id="vidTileField"><polygon points={poly([[38,0],[962,0],[962,78],[38,78]])}/></clipPath><linearGradient id="vidTileShade" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#000" stopOpacity=".27"/><stop offset="1" stopColor="#000" stopOpacity="0"/></linearGradient></defs>
+ <defs><clipPath id="vidTileField"><polygon points={"0,520 1000,520 1000,625 0,625"}/></clipPath><linearGradient id="vidTileShade" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#000" stopOpacity=".27"/><stop offset="1" stopColor="#000" stopOpacity="0"/></linearGradient></defs>
  <rect width="1000" height="625" fill="#777"/>
  <rect y="520" width="1000" height="105" fill="#101010"/>
  <g clipPath="url(#vidTileField)">
- <polygon points={poly([[0,0],[1000,0],[1000,100],[0,100]])} fill="#111"/>
- {Array.from({length:3},(_,j)=>Array.from({length:18},(_,i)=><polygon key={j+"-"+i} points={tile(i*60-40,j*40-20)} fill={(i+j)%3===0?"#bcbcbc":"#cecece"} stroke="#666" strokeWidth=".45"/>))}
+ <polygon points={"0,520 1000,520 1000,625 0,625"} fill="#111"/>
+ {Array.from({length:4},(_,j)=>Array.from({length:22},(_,i)=><polygon key={j+"-"+i} points={tile(i*60-160,j*40-20)} fill={(i+j)%3===0?"#c8b8a3":"#e0d2be"} stroke="#666" strokeWidth=".45"/>))}
  <rect y="520" width="1000" height="105" fill="url(#vidTileShade)"/>
  </g>
- <g fill="none" strokeLinejoin="miter">
- {[8,13,33,38].map((n)=><polygon key={n} points={poly([[n,-5],[1000-n,-5],[1000-n,100-n/2],[n,100-n/2]])} stroke={n===13||n===33?"#aaa":"#eee"} strokeWidth="1.15"/>)}
+ <g><polygon points={poly([[8,-5],[38,-5],[38,78],[962,78],[962,-5],[992,-5],[992,96],[8,96]])} fill="#39312c"/></g><g fill="none" strokeLinejoin="miter">
+ {[8,13,33,38].map((n)=><polygon key={n} points={poly([[n,-5],[1000-n,-5],[1000-n,100-n/2],[n,100-n/2]])} stroke={n===13||n===33?"#a77e57":"#f1dfbd"} strokeWidth="1.15"/>)}
  </g>
- {Array.from({length:8},(_,i)=>{const x=38+i*116;return <g key={i}><polygon points={poly([[x+5,85],[x+15,80],[x+101,80],[x+111,85],[x+101,90],[x+15,90]])} fill="#555" stroke="#aaa" strokeWidth=".8"/><polygon points={poly([[x,79],[x+8,85],[x,91],[x-8,85]])} fill="#171717" stroke="#eee" strokeWidth="1"/></g>})}
- {[21,979].map(x=><g key={x}>{[13,36,59].map(y=><polygon key={y} points={poly([[x,y-8],[x+8,y],[x,y+8],[x-8,y]])} fill="#444" stroke="#ddd" strokeWidth="1"/>)}</g>)}
+ {Array.from({length:8},(_,i)=>{const x=38+i*116;return <g key={i}><polygon points={poly([[x+5,85],[x+15,80],[x+101,80],[x+111,85],[x+101,90],[x+15,90]])} fill="#65594d" stroke="#d3b38c" strokeWidth=".8"/><polygon points={poly([[x,79],[x+8,85],[x,91],[x-8,85]])} fill="#171717" stroke="#f1dfbd" strokeWidth="1"/></g>})}
+ {[21,979].map(x=><g key={x}>{[13,36,59].map(y=><polygon key={y} points={poly([[x,y-8],[x+8,y],[x,y+8],[x-8,y]])} fill="#65594d" stroke="#f1dfbd" strokeWidth="1"/>)}</g>)}
  <path d="M0 520H1000" stroke="#111" strokeWidth="2"/>
  </g>;
 }
