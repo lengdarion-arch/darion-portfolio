@@ -209,33 +209,21 @@ function Research({onProject,Artwork}){
 function Video(){
  return <g>
  <defs>
- <linearGradient id="vidRoad" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#080808"/><stop offset=".25" stopColor="#292929"/><stop offset=".7" stopColor="#161616"/><stop offset="1" stopColor="#080808"/></linearGradient>
- <linearGradient id="vidPave" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#393939"/><stop offset=".65" stopColor="#858585"/><stop offset="1" stopColor="#aaa"/></linearGradient>
- <linearGradient id="vidGlint" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#eee" stopOpacity=".7"/><stop offset="1" stopColor="#aaa" stopOpacity="0"/></linearGradient>
- <linearGradient id="vidMarble" x2="0" y2="1"><stop stopColor="#161616"/><stop offset=".42" stopColor="#555"/><stop offset=".75" stopColor="#242424"/><stop offset="1" stopColor="#777"/></linearGradient><clipPath id="vidMarbleClip"><rect y="529" width="1000" height="37"/></clipPath><clipPath id="vidGroundClip"><rect y="520" width="1000" height="105"/></clipPath>
+ <linearGradient id="vidStone" x2="0" y2="1"><stop stopColor="#222"/><stop offset=".6" stopColor="#393939"/><stop offset="1" stopColor="#505050"/></linearGradient>
+ <linearGradient id="vidCurb" x2="0" y2="1"><stop stopColor="#999"/><stop offset=".22" stopColor="#555"/><stop offset=".35" stopColor="#252525"/><stop offset="1" stopColor="#101010"/></linearGradient>
+ <linearGradient id="vidAsphalt" x2="0" y2="1"><stop stopColor="#101010"/><stop offset=".45" stopColor="#292929"/><stop offset="1" stopColor="#151515"/></linearGradient>
  </defs>
  <rect width="1000" height="625" fill="#777"/>
- <g clipPath="url(#vidGroundClip)">
- <rect y="520" width="1000" height="46" fill="url(#vidMarble)"/>
- <path d="M0 520H1000V525H0Z" fill="#171717"/>
- <path d="M0 525H1000V529H0Z" fill="#222" opacity=".5"/>
- <g clipPath="url(#vidMarbleClip)">
- <rect y="529" width="1000" height="37" fill="#252525"/>
- {Array.from({length:17},(_,i)=><path key={i} d={`M-30 ${525+i*3} C110 ${507+i*3} 175 ${550+i*3} 310 ${535+i*3} S490 ${516+i*3} 620 ${537+i*3} S850 ${516+i*3} 1030 ${541+i*3}`} fill="none" stroke={i%4===0?"#aaa":i%3===0?"#555":"#393939"} strokeWidth={i%4===0?1.2:2.4} opacity=".8"/>)}
- {[145,380,615,850].map((x,i)=><path key={i} d={`M${x} 529l-10 37`} stroke="#111" strokeWidth="1"/>)}
- <path d="M0 554H1000M0 560H1000" stroke="#d4d4d4" strokeWidth="1.5"/>
- <path d="M0 557H1000" stroke="#080808" strokeWidth="2"/>
- </g>
- <rect y="566" width="1000" height="10" fill="#171717"/><path d="M0 568H1000" stroke="#666" strokeWidth="1"/>{Array.from({length:9},(_,i)=><path key={i} d={`M${i*137-8} 567v8`} stroke="#050505" strokeWidth="2"/>)}
- <path d="M0 566H1000" stroke="#d0d0d0" strokeWidth="2"/>
- <path d="M0 575H1000" stroke="#080808" strokeWidth="3"/>
- <rect y="577" width="1000" height="48" fill="url(#vidRoad)"/>
- <path d="M0 579H1000" stroke="#000" strokeWidth="3"/>
- <g fill="url(#vidGlint)"><path d="M165 579H218L243 586H206L270 594H232L303 605H245L335 625H135L174 612H145L184 603H161L192 591H174Z"/><path d="M695 579H741L760 587H735L790 596H755L821 610H782L850 625H666L701 611H679L715 600H693L724 589Z"/></g>
- {Array.from({length:24},(_,i)=>{const y=581+i*1.8;const x=160+((i*37)%110)-i*1.4;return <g key={i} stroke={i%3===0?"#ddd":"#080808"} strokeOpacity={i%3===0?.46:.8} strokeWidth={i%3===0?.8:1.5}><path d={`M${x} ${y}h${12+(i*19)%75}`}/><path d={`M${x+535} ${y}h${9+(i*23)%65}`}/></g>})}
- <path d="M0 615H105M390 615H540M840 615H1000" stroke="#888" strokeWidth="2" opacity=".32"/>
- <path d="M0 623H1000" stroke="#000" strokeWidth="4"/>
- </g>
+ <rect y="520" width="1000" height="46" fill="url(#vidStone)"/>
+ <path d="M0 520H1000" stroke="#181818" strokeWidth="3"/>
+ <path d="M190 520L155 566M420 520L407 566M650 520L663 566M880 520L915 566" stroke="#151515" strokeWidth="1.2"/>
+ <g fill="none" stroke="#aaa" strokeWidth=".65" opacity=".23"><path d="M28 563Q67 549 82 548T138 522M222 565Q270 551 285 553T358 521M463 563Q492 545 530 546T580 522M730 565Q768 549 800 546T838 522M935 565Q961 548 995 541"/></g>
+ <rect y="566" width="1000" height="11" fill="url(#vidCurb)"/>
+ <path d="M0 566H1000" stroke="#aaa" strokeWidth="1.3"/>
+ <path d="M155 568v8M407 568v8M663 568v8M915 568v8" stroke="#151515" strokeWidth="1.2"/>
+ <rect y="577" width="1000" height="48" fill="url(#vidAsphalt)"/>
+ <path d="M0 577H1000" stroke="#080808" strokeWidth="2"/>
+ <path d="M45 612H175M435 612H565M825 612H955" stroke="#777" strokeWidth="2" opacity=".55"/>
  </g>;
 }
 
