@@ -171,7 +171,7 @@ function Video({onProject,Artwork}){
  return <g>
  <defs>
  <linearGradient id="phSky" x2="0" y2="1"><stop stopColor="#101a36"/><stop offset="1" stopColor="#4b526e"/></linearGradient>
- <linearGradient id="phStone" x2=".85" y2=".65"><stop stopColor="#202c3b"/><stop offset=".48" stopColor="#46505a"/><stop offset="1" stopColor="#202b36"/></linearGradient>
+ <linearGradient id="phStone" x2=".8" y2="1"><stop stopColor="#555d65"/><stop offset=".5" stopColor="#858780"/><stop offset="1" stopColor="#414950"/></linearGradient>
  <linearGradient id="phGold" x2="0" y2="1"><stop stopColor="#60432b"/><stop offset=".24" stopColor="#e8c48a"/><stop offset=".48" stopColor="#fff0ba"/><stop offset=".72" stopColor="#9e7042"/><stop offset="1" stopColor="#493326"/></linearGradient>
  <linearGradient id="phSign" x2="0" y2="1"><stop stopColor="#fff0c4"/><stop offset=".6" stopColor="#e8c38a"/><stop offset="1" stopColor="#aa7040"/></linearGradient>
  <linearGradient id="phBack" x2="0" y2="1"><stop stopColor="#241e23"/><stop offset=".55" stopColor="#795039"/><stop offset="1" stopColor="#352b2a"/></linearGradient>
@@ -186,8 +186,8 @@ function Video({onProject,Artwork}){
  <circle cx="858" cy="38" r="19" fill="#e7dfc2"/><circle cx="865" cy="32" r="18" fill="#202b46"/>
  <path d="M0 112H40V75H76V112H115V90H146V145H0ZM850 145V86H889V112H920V67H956V102H1000V145Z" fill="#192638"/>
  <rect x="28" y="76" width="944" height="430" rx="12" fill="url(#phStone)"/>
- <rect x="28" y="76" width="944" height="430" rx="12" filter="url(#phTexture)" opacity=".025"/>
- {[34,42,958,966].map(x=><g key={x}><path d={"M"+x+" 82V497"} stroke="#101a26" strokeWidth="3"/><path d={"M"+(x+2)+" 82V497"} stroke="#65717b" strokeOpacity=".45"/></g>)}
+ <rect x="28" y="76" width="944" height="430" rx="12" filter="url(#phTexture)" opacity=".09"/>
+ {[70,930].map(x=><path key={x} d={'M'+x+' 86V496'} stroke="#393c3c" opacity=".45"/>)}
  <path d="M52 166Q52 148 74 148H926Q948 148 948 166V472Q948 493 926 493H74Q52 493 52 472Z" fill="#392e2a" stroke="url(#phGold)" strokeWidth="6"/>
  <path d="M83 170H917L838 226H162Z" fill="#755438"/>
  <path d="M83 170L162 226V425L83 472Z" fill="#443832"/>
