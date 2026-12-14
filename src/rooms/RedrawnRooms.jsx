@@ -230,12 +230,12 @@ function Video(){
 <path d="M145 520V212Q145 161 202 161H798Q855 161 855 212V520Z" fill="#17120e"/>
 <path d="M153 520V216Q153 171 205 171H795Q847 171 847 216V520Z" fill="url(#vfRecess)"/>
 <g clipPath="url(#vfOpening)" fill="#d8b68b" opacity=".10">{[0,1,2].map(i=><path key={i} d={`M130 ${180+i*65}L490 ${440+i*65}H430L130 ${225+i*65}Z`}/>)}</g>
-<g clipPath="url(#vfOpening)" fill="none" stroke="#98734b" strokeWidth="1.5" opacity=".48">
-{[0,1,2,3].map(i=><path key={i} d={`M500 502L${180+i*65} ${205+i*48}M500 502L${820-i*65} ${205+i*48}`}/>)}
-{[0,1,2,3,4].map(i=><path key={i} d={`M500 502L${340+i*30} ${420-i*32}H${660-i*30}L500 502`} fill="#594432" fillOpacity=".25"/>)}
-<path d="M155 484H310V464H350M845 484H690V464H650M480 171L495 502M520 171L505 502"/>
+<g clipPath="url(#vfOpening)" stroke="#98734b" strokeWidth="1.5" strokeLinejoin="miter">
+<g fill="none" opacity=".55"><path d="M155 482H318V452H365M845 482H682V452H635M155 405L310 472H345M845 405L690 472H655M205 190L450 440M795 190L550 440"/></g>
+{[[350,415,380,405,463,502,450,502],[375,390,412,378,475,502,463,502],[410,360,455,348,487,502,475,502],[450,325,480,318,495,502,487,502]].map((q,i)=><g key={i}><polygon points={q.join(" ")} fill="#49372a"/><polygon points={q.map((n,j)=>j%2===0?1000-n:n).join(" ")} fill="#49372a"/></g>)}
+<path d="M480 171H520L505 502H495Z" fill="#594432"/>
 </g><path d="M153 510H847" stroke="#211912" strokeWidth="18"/><path d="M153 506H847" stroke="#9d805c" strokeWidth="3"/>
-{[0,910].map(x=><g key={x}><rect x={x+5} y="178" width="48" height="264" fill="#211c18" stroke="#a78556" strokeWidth="2"/><g transform={`translate(${x+29} 0)`} fill="none" stroke="#b28a56" strokeWidth="1.5"><path d="M-18 430V330Q-18 310 0 290Q18 310 18 330V430M-10 430V325L-20 220H-10L0 290L10 220H20L10 325V430M-5 430V205H5V430M-21 436H21"/></g></g>)}<rect y="63" width="1000" height="18" fill="url(#vfBeam)"/><rect y="81" width="1000" height="12" fill="#34271c"/><rect y="93" width="1000" height="8" fill="url(#vfBeam)"/>
+{[0,942].map(x=><g key={x}><rect x={x+5} y="178" width="48" height="264" fill="#211c18" stroke="#a78556" strokeWidth="2"/><g transform={`translate(${x+29} 0)`} fill="none" stroke="#b28a56" strokeWidth="1.5"><path d="M-18 430V330Q-18 310 0 290Q18 310 18 330V430M-10 430V325L-20 220H-10L0 290L10 220H20L10 325V430M-5 430V205H5V430M-21 436H21"/></g></g>)}<rect y="63" width="1000" height="18" fill="url(#vfBeam)"/><rect y="81" width="1000" height="12" fill="#34271c"/><rect y="93" width="1000" height="8" fill="url(#vfBeam)"/>
 <rect x="57" y="101" width="886" height="50" fill="#211d19" stroke="#a78556" strokeWidth="2"/>
 <path d="M107 109H893L916 126L893 143H107L84 126Z" fill="none" stroke="#a78556" strokeWidth="2"/>
 <rect y="151" width="1000" height="12" fill="url(#vfBeam)"/>
@@ -251,7 +251,7 @@ function Video(){
 <path d="M153 222V214Q153 165 205 165H795Q847 165 847 214V222" fill="none" stroke="#20170f" strokeWidth="17"/>
 <path d="M153 222V214Q153 165 205 165H795Q847 165 847 214V222" fill="none" stroke="#a78556" strokeWidth="8"/>
 <path d="M153 222V214Q153 165 205 165H795Q847 165 847 214V222" fill="none" stroke="#e0bd86" strokeWidth="1.5"/>
-<g transform="translate(500 149) scale(1.9 1.48) translate(-500 -149)" stroke="#795631" strokeWidth="1.4" strokeLinejoin="miter">{[[416,98,445,98,484,149,467,149],[439,86,469,86,492,149,480,149],[462,75,488,75,499,149,490,149],[484,62,516,62,510,149,490,149],[512,75,538,75,510,149,501,149],[531,86,561,86,520,149,508,149],[555,98,584,98,533,149,516,149]].map((q,i)=><polygon key={i} points={q.join(" ")} fill="url(#vfFan)"/>)}</g><rect x="467" y="149" width="66" height="5" fill="url(#vfBeam)"/>
+<g stroke="#795631" strokeWidth="1.4" strokeLinejoin="miter">{Array.from({length:5},(_,i)=>{const x=310+i*30,y=96-i*20,b=453+i*8;const q=[x,y,x+48,y-9,b+12,149,b,149];return <g key={i}><polygon points={q.join(" ")} fill="url(#vfFan)"/><polygon points={q.map((n,j)=>j%2===0?1000-n:n).join(" ")} fill="url(#vfFan)"/></g>})}<path d="M466 8H534L512 149H488Z" fill="url(#vfFan)"/></g><rect x="467" y="149" width="66" height="5" fill="url(#vfBeam)"/>
 </g>
 <g clipPath="url(#vidFloorClip)">
  <rect y="520" width="1000" height="105" fill="#211e1b"/>{tiles()}
