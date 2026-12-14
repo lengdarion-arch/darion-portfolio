@@ -207,24 +207,24 @@ function Research({onProject,Artwork}){
  </RoomShell>;
 }
 function Video(){
+ const project=(x,y)=>{const t=y/100;return [500+(x-500)*(.82+.18*t),520+105*t]};
+ const poly=(pts)=>pts.map(([x,y])=>project(x,y).join(",")).join(" ");
+ const tile=(x,y)=>poly([[x+10,y],[x+50,y],[x+60,y+10],[x+60,y+30],[x+50,y+40],[x+10,y+40],[x,y+30],[x,y+10]]);
  return <g>
- <defs>
- <linearGradient id="vidPlaza" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#141414"/><stop offset=".35" stopColor="#353535"/><stop offset=".72" stopColor="#252525"/><stop offset="1" stopColor="#111"/></linearGradient>
- <clipPath id="vidPlazaClip"><rect y="520" width="1000" height="105"/></clipPath>
- </defs>
+ <defs><clipPath id="vidTileField"><polygon points={poly([[38,0],[962,0],[962,78],[38,78]])}/></clipPath><linearGradient id="vidTileShade" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#000" stopOpacity=".27"/><stop offset="1" stopColor="#000" stopOpacity="0"/></linearGradient></defs>
  <rect width="1000" height="625" fill="#777"/>
- <g clipPath="url(#vidPlazaClip)">
- <rect y="520" width="1000" height="105" fill="url(#vidPlaza)"/>
- <path d="M0 520H1000" stroke="#111" strokeWidth="4"/>
- <g fill="none" stroke="#090909" strokeWidth="1.1"><path d="M210 520L115 625M405 520L375 625M595 520L625 625M790 520L885 625M0 565H1000"/></g>
- <g fill="#444" opacity=".65"><path d="M500 607L185 520H285Z M500 607L65 550L125 535Z M500 607L815 520H715Z M500 607L935 550L875 535Z"/></g>
- <g stroke="#aaa" strokeWidth="1" strokeLinejoin="miter"><path d="M500 607L420 568L449 554L500 607L551 554L580 568Z" fill="#252525"/><path d="M500 607L438 548L477 538L500 607L523 538L562 548Z" fill="#181818"/><path d="M487 607L470 533L500 528L530 533L513 607Z" fill="#424242"/></g>
- <g fill="none" stroke="#ddd" strokeWidth="1.1" opacity=".78" strokeLinejoin="miter">
- <path d="M85 522L45 582H29L7 620H993L971 582H955L915 522"/>
- <path d="M95 522L56 586H41L22 614H978L959 586H944L905 522"/>
- <path d="M105 522L67 590H53L37 608H963L947 590H933L895 522"/>
+ <rect y="520" width="1000" height="105" fill="#101010"/>
+ <g clipPath="url(#vidTileField)">
+ <polygon points={poly([[0,0],[1000,0],[1000,100],[0,100]])} fill="#111"/>
+ {Array.from({length:3},(_,j)=>Array.from({length:18},(_,i)=><polygon key={j+"-"+i} points={tile(i*60-40,j*40-20)} fill={(i+j)%3===0?"#bcbcbc":"#cecece"} stroke="#666" strokeWidth=".45"/>))}
+ <rect y="520" width="1000" height="105" fill="url(#vidTileShade)"/>
  </g>
+ <g fill="none" strokeLinejoin="miter">
+ {[8,13,33,38].map((n)=><polygon key={n} points={poly([[n,-5],[1000-n,-5],[1000-n,100-n/2],[n,100-n/2]])} stroke={n===13||n===33?"#aaa":"#eee"} strokeWidth="1.15"/>)}
  </g>
+ {Array.from({length:8},(_,i)=>{const x=38+i*116;return <g key={i}><polygon points={poly([[x+5,85],[x+15,80],[x+101,80],[x+111,85],[x+101,90],[x+15,90]])} fill="#555" stroke="#aaa" strokeWidth=".8"/><polygon points={poly([[x,79],[x+8,85],[x,91],[x-8,85]])} fill="#171717" stroke="#eee" strokeWidth="1"/></g>})}
+ {[21,979].map(x=><g key={x}>{[13,36,59].map(y=><polygon key={y} points={poly([[x,y-8],[x+8,y],[x,y+8],[x-8,y]])} fill="#444" stroke="#ddd" strokeWidth="1"/>)}</g>)}
+ <path d="M0 520H1000" stroke="#111" strokeWidth="2"/>
  </g>;
 }
 
