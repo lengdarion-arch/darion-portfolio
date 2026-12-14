@@ -216,18 +216,16 @@ function Video({onProject,Artwork}){
  <linearGradient id="phSign" x2="0" y2="1"><stop stopColor="#fff0c4"/><stop offset=".6" stopColor="#e8c38a"/><stop offset="1" stopColor="#aa7040"/></linearGradient>
  <linearGradient id="phBack" x2="0" y2="1"><stop stopColor="#241e23"/><stop offset=".55" stopColor="#554037"/><stop offset="1" stopColor="#192630"/></linearGradient>
  <linearGradient id="phFloor" x2="0" y2="1"><stop stopColor="#263c50"/><stop offset="1" stopColor="#0b1726"/></linearGradient>
- <radialGradient id="phGlow"><stop stopColor="#ffcf80" stopOpacity=".32"/><stop offset="1" stopColor="#ffb35b" stopOpacity="0"/></radialGradient>
+ <radialGradient id="phGlow"><stop stopColor="#ffcf80" stopOpacity=".24"/><stop offset="1" stopColor="#ffb35b" stopOpacity="0"/></radialGradient>
  <filter id="phBlur"><feGaussianBlur stdDeviation="12"/></filter>
- <filter id="phTexture"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
- <clipPath id="phPavement"><path d="M0 494H1000V625H0Z"/></clipPath>
+ <filter id="phTexture"><feTurbulence type="fractalNoise" baseFrequency=".09 .32" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <linearGradient id="phSpill" x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#e9b46e" stopOpacity=".42"/><stop offset="1" stopColor="#e9b46e" stopOpacity="0"/></linearGradient><clipPath id="phPavement"><path d="M0 494H1000V625H0Z"/></clipPath>
  </defs>
  <rect width="1000" height="625" fill="url(#phSky)"/>
  {Array.from({length:38},(_,i)=><circle key={i} cx={(i*137+43)%1000} cy={(i*31+9)%106} r={i%5===0?1.2:.55} fill="#e8e5cf" opacity=".65"/>)}
  <circle cx="858" cy="38" r="19" fill="#e7dfc2"/><circle cx="865" cy="32" r="18" fill="#202b46"/>
  <path d="M0 112H40V75H76V112H115V90H146V145H0ZM850 145V86H889V112H920V67H956V102H1000V145Z" fill="#192638"/>
- <path d="M28 506V102Q28 76 54 76H946Q972 76 972 102V506Z" fill="url(#phStone)"/><path d="M28 106H972M28 118H972" stroke="#61778a" strokeOpacity=".24"/><path d="M35 128V490M965 128V490" stroke="#080f19" strokeWidth="8"/>
- <rect x="28" y="76" width="944" height="430" rx="12" filter="url(#phTexture)" opacity=".13" style={{mixBlendMode:"soft-light"}}/>
- {[70,930].map(x=><path key={x} d={'M'+x+' 86V496'} stroke="#393c3c" opacity=".45"/>)}
+ <g fill="#142330" stroke="#263c49" strokeWidth="1"><path d="M0 30H105V510H0Z"/><path d="M895 18H1000V510H895Z"/>{[0,1,2,3,4].map(i=><g key={i}><path d={"M0 "+(45+i*83)+"H105M895 "+(45+i*83)+"H1000"}/><rect x="14" y={48+i*83} width="26" height="48" fill="#0b1723"/><rect x="960" y={48+i*83} width="26" height="48" fill={i===1?"#776449":"#0b1723"}/></g>)}</g><path d="M105 506V115H895V506Z" fill="#21333b"/><path d="M105 120H895M105 130H895" stroke="#53646a" opacity=".4"/>
  <path d="M52 166Q52 148 74 148H926Q948 148 948 166V472Q948 493 926 493H74Q52 493 52 472Z" fill="#392e2a" stroke="url(#phGold)" strokeWidth="6"/>
  <path d="M83 170H917L838 226H162Z" fill="#614b3c"/>
  <path d="M83 170L162 226V425L83 472Z" fill="#27323d"/>
@@ -238,8 +236,7 @@ function Video({onProject,Artwork}){
  {ids.map((id,i)=>{const x=178+i*164;return click(id,byId[id].name,onProject,<g transform={'translate('+x+' 253)'}><rect x="5" y="6" width="148" height="157" rx="5" fill="#1d1717" opacity=".65"/><rect width="148" height="157" rx="5" fill="url(#phGold)"/><rect x="5" y="5" width="138" height="147" rx="3" fill="#302923"/>{art(Artwork,id,10,10,128,106)}<rect x="10" y="120" width="128" height="26" fill="#e9d1a1"/><text x="74" y="131" textAnchor="middle" fontSize="8" fontWeight="700" fill="#513a2b">{byId[id].name.length>25?byId[id].name.slice(0,24)+'…':byId[id].name}</text><text x="74" y="141" textAnchor="middle" fontSize="6" letterSpacing="1" fill="#513a2b">VIEW PROJECT</text></g>)})}
  <path d="M83 472H917Q948 472 948 452V480Q948 499 917 499H83Q52 499 52 480V452Q52 472 83 472Z" fill="#244348" stroke="url(#phGold)" strokeWidth="5"/>
  <path d="M0 503H1000V625H0Z" fill="url(#phFloor)"/><rect y="503" width="1000" height="122" filter="url(#phTexture)" opacity=".16" style={{mixBlendMode:"soft-light"}}/>
- <g clipPath="url(#phPavement)" stroke="#101e27" strokeWidth="1.6" opacity=".8">{Array.from({length:15},(_,i)=><path key={i} d={'M500 390L'+(-650+i*165)+' 625'}/>)}{[510,520,534,553,579,615].map(y=><path key={y} d={'M0 '+y+'H1000'}/>)}</g>
- {[250,500,750].map(x=><ellipse key={x} cx={x} cy="553" rx="30" ry="57" fill="url(#phGlow)" opacity=".55" filter="url(#phBlur)"/>)}
+ <g clipPath="url(#phPavement)"><path d="M0 503H1000V548H0Z" fill="#40505a"/><path d="M0 548H1000V555H0Z" fill="#758087"/><path d="M0 555H1000V560H0Z" fill="#101b24"/><g stroke="#202f39" strokeWidth="1.2">{Array.from({length:16},(_,i)=><path key={i} d={"M"+(i*65)+" 503L"+(500+(i*65-500)*1.45)+" 548"}/>)}<path d="M0 519H1000M0 536H1000"/></g><path d="M120 503H880L1000 625H0Z" fill="url(#phSpill)" opacity=".45"/>{Array.from({length:95},(_,i)=>{const x=80+(i*137%840),y=560+i*19%65;return <path key={i} d={"M"+x+" "+y+"h"+(8+i%9*4)} stroke={i%3===0?"#d6a36b":"#65828c"} strokeWidth={i%4===0?2:1} opacity={.06+i%5*.035}/>})}<path d="M0 605H1000" stroke="#819092" strokeDasharray="70 95" opacity=".19"/></g>
  <path d="M45 91Q45 72 82 72H918Q955 72 955 91V149Q955 170 918 170H82Q45 170 45 149Z" fill="#392b23" stroke="#49382c" strokeWidth="5"/>
  <path d="M45 87Q45 66 82 66H918Q955 66 955 87V140Q955 159 918 159H82Q45 159 45 140Z" fill="url(#phSign)" stroke="url(#phGold)" strokeWidth="7"/>
  <path d="M53 137Q53 124 90 124H910Q947 124 947 137" fill="none" stroke="#a77a48" strokeWidth="2"/>
