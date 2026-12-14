@@ -209,16 +209,21 @@ function Research({onProject,Artwork}){
 function Video(){
  return <g>
  <defs>
- <linearGradient id="emptyVideoWall" x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#777"/><stop offset="1" stopColor="#454545"/></linearGradient>
- <linearGradient id="emptyVideoFloor" x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#555"/><stop offset="1" stopColor="#222"/></linearGradient>
+ <linearGradient id="evWall" x2="0%" y2="100%"><stop stopColor="#777"/><stop offset="1" stopColor="#414141"/></linearGradient>
+ <linearGradient id="evColumn"><stop stopColor="#393939"/><stop offset=".28" stopColor="#aaa"/><stop offset=".48" stopColor="#d0d0d0"/><stop offset=".8" stopColor="#777"/><stop offset="1" stopColor="#383838"/></linearGradient>
+ <linearGradient id="evFloor" x2="0%" y2="100%"><stop stopColor="#666"/><stop offset="1" stopColor="#292929"/></linearGradient>
  </defs>
- <rect width="1000" height="625" fill="#222"/>
- <path d="M80 69H920V497H80Z" fill="url(#emptyVideoWall)"/>
- <path d="M0 0L80 69V497L0 625Z" fill="#383838"/>
- <path d="M1000 0L920 69V497L1000 625Z" fill="#303030"/>
- <path d="M0 0H1000L920 69H80Z" fill="#555"/>
- <path d="M80 497H920L1000 625H0Z" fill="url(#emptyVideoFloor)"/>
- <path d="M80 497H920" stroke="#252525" strokeWidth="3"/>
+ <rect width="1000" height="625" fill="#252525"/>
+ <path d="M65 85H935V520H65Z" fill="url(#evWall)"/>
+ <path d="M0 0L65 85V520L0 625Z" fill="#383838"/>
+ <path d="M1000 0L935 85V520L1000 625Z" fill="#303030"/>
+ <path d="M0 0H1000L935 85H65Z" fill="#444"/>
+ <path d="M65 520H935L1000 625H0Z" fill="url(#evFloor)"/>
+ <path d="M65 520H935" stroke="#292929" strokeWidth="4"/>
+ <path d="M0 0H1000V155H920V130C920 35 80 35 80 130V155H0Z" fill="#555"/>
+ <path d="M80 130C80 35 920 35 920 130" fill="none" stroke="#888" strokeWidth="8"/>
+ <path d="M80 137C80 42 920 42 920 137" fill="none" stroke="#292929" strokeWidth="5"/>
+ {[65,935].map(x=><g key={x} transform={'translate('+x+' 0)'}><ellipse cy="566" rx="49" ry="12" fill="#222" opacity=".65"/><rect x="-35" y="154" width="70" height="390" rx="5" fill="url(#evColumn)"/><path d="M-46 130H46V143L35 154H-35L-46 143Z" fill="#777" stroke="#333" strokeWidth="2"/><rect x="-40" y="151" width="80" height="9" rx="2" fill="#999"/><path d="M-35 535H35L43 549V561H-43V549Z" fill="#666" stroke="#333" strokeWidth="2"/><rect x="-48" y="560" width="96" height="10" fill="#444"/></g>)}
  </g>;
 }
 function Graphic({onProject,onObject,Artwork}){
