@@ -217,27 +217,37 @@ function Video(){
  <rect width="1000" height="625" fill="#777"/><rect width="1000" height="520" fill="url(#vidAmbient)"/>
  <g>
 <defs>
-<linearGradient id="vfStone"><stop stopColor="#65503a"/><stop offset=".18" stopColor="#d5b68b"/><stop offset=".48" stopColor="#b89a73"/><stop offset=".8" stopColor="#e1c49a"/><stop offset="1" stopColor="#51402e"/></linearGradient>
-<linearGradient id="vfGold" x2="0" y2="1"><stop stopColor="#f3d4a0"/><stop offset=".25" stopColor="#987044"/><stop offset=".55" stopColor="#47301d"/><stop offset=".8" stopColor="#b88b50"/><stop offset="1" stopColor="#e4bc80"/></linearGradient>
-<linearGradient id="vfWall"><stop stopColor="#32271e"/><stop offset=".5" stopColor="#655344"/><stop offset="1" stopColor="#241d18"/></linearGradient>
-<linearGradient id="vfFan"><stop stopColor="#75502e"/><stop offset=".5" stopColor="#e7c28c"/><stop offset="1" stopColor="#a17442"/></linearGradient>
+<linearGradient id="vfWall" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#79634d"/><stop offset=".55" stopColor="#514234"/><stop offset="1" stopColor="#30271f"/></linearGradient>
+<linearGradient id="vfStone"><stop stopColor="#77634d"/><stop offset=".15" stopColor="#c9b392"/><stop offset=".7" stopColor="#ad9576"/><stop offset="1" stopColor="#594735"/></linearGradient>
+<linearGradient id="vfBeam" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#c4a47a"/><stop offset=".12" stopColor="#e2c49a"/><stop offset=".3" stopColor="#806143"/><stop offset=".7" stopColor="#483323"/><stop offset="1" stopColor="#a48256"/></linearGradient>
+<linearGradient id="vfFlute"><stop stopColor="#493a2b"/><stop offset=".45" stopColor="#786247"/><stop offset="1" stopColor="#e0c7a2"/></linearGradient>
+<radialGradient id="vfRecess"><stop stopColor="#63503f"/><stop offset="1" stopColor="#251d17"/></radialGradient>
+<linearGradient id="vfFan" x1="0" y1="0" x2="1" y2=".4"><stop stopColor="#72502e"/><stop offset=".4" stopColor="#e6c38c"/><stop offset=".7" stopColor="#b18a55"/><stop offset="1" stopColor="#654627"/></linearGradient>
+<clipPath id="vfOpening"><path d="M153 520V216Q153 171 205 171H795Q847 171 847 216V520Z"/></clipPath>
 </defs>
 <rect width="1000" height="520" fill="url(#vfWall)"/>
-<g fill="#d7ad78" opacity=".12">{[0,1,2,3].map(i=><path key={i} d={`M0 ${i*65}L390 ${i*65+320}L350 ${i*65+320}L0 ${i*65+35}Z`}/>)}</g>
-<path d="M155 520V222Q155 163 222 163H778Q845 163 845 222V520" fill="#18130f" opacity=".36"/>
-{[80,820].map(x=><g key={x}>
-<rect x={x+9} y="155" width="100" height="365" fill="#100c09" opacity=".6"/>
-<rect x={x+8} y="176" width="84" height="288" fill="url(#vfStone)"/>
-{Array.from({length:7},(_,i)=><g key={i}><rect x={x+17+i*10} y="190" width="5" height="263" fill="#60482f"/><rect x={x+22+i*10} y="190" width="1.5" height="263" fill="#ead0a6"/></g>)}
-{[[0,151,100,12],[5,163,90,14],[9,177,82,10],[4,454,92,10],[0,464,100,8]].map(([dx,y,w,h],i)=><rect key={i} x={x+dx} y={y} width={w} height={h} fill="url(#vfStone)" stroke="#725536"/>)}
-<rect x={x} y="472" width="100" height="48" fill="#191613" stroke="#8e6b43"/><rect x={x+12} y="480" width="76" height="40" fill="#24201b" stroke="#b48a52" strokeWidth="2"/>
+{[0,910].map(x=><g key={x}><rect x={x} y="110" width="90" height="340" fill="url(#vfStone)"/>{[180,260,340,420].map(y=><path key={y} d={`M${x} ${y}h90`} stroke="#66513d" opacity=".45"/>)}<rect x={x+10} y="137" width="70" height="290" fill="none" stroke="#96754c" strokeWidth="1.5"/><rect x={x} y="450" width="90" height="70" fill="#211e1a"/><rect x={x+8} y="462" width="74" height="43" fill="none" stroke="#a38253"/></g>)}
+<path d="M145 520V212Q145 161 202 161H798Q855 161 855 212V520Z" fill="#17120e"/>
+<path d="M153 520V216Q153 171 205 171H795Q847 171 847 216V520Z" fill="url(#vfRecess)"/>
+<g clipPath="url(#vfOpening)" fill="#d8b68b" opacity=".10">{[0,1,2].map(i=><path key={i} d={`M130 ${180+i*65}L490 ${440+i*65}H430L130 ${225+i*65}Z`}/>)}</g>
+<path d="M153 510H847" stroke="#211912" strokeWidth="18"/><path d="M153 506H847" stroke="#9d805c" strokeWidth="3"/>
+<rect y="63" width="1000" height="18" fill="url(#vfBeam)"/><rect y="81" width="1000" height="12" fill="#34271c"/><rect y="93" width="1000" height="8" fill="url(#vfBeam)"/>
+<rect x="57" y="101" width="886" height="50" fill="#211d19" stroke="#a78556" strokeWidth="2"/>
+<path d="M107 109H893L916 126L893 143H107L84 126Z" fill="none" stroke="#a78556" strokeWidth="2"/>
+<rect y="151" width="1000" height="12" fill="url(#vfBeam)"/>
+{[57,843].map(x=><g key={x}>
+<rect x={x+8} y="163" width="104" height="357" fill="#17120e" opacity=".65"/>
+<path d={`M${x+90} 180l14 -8v286l-14 8Z`} fill="#594533"/>
+<rect x={x+8} y="180" width="82" height="276" fill="url(#vfStone)"/>
+{Array.from({length:6},(_,i)=><rect key={i} x={x+17+i*11} y="193" width="7" height="252" fill="url(#vfFlute)"/>)}
+{[[0,151,104,12],[5,163,94,12],[10,175,84,12],[7,450,90,10],[0,460,104,10]].map(([dx,y,w,h],i)=><rect key={i} x={x+dx} y={y} width={w} height={h} fill="url(#vfBeam)" stroke="#74583a" strokeWidth=".7"/>)}
+<path d={`M${x+96} 470l12 -7v49l-12 8Z`} fill="#100e0c"/>
+<rect x={x} y="470" width="96" height="43" fill="#24211d" stroke="#765b3d"/><rect x={x+9} y="477" width="78" height="29" fill="#302a24" stroke="#b18a55" strokeWidth="1.5"/><rect x={x-4} y="513" width="108" height="7" fill="#171411"/>
 </g>)}
-<path d="M170 231V220Q170 165 230 165H770Q830 165 830 220V231" fill="none" stroke="#1a120c" strokeWidth="20"/>
-<path d="M170 231V220Q170 165 230 165H770Q830 165 830 220V231" fill="none" stroke="url(#vfGold)" strokeWidth="10"/>
-<path d="M170 231V220Q170 165 230 165H770Q830 165 830 220V231" fill="none" stroke="#332216" strokeWidth="3"/>
-<rect x="95" y="94" width="810" height="62" rx="30" fill="#15120f" stroke="url(#vfGold)" strokeWidth="7"/>
-{[107,119,131,143].map(y=><path key={y} d={`M102 ${y}H898`} stroke="url(#vfGold)" strokeWidth="3"/>)}
-<g stroke="url(#vfGold)" strokeWidth="3" strokeLinejoin="miter">{[[414,94,443,94,484,153,468,153],[438,82,469,82,492,153,480,153],[461,68,487,68,499,153,490,153],[483,56,517,56,510,153,490,153],[513,68,539,68,510,153,501,153],[531,82,562,82,520,153,508,153],[557,94,586,94,532,153,516,153]].map((q,i)=><polygon key={i} points={q.join(" ")} fill="url(#vfFan)"/>)}</g>
+<path d="M153 222V214Q153 165 205 165H795Q847 165 847 214V222" fill="none" stroke="#20170f" strokeWidth="17"/>
+<path d="M153 222V214Q153 165 205 165H795Q847 165 847 214V222" fill="none" stroke="#a78556" strokeWidth="8"/>
+<path d="M153 222V214Q153 165 205 165H795Q847 165 847 214V222" fill="none" stroke="#e0bd86" strokeWidth="1.5"/>
+<g stroke="#795631" strokeWidth="2" strokeLinejoin="miter">{[[416,98,445,98,484,149,467,149],[439,86,469,86,492,149,480,149],[462,75,488,75,499,149,490,149],[484,62,516,62,510,149,490,149],[512,75,538,75,510,149,501,149],[531,86,561,86,520,149,508,149],[555,98,584,98,533,149,516,149]].map((q,i)=><polygon key={i} points={q.join(" ")} fill="url(#vfFan)"/>)}</g><rect x="467" y="149" width="66" height="5" fill="url(#vfBeam)"/>
 </g>
 <g clipPath="url(#vidFloorClip)">
  <rect y="520" width="1000" height="105" fill="#211e1b"/>{tiles()}
