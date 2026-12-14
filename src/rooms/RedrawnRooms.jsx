@@ -209,23 +209,26 @@ function Research({onProject,Artwork}){
 function Video(){
  return <g>
  <defs>
- <linearGradient id="vidStone" x2="0" y2="1"><stop stopColor="#222"/><stop offset=".6" stopColor="#393939"/><stop offset="1" stopColor="#505050"/></linearGradient>
- <linearGradient id="vidCurb" x2="0" y2="1"><stop stopColor="#999"/><stop offset=".22" stopColor="#555"/><stop offset=".35" stopColor="#252525"/><stop offset="1" stopColor="#101010"/></linearGradient>
- <linearGradient id="vidAsphalt" x2="0" y2="1"><stop stopColor="#101010"/><stop offset=".45" stopColor="#292929"/><stop offset="1" stopColor="#151515"/></linearGradient>
+ <linearGradient id="vidPlaza" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#141414"/><stop offset=".35" stopColor="#353535"/><stop offset=".72" stopColor="#252525"/><stop offset="1" stopColor="#111"/></linearGradient>
+ <clipPath id="vidPlazaClip"><rect y="520" width="1000" height="105"/></clipPath>
  </defs>
  <rect width="1000" height="625" fill="#777"/>
- <rect y="520" width="1000" height="46" fill="url(#vidStone)"/>
- <path d="M0 520H1000" stroke="#181818" strokeWidth="3"/>
- <path d="M190 520L155 566M420 520L407 566M650 520L663 566M880 520L915 566" stroke="#151515" strokeWidth="1.2"/>
- <g fill="none" stroke="#aaa" strokeWidth=".65" opacity=".23"><path d="M28 563Q67 549 82 548T138 522M222 565Q270 551 285 553T358 521M463 563Q492 545 530 546T580 522M730 565Q768 549 800 546T838 522M935 565Q961 548 995 541"/></g>
- <rect y="566" width="1000" height="11" fill="url(#vidCurb)"/>
- <path d="M0 566H1000" stroke="#aaa" strokeWidth="1.3"/>
- <path d="M155 568v8M407 568v8M663 568v8M915 568v8" stroke="#151515" strokeWidth="1.2"/>
- <rect y="577" width="1000" height="48" fill="url(#vidStone)"/>
- <path d="M0 577H1000" stroke="#080808" strokeWidth="2"/>
- <path d="M155 577L120 625M407 577L395 625M663 577L675 625M915 577L950 625" stroke="#151515" strokeWidth="1.2"/>
- <g fill="none" stroke="#aaa" strokeWidth=".7" opacity=".26"><path d="M15 622Q65 603 80 607T135 578M230 625Q270 604 302 607T350 579M455 625Q510 600 545 606T595 578M720 625Q765 602 800 607T855 578M945 625L975 605 1000 599"/></g>
- <g fill="none" stroke="#bcbcbc" strokeWidth="1.5" strokeLinejoin="miter"><path d="M105 522L80 540H55L28 560H972L945 540H920L895 522"/><path d="M115 522L90 544H65L50 555H950L935 544H910L885 522"/><path d="M0 584H1000M0 589H1000"/></g>
+ <g clipPath="url(#vidPlazaClip)">
+ <rect y="520" width="1000" height="105" fill="url(#vidPlaza)"/>
+ <path d="M0 520H1000" stroke="#111" strokeWidth="4"/>
+ <g fill="none" stroke="#090909" strokeWidth="1.1"><path d="M210 520L115 625M405 520L375 625M595 520L625 625M790 520L885 625M0 565H1000"/></g>
+ <g fill="none" stroke="#aaa" strokeWidth=".7" opacity=".38">
+ <path d="M-10 595L34 582 49 584 76 569 110 562 131 548 170 541 205 520M76 569L65 552 39 545M131 548L151 553 177 545"/>
+ <path d="M248 625L275 608 298 604 320 588 351 583 373 567 399 559 425 540 469 520M320 588L303 575 278 572M399 559L432 563 456 552"/>
+ <path d="M530 625L552 610 581 607 609 588 642 582 663 566 702 555 726 535 765 520M642 582L620 569 590 566M702 555L737 559 759 550"/>
+ <path d="M815 625L850 609 874 610 902 590 935 580 950 564 1005 548M902 590L889 576 865 573"/>
+ </g>
+ <g fill="none" stroke="#ddd" strokeWidth="1.1" opacity=".78" strokeLinejoin="miter">
+ <path d="M108 525L67 570H48L17 605H983L952 570H933L892 525"/>
+ <path d="M118 525L78 575H60L34 599H966L940 575H922L882 525"/>
+ <path d="M128 525L89 580H72L51 593H949L928 580H911L872 525"/>
+ </g>
+ </g>
  </g>;
 }
 
