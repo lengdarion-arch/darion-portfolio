@@ -213,12 +213,12 @@ function Video(){
  <linearGradient id="emptyVideoFloor" x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#555"/><stop offset="1" stopColor="#222"/></linearGradient>
  </defs>
  <rect width="1000" height="625" fill="#222"/>
- <path d="M180 115H820V450H180Z" fill="url(#emptyVideoWall)"/>
- <path d="M0 0L180 115V450L0 625Z" fill="#383838"/>
- <path d="M1000 0L820 115V450L1000 625Z" fill="#303030"/>
- <path d="M0 0H1000L820 115H180Z" fill="#555"/>
- <path d="M180 450H820L1000 625H0Z" fill="url(#emptyVideoFloor)"/>
- <path d="M180 450H820" stroke="#252525" strokeWidth="3"/>
+ <path d="M80 69H920V497H80Z" fill="url(#emptyVideoWall)"/>
+ <path d="M0 0L80 69V497L0 625Z" fill="#383838"/>
+ <path d="M1000 0L920 69V497L1000 625Z" fill="#303030"/>
+ <path d="M0 0H1000L920 69H80Z" fill="#555"/>
+ <path d="M80 497H920L1000 625H0Z" fill="url(#emptyVideoFloor)"/>
+ <path d="M80 497H920" stroke="#252525" strokeWidth="3"/>
  </g>;
 }
 function Graphic({onProject,onObject,Artwork}){
