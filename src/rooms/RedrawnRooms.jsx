@@ -221,9 +221,11 @@ function Video(){
  <rect y="566" width="1000" height="11" fill="url(#vidCurb)"/>
  <path d="M0 566H1000" stroke="#aaa" strokeWidth="1.3"/>
  <path d="M155 568v8M407 568v8M663 568v8M915 568v8" stroke="#151515" strokeWidth="1.2"/>
- <rect y="577" width="1000" height="48" fill="url(#vidAsphalt)"/>
+ <rect y="577" width="1000" height="48" fill="url(#vidStone)"/>
  <path d="M0 577H1000" stroke="#080808" strokeWidth="2"/>
- <path d="M45 612H175M435 612H565M825 612H955" stroke="#777" strokeWidth="2" opacity=".55"/>
+ <path d="M155 577L120 625M407 577L395 625M663 577L675 625M915 577L950 625" stroke="#151515" strokeWidth="1.2"/>
+ <g fill="none" stroke="#aaa" strokeWidth=".7" opacity=".26"><path d="M15 622Q65 603 80 607T135 578M230 625Q270 604 302 607T350 579M455 625Q510 600 545 606T595 578M720 625Q765 602 800 607T855 578M945 625L975 605 1000 599"/></g>
+ <g fill="none" stroke="#bcbcbc" strokeWidth="1.5" strokeLinejoin="miter"><path d="M105 522L80 540H55L28 560H972L945 540H920L895 522"/><path d="M115 522L90 544H65L50 555H950L935 544H910L885 522"/><path d="M0 584H1000M0 589H1000"/></g>
  </g>;
 }
 
