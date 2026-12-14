@@ -208,12 +208,22 @@ function Research({onProject,Artwork}){
 }
 function Video(){
  return <g>
- <rect width="1000" height="625" fill="#242424"/>
- <rect width="1000" height="520" fill="#777"/>
- <path d="M0 520H1000V625H0Z" fill="#444"/>
- <path d="M0 520H1000" stroke="#333" strokeWidth="2"/>
+ <defs><linearGradient id="vidRoad" x2="0" y2="1"><stop stopColor="#292929"/><stop offset="1" stopColor="#090909"/></linearGradient><linearGradient id="vidPave" x2="0" y2="1"><stop stopColor="#454545"/><stop offset="1" stopColor="#888"/></linearGradient></defs>
+ <rect width="1000" height="625" fill="#777"/>
+ <path d="M0 520H1000V566H0Z" fill="url(#vidPave)"/>
+ <path d="M0 520H1000" stroke="#242424" strokeWidth="4"/>
+ <path d="M0 541H1000M0 563H1000" stroke="#292929" strokeWidth="1.5"/>
+ {Array.from({length:13},(_,i)=><path key={i} d={`M${500+(i-6)*72} 520L${500+(i-6)*94} 565`} stroke="#303030" strokeWidth="1.4"/>)}
+ <path d="M0 566H1000V577H0Z" fill="#202020"/>
+ <path d="M0 566H1000" stroke="#bcbcbc" strokeWidth="2"/>
+ <path d="M0 577H1000V625H0Z" fill="url(#vidRoad)"/>
+ <path d="M0 578H1000" stroke="#080808" strokeWidth="3"/>
+ <g fill="#bdbdbd" opacity=".18"><path d="M90 579H170L205 625H60Z"/><path d="M780 579H825L880 625H745Z"/></g>
+ <g stroke="#c5c5c5" opacity=".22" strokeWidth="1"><path d="M85 588h86m-97 8h112m-130 14h144M775 589h66m-77 13h93m-110 14h125"/></g>
+ <path d="M0 614H125M300 614H475M650 614H825M975 614H1000" stroke="#777" strokeWidth="2" opacity=".45"/>
  </g>;
 }
+
 function Graphic({onProject,onObject,Artwork}){
  const ids=['toastology','kopi-kompanion','wellplayed','connections-that-care','moving-in-melaka','handle-with-care'];
  const [time,setTime]=React.useState(1),[blind,setBlind]=React.useState(0),[closed,setClosed]=React.useState(false);
