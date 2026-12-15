@@ -313,7 +313,15 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  <circle cx="48" cy="-13" r="6" fill="#443127" stroke="#d7bd96"/>
  <path d="M48 -13L43 -24L14 -11" stroke="#edd6ae" strokeWidth="2.6" fill="none"/>
  <path d="M11 -9l9 -4" stroke="#aca18a" strokeWidth="5"/>
-</g>{Array.from({length:7},(_,i)=><path key={i} d={`M${712+i*4} 257l10 -94h4l-10 94Z`} fill={['#b18a54','#d5bd8c','#8b492a','#44372a','#c69a57'][i%5]} stroke="#51351f" strokeWidth=".5"/>)}</g>
+</g>{[
+ ["#e2cda3","#242d38","BLUE NOTE","STEREO"],
+ ["#c49a55","#482c20","SOUL","33⅓"],
+ ["#9b3d2d","#f4dfb1","JAZZ","LP"],
+ ["#242b30","#e8d9b8","DARK SIDE","STEREO"],
+ ["#d8c5a0","#61452c","ABBEY ROAD","LP"],
+ ["#66776a","#f1d8a5","KIND OF BLUE","33⅓"],
+ ["#c99c59","#422e25","RUMOURS","STEREO"]
+ ].map(([base,ink,name,format],i)=><g key={i} transform={`matrix(1 0 -.106383 1 ${722+i*4} 163)`}><rect width="4" height="94" fill={base} stroke="#51351f" strokeWidth=".4"/><path d="M.35 1V93" stroke="#fff1ce" opacity=".35" strokeWidth=".35"/><rect x=".45" y="3" width="3.1" height={i%2?9:5} fill={ink}/><circle cx="2" cy={i%2?7.5:5.5} r=".85" fill={base}/><text transform="translate(2.85 17) rotate(90)" fontFamily={i%2?"Georgia,serif":"Arial,sans-serif"} fontSize="2.25" fontWeight={i%2?"normal":"bold"} letterSpacing=".22" fill={ink}>{name}</text><path d="M.6 65H3.4M.6 67H3.4" stroke={ink} strokeWidth=".45" opacity=".8"/><text transform="translate(2.8 71) rotate(90)" fontSize="1.7" fill={ink}>{format}</text><rect x=".5" y="87" width="3" height="4" fill={ink} opacity=".8"/><path d="M.4 93H3.6M.4 1H3.6" stroke="#f1d8a8" strokeWidth=".5" opacity=".65"/></g>)}</g>
  {paper(209,264,94,115,0)}{paper(311,269,70,39,1)}{paper(311,313,70,68,2)}<g transform="translate(625 265) scale(1.45 1.32)"><rect width="43" height="54" fill="#e9d6ad" stroke="#b49a70"/>{[0,1,2,3].map(i=><path key={i} d={`M5 ${8+i*4}H22Q${40-i*3} ${8+i*4} ${40-i*3} 24T18 ${38+i*3}L${12+i*4} 51`} fill="none" stroke={["#a8401c","#d66a20","#e8a02c","#63341f"][i]} strokeWidth="3"/>)}</g>{paper(699,265,46,66,4)}{paper(752,265,62,80,3)}
 <g transform="translate(641 342)" role="button" tabIndex={0} aria-label="Night mode" aria-pressed={night}
  onClick={onMode} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onMode()}}}
