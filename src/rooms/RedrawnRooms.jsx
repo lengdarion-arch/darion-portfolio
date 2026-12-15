@@ -315,7 +315,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  <path d="M11 -9l9 -4" stroke="#aca18a" strokeWidth="5"/>
 </g>{Array.from({length:7},(_,i)=><path key={i} d={`M${712+i*4} 257l10 -94h4l-10 94Z`} fill={['#b18a54','#d5bd8c','#8b492a','#44372a','#c69a57'][i%5]} stroke="#51351f" strokeWidth=".5"/>)}</g>
  {paper(209,264,94,115,0)}{paper(311,269,70,39,1)}{paper(311,313,70,68,2)}<g transform="translate(625 265) scale(1.45 1.32)"><rect width="43" height="54" fill="#e9d6ad" stroke="#b49a70"/>{[0,1,2,3].map(i=><path key={i} d={`M5 ${8+i*4}H22Q${40-i*3} ${8+i*4} ${40-i*3} 24T18 ${38+i*3}L${12+i*4} 51`} fill="none" stroke={["#a8401c","#d66a20","#e8a02c","#63341f"][i]} strokeWidth="3"/>)}</g>{paper(699,265,46,66,2)}{paper(752,265,62,80,3)}
-<g transform="translate(643 343)" role="button" tabIndex={0} aria-label="Night mode" aria-pressed={night}
+<g transform="translate(641 342)" role="button" tabIndex={0} aria-label="Night mode" aria-pressed={night}
  onClick={onMode} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onMode()}}}
  style={{cursor:'pointer',pointerEvents:'all'}} className="rs-clock">
  <title>{night?'Turn on ceiling lights':'Switch to night mode'}</title>
@@ -335,7 +335,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  <linearGradient id="rsBakelite" x2=".2" y2="1"><stop stopColor="#96c5ae"/><stop offset=".18" stopColor="#5b9e8b"/><stop offset=".67" stopColor="#317a70"/><stop offset="1" stopColor="#185049"/></linearGradient>
  <linearGradient id="rsBeam" x2=".25" y2="1"><stop stopColor="#ffea9f" stopOpacity=".52"/><stop offset="1" stopColor="#ffbc51" stopOpacity="0"/></linearGradient>
  </defs>
- {lamp&&<g pointerEvents="none"><path d="M200 308L240 288L368 426H194Z" fill="url(#rsBeam)" opacity={night?.86:.53}/><ellipse cx="271" cy="410" rx="109" ry="44" fill="url(#rpLamp)"/></g>}
+ {lamp&&<g pointerEvents="none"><path d="M191 312L236 290L359 426H202Z" fill="url(#rsBeam)" opacity={night?.86:.53}/><ellipse cx="271" cy="410" rx="109" ry="44" fill="url(#rpLamp)"/></g>}
  <g role="button" tabIndex={0} aria-label="Toggle desk lamp" aria-pressed={lamp} onClick={()=>setLamp(v=>!v)}
  onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setLamp(v=>!v)}}} style={{cursor:'pointer',pointerEvents:'all'}}>
  <ellipse cx="181" cy="429" rx="34" ry="6" fill="#36200e" opacity=".5"/>
@@ -393,7 +393,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  {[3,2,1,0].map(i=><path key={i} d={`M${i*4} 0v${-81-i*3}l12 5V0Z`} fill={['#eca131','#b84c19','#f8ca70','#884120'][i]} stroke="#703514"/>)}
  <path d="M-2 -25L25 -19V8H-2Z" fill="url(#rpWood)" stroke="#542410"/>
  <path d="M4 -11h14" stroke="#ebc690" strokeWidth="2"/></g>
- <g transform="translate(730 325) rotate(-4)"><rect width="25" height="20" fill="#eed084"/><path d="M5 6h15M5 10h12M5 14h14" stroke="#a58047" strokeWidth=".8"/></g>
+ <g transform="translate(738 320) rotate(-4)"><rect width="25" height="20" fill="#eed084"/><path d="M5 6h15M5 10h12M5 14h14" stroke="#a58047" strokeWidth=".8"/></g>
   <g transform="translate(758 437) scale(1.17 1.14)"><ellipse cx="29" cy="1" rx="32" ry="3.2" fill="#412411" opacity=".42"/><rect x="0" y="-41" width="58" height="41" rx="3" fill="url(#rpIvory)" stroke="#71604a"/><rect x="5" y="-36" width="48" height="15" fill="#413b31"/>{Array.from({length:9},(_,i)=><path key={i} d={`M7 ${-35+i*1.4}h44`} stroke="#85765e" strokeWidth=".6"/>)}<rect x="6" y="-18" width="46" height="8" fill="#3a332a"/>{Array.from({length:7},(_,i)=><rect key={i} x={6+i*7} y="-8" width="6" height="5" rx=".7" fill={i===1?"#b94a29":"#d9c8a8"} stroke="#574536" strokeWidth=".5"/>)}<rect x="10" y="-17" width="38" height="6" rx="1" fill="#786b55" stroke="#c0ac86"/><circle cx="19" cy="-14" r="2" fill="#26251e"/><circle cx="39" cy="-14" r="2" fill="#26251e"/></g></g>
 <style>{`
 .rs-clock:hover>rect:nth-of-type(2),.rs-clock:focus-visible>rect:nth-of-type(2){stroke:#fff2b1;stroke-width:2.4}
@@ -471,7 +471,7 @@ function ResearchCubicles({Artwork,onProject,onObject}){const [night,setNight]=R
 <ResearchProps night={night} side={1}/><ResearchProps night={night} side={2}/>
 <path d="M0 220L23 226V486L0 495Z M1000 220L977 226V486L1000 495Z" fill="url(#rcOrange)" stroke="#d7b98b" strokeWidth="4"/>
 <ResearchChair x={103} y={526} scale={.70} angle={1.2}/><ResearchChair x={904} y={526} scale={.70} angle={-1.1}/><g opacity={night?1:0} style={{transition:'opacity .5s'}}>
- <rect width="1000" height="625" fill="#050917" opacity=".79"/>
+ <rect width="1000" height="625" fill="#050917" opacity=".81"/>
  <path d="M0 0H1000V173L902 200H98L0 173Z" fill="#0a1428" opacity=".41"/>
  <ellipse cx="500" cy="554" rx="410" ry="115" fill="url(#rsPool)" opacity=".47"/></g>
  <use href="#rcUnit" transform="translate(80 24) scale(.84 .914)"/><g transform="translate(80 24) scale(.84 .914)"><ResearchProps night={night} onMode={()=>setNight(v=>!v)} lamp={lamp} setLamp={setLamp} Artwork={Artwork} onProject={onProject} onObject={onObject}/></g>
@@ -483,12 +483,14 @@ function ResearchCubicles({Artwork,onProject,onObject}){const [night,setNight]=R
  <rect width="1000" height="625" fill="white"/>
  {[361,639].map(x=><ellipse key={x} cx={x} cy="299" rx="166" ry="195" fill="url(#rsFall)"/>)}
  <ellipse cx="500" cy="374" rx="176" ry="180" fill="url(#rsFall)"/>
+ {[263,737].map(x=><ellipse key={x} cx={x} cy="504" rx="118" ry="150" fill="url(#rsFall)" opacity=".53"/>)}
+ <ellipse cx="500" cy="212" rx="115" ry="90" fill="url(#rsFall)" opacity=".32"/>
  <rect x="428" y="303" width="144" height="98" rx="9" fill="black"/>
  <rect x="620" y="337" width="73" height="32" fill="black"/>
  {lamp&&<ellipse cx="285" cy="387" rx="108" ry="133" fill="url(#rsFall)"/>}
  </mask></defs>
  <g pointerEvents="none" opacity={night?1:0} style={{transition:'opacity .5s'}}>
- <path d="M164 130H180L222 151H778L820 130H836V592L806 586H651L636 570H364L350 586H194L164 592Z" fill="#080c1c" opacity=".68" mask="url(#rsLights)"/>
+ <path d="M161 126H168L181 129L218 143H782L819 129L832 126H839V595L808 587H650L636 572H364L350 587H192L161 595Z" fill="#080c1c" opacity=".68" mask="url(#rsLights)"/>
 
  {[361,639].map(x=><ellipse key={x} cx={x} cy="257" rx="140" ry="52" fill="url(#rsPool)" opacity=".65"/>)}
  <ellipse cx="500" cy="422" rx="114" ry="34" fill="url(#rsCRTGlow)" opacity=".6"/>
