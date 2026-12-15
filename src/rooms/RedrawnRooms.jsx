@@ -75,24 +75,8 @@ function Hub({onObject}){
  <g pointerEvents="none" opacity={warmth}><ellipse cx="500" cy="455" rx="280" ry="175" fill="url(#hubPendantPool)" opacity=".35" style={{mixBlendMode:"soft-light"}}/><rect width="1000" height="625" fill="#e8a052" opacity=".28" style={{mixBlendMode:"soft-light"}}/><rect width="1000" height="625" fill="#edc095" opacity=".18" style={{mixBlendMode:"multiply"}}/><rect width="1000" height="625" fill="url(#hubEveningEdges)"/></g><g pointerEvents="none"><ellipse cx="500" cy="12" rx="18" ry="5" fill="#745331"/><path d="M500 12V34" stroke="#b99a62" strokeWidth="4"/><ellipse cx="500" cy="35" rx="57" ry="10" fill="#8d683c"/><path d="M443 35Q500 21 557 35L546 45Q500 55 454 45Z" fill={mix("a39a82","e9b66c",warmth)} stroke="#987243" strokeWidth="1.5"/><path d="M454 45Q500 35 546 45L535 56Q500 65 465 56Z" fill={mix("827b69","f6d28e",warmth)} stroke="#b18b51"/><ellipse cx="500" cy="57" rx="35" ry="7" fill={mix("a39b85","fff0c4",warmth)}/><path d="M500 63v4" stroke="#b38b4e" strokeWidth="3"/></g>
  </RoomShell></g>;
 }
-function UX({onProject,Artwork}){
- return <RoomShell wall="#316b70" side="#23454c" ceiling="#243b40" floor="#94704f">
- <City x={117} y={82} w={767} h={272} night panes={4}/><g opacity=".8">{Array.from({length:3},(_,i)=><path key={i} d={`M117 ${95+i*12}H884`} stroke="#b5b9a0" strokeWidth="3"/>)}</g><path d="M117 354H884V366H117Z" fill="#bc8950"/><path d="M120 355L300 355L610 625H410Z" fill="#eeb16a" opacity=".15"/><Cabinet x={360} y={366} w={280} h={67} drawers={3}/>
- {['pokepals','home-at-hokkien'].map((id,i)=>{const x=i?734:265;return click(id,byId[id].name,onProject,<g>
- <ellipse cx={x} cy="556" rx="170" ry="12" fill="#13272b" opacity=".55" filter="url(#contactBlur)"/><path d={`M${x-164} 553L${x+164} 553`} stroke="#172b2c" strokeWidth="3" opacity=".45"/>
- <path d={'M'+(x-144)+' 431L'+(x-164)+' 553M'+(x+144)+' 431L'+(x+164)+' 553'} stroke="#8a6648" strokeWidth="13"/>
- <path d={'M'+(x-171)+' 245H'+(x+171)+'V439H'+(x-171)+'Z'} fill="url(#draftOak)" stroke="#4b4034" strokeWidth="7"/>
- <path d={`M${x-171} 245l16-12h342l-16 12Z`} fill="#d9aa6b"/><path d={`M${x+171} 245l16-12v194l-16 12Z`} fill="#765037"/><rect x={x-157} y="258" width="314" height="165" fill="#ede2c4"/><path d={`M${x-167} 249H${x+167}M${x-167} 249V430`} stroke="#f0c68a" strokeWidth="2" fill="none"/><path d={`M${x-145} 439L${x-120} 490H${x+120}L${x+145} 439`} stroke="#8b6649" strokeWidth="7" fill="none"/>
- {art(Artwork,id,x-142,268,284,145)}<path d={`M${x-150} 260H${x+150}L${x+90} 300H${x-150}Z`} fill="#fff0bd" opacity=".13"/><rect x={x-138} y="416" width="78" height="4" rx="2" fill="#bd633e"/><rect x={x+95} y="416" width="38" height="4" rx="2" fill="#427e77"/>
- <path d={'M'+(x-165)+' 429H'+(x+165)} stroke="#c1a777" strokeWidth="9"/>
- <path d={'M'+(x-145)+' 439H'+(x+145)} stroke="#6f5037" strokeWidth="7"/>
- <path d={'M'+(x-157)+' 245V207H'+(x-116)} stroke="#a3b4ac" strokeWidth="6" fill="none"/>
- <path d={'M'+(x-178)+' 216Q'+(x-172)+' 196 '+(x-145)+' 196Q'+(x-118)+' 196 '+(x-112)+' 216Z'} fill="#e1c995"/>
- <path d={'M'+(x-176)+' 216H'+(x-112)+'L'+(x-60)+' 275H'+(x-228)+'Z'} fill="url(#rSpot)" opacity=".42" className="lamp-glow"/>
- {plate(byId[id].name.toUpperCase(),x,448,174,13)}{mark(x+174,266)}
- </g>)})}
- <ellipse cx="500" cy="591" rx="43" ry="8" fill="#162b2b" opacity=".5" filter="url(#contactBlur)"/><path d="M477 543L467 590M523 543L533 590M470 570H530" stroke="#6f5945" strokeWidth="8"/><ellipse cx="500" cy="539" rx="35" ry="12" fill="#604b37"/><ellipse cx="500" cy="535" rx="35" ry="10" fill="url(#draftOak)"/>
- </RoomShell>;
+function UX(){
+ return <RoomShell wall="#316b70" side="#23454c" ceiling="#243b40" floor="#94704f"/>;
 }
 function Photo({onProject,onObject,Artwork}){
  const ids=['product-photography','portrait-photography','architecture-photography','moving-in-melaka'];
