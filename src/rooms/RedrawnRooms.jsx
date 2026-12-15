@@ -75,9 +75,7 @@ function Hub({onObject}){
  <g pointerEvents="none" opacity={warmth}><ellipse cx="500" cy="455" rx="280" ry="175" fill="url(#hubPendantPool)" opacity=".35" style={{mixBlendMode:"soft-light"}}/><rect width="1000" height="625" fill="#e8a052" opacity=".28" style={{mixBlendMode:"soft-light"}}/><rect width="1000" height="625" fill="#edc095" opacity=".18" style={{mixBlendMode:"multiply"}}/><rect width="1000" height="625" fill="url(#hubEveningEdges)"/></g><g pointerEvents="none"><ellipse cx="500" cy="12" rx="18" ry="5" fill="#745331"/><path d="M500 12V34" stroke="#b99a62" strokeWidth="4"/><ellipse cx="500" cy="35" rx="57" ry="10" fill="#8d683c"/><path d="M443 35Q500 21 557 35L546 45Q500 55 454 45Z" fill={mix("a39a82","e9b66c",warmth)} stroke="#987243" strokeWidth="1.5"/><path d="M454 45Q500 35 546 45L535 56Q500 65 465 56Z" fill={mix("827b69","f6d28e",warmth)} stroke="#b18b51"/><ellipse cx="500" cy="57" rx="35" ry="7" fill={mix("a39b85","fff0c4",warmth)}/><path d="M500 63v4" stroke="#b38b4e" strokeWidth="3"/></g>
  </RoomShell></g>;
 }
-function UX(){
- return <g style={{filter:"grayscale(1)"}}><RoomShell wall="#eeeeee" side="#a6a6a6" ceiling="#fafafa" floor="#454545"/></g>;
-}
+import UX from './Penthouse';
 function Photo({onProject,onObject,Artwork}){
  const ids=['product-photography','portrait-photography','architecture-photography','moving-in-melaka'];
  const [shade,setShade]=React.useState(0); const [pull,setPull]=React.useState(0); const drag=React.useRef(null); const clamp=v=>Math.max(0,Math.min(1,v)); const down=e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);drag.current={y:e.clientY,shade,scale:e.currentTarget.getScreenCTM()?.d||1};}; const move=e=>{if(!drag.current)return;const dy=(e.clientY-drag.current.y)/drag.current.scale;setPull(Math.max(0,Math.min(55,dy)));}; const up=e=>{if(!drag.current)return;setShade(drag.current.shade>.5?0:1);drag.current=null;setPull(0);};

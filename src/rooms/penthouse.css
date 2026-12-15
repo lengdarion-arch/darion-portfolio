@@ -1,0 +1,208 @@
+.ph-satellite {
+  animation: ph-travel 96s linear infinite;
+}
+.ph-room {
+  --zenith: #5196c4;
+  --haze: #e4f3f8;
+  --far: #e5f0fa;
+  --stone: #fff2d8;
+  --side: #849fb6;
+  --pane: #85abc6;
+  --frame: #58626a;
+  --rim: #e9d3ba;
+  --train: #fff6e0;
+  --coach: #335874;
+  --rear: #c89f82;
+  --near: #f7d699;
+  --table: #fff2dd;
+}
+.ph-room.night {
+  --zenith: #07132e;
+  --haze: #436893;
+  --far: #345277;
+  --stone: #3d506c;
+  --side: #1c2947;
+  --pane: #142541;
+  --frame: #17203b;
+  --rim: #9d8c87;
+  --train: #aabacd;
+  --coach: #ffe0a4;
+  --rear: #463949;
+  --near: #aa6550;
+  --table: #f1dbc4;
+}
+.ph-room :is(stop, path, rect, ellipse) {
+  transition:
+    fill 0.6s,
+    stop-color 0.65s;
+}
+.ph-night,
+.ph-window,
+.ph-steady {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.ph-room .ph-steady {
+  opacity: 0.52;
+}
+.night :is(.ph-night, .ph-steady) {
+  opacity: 1;
+}
+.night .ph-furniture {
+  filter: brightness(0.79) saturate(0.95);
+}
+.ph-furniture {
+  transition: filter 0.65s;
+}
+.ph-control {
+  cursor: pointer;
+  outline: none;
+}
+.ph-control:hover,
+.ph-control:focus-visible {
+  filter: brightness(1.16) drop-shadow(0 0 4px #ffc250);
+}
+.ph-control:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+.ph-rail {
+  animation: ph-travel 27s linear -7.6s infinite;
+}
+.ph-jet {
+  animation: ph-travel 48s linear -17s infinite;
+}
+.ph-far {
+  animation: ph-travel 62s linear -18s infinite reverse;
+}
+.ph-cloud {
+  animation: ph-travel 220s linear infinite;
+  opacity: 0.85;
+}
+.night .ph-cloud {
+  opacity: 0.14;
+}
+.night .ph-window {
+  animation: ph-lit 18s linear infinite;
+}
+.ph-beacon {
+  animation: ph-lit 3s ease infinite;
+}
+.ph-spin {
+  animation: ph-turn 3.2s infinite linear;
+}
+.ph-pulse {
+  animation: ph-glow 3s infinite alternate ease-in-out;
+}
+.ph-sweep {
+  animation: ph-band 4.8s linear infinite;
+}
+.ph-noise {
+  animation: ph-noise 0.28s steps(5) forwards;
+}
+.ph-slide {
+  opacity: 0;
+  animation: ph-slide 12s linear infinite;
+}
+.ph-steam {
+  animation: ph-steam 3s ease infinite;
+}
+@keyframes ph-steam {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-13px);
+  }
+}
+@keyframes ph-slide {
+  4%,
+  31% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ph-noise {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-45px);
+  }
+}
+@keyframes ph-band {
+  to {
+    transform: translateY(215px);
+  }
+}
+@keyframes ph-glow {
+  to {
+    opacity: 0.91;
+  }
+}
+@keyframes ph-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ph-lit {
+  0%,
+  23%,
+  100% {
+    opacity: 0;
+  }
+  26%,
+  87% {
+    opacity: 1;
+  }
+}
+@keyframes ph-travel {
+  0% {
+    transform: translateX(-420px);
+  }
+  86%,
+  100% {
+    transform: translateX(1850px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-room * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ph-noise {
+    display: none;
+  }
+  .ph-rail {
+    transform: translateX(399px);
+  }
+  .ph-jet {
+    transform: translateX(622px);
+  }
+  .ph-far {
+    transform: translateX(1100px);
+  }
+  .ph-cloud {
+    transform: translateX(416px);
+  }
+  .ph-cloud:nth-child(odd) {
+    transform: translateX(1000px);
+  }
+}
+@media (max-width: 650px) {
+  .scene-panel:has(.ph-room) .room-express-overlay button {
+    transform: scale(0.66);
+    transform-origin: top center;
+  }
+  .scene-panel:has(.ph-room) .office-skip-label {
+    display: none !important;
+  }
+}
