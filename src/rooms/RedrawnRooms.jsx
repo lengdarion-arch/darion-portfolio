@@ -193,28 +193,26 @@ function Ads({onProject,onObject,Artwork}){
 }
 
 function ResearchChair({x,y,scale=1,angle=1}){
-const a=angle<0?-.83:angle>.5?.91:.20, cs=Math.cos(a), sn=Math.sin(a);
-const p=(u,v,z)=>[u*cs+v*sn,-z+(.28*(u*sn-v*cs))];
-const pt=(u,v,z)=>p(u,v,z).map(n=>n.toFixed(2)).join(" ");
-const poly=(pts)=>pts.map(q=>pt(...q)).join(" ");
-const tube=(pts)=>"M"+pts.map(q=>pt(...q)).join("L");
-const back=(u,t)=>[u,-23-13*t+7*Math.sin(t*Math.PI),55+101*t];
-const outline=[back(-35,0),back(-36,.3),back(-39,.7),back(-39,1),back(39,1),back(39,.7),back(36,.3),back(35,0)];
-const legs=[[0,-58],[57,0],[0,58],[-57,0]].sort((l,r)=>p(...l,0)[1]-p(...r,0)[1]);
+const a=angle<0?-.78:angle>.5?.78:0, cs=Math.cos(a), sn=Math.sin(a);
+const pt=(u,v,z)=>[u*cs+v*sn,-z+.30*(u*sn-v*cs)].map(n=>n.toFixed(2)).join(" ");
+const P=(q)=>pt(...q);
+const tube=(pts)=>"M"+pts.map(P).join("L");
+const rounded=(w,v,z,h)=>`M${pt(-w+10,v,z)} L${pt(w-10,v,z)} Q${pt(w,v,z)} ${pt(w,v,z+10)} L${pt(w,v-5,z+h-13)} Q${pt(w,v-6,z+h)} ${pt(w-13,v-6,z+h)} L${pt(-w+13,v-6,z+h)} Q${pt(-w,v-6,z+h)} ${pt(-w,v-5,z+h-13)} L${pt(-w,v,z+10)} Q${pt(-w,v,z)} ${pt(-w+10,v,z)}Z`;
+const back=rounded(48,-29,75,77), front=rounded(48,-16,75,77);
+const seat=(z)=>`M${pt(-37,-28,z)} Q${pt(-48,-28,z)} ${pt(-48,-17,z)} L${pt(-48,25,z)} Q${pt(-48,36,z)} ${pt(-35,36,z)} L${pt(35,36,z)} Q${pt(48,36,z)} ${pt(48,25,z)} L${pt(48,-17,z)} Q${pt(48,-28,z)} ${pt(37,-28,z)}Z`;
+const legs=Array.from({length:5},(_,k)=>[58*Math.cos(k*2*Math.PI/5+.3),58*Math.sin(k*2*Math.PI/5+.3)]);
 return <g transform={`translate(${x} ${y}) scale(${scale})`} pointerEvents="none">
-<ellipse rx="68" ry="13" fill="#21140d" opacity=".25"/><ellipse rx="40" ry="6" fill="#160e09" opacity=".25"/>
-<path d="M0 -53V-17" stroke="#211e1a" strokeWidth="9"/><path d="M-2 -52V-19" stroke="#777066" strokeWidth="2"/>
-{legs.map(([u,v],k)=>{const [cx,cy]=p(u,v,5);return <g key={k}><path d={tube([[0,0,17],[u*.85,v*.85,9],[u,v,6]])} fill="none" stroke="#1e1b18" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"/><path d={tube([[0,0,19],[u*.85,v*.85,11],[u,v,8]])} fill="none" stroke="#625c52" strokeWidth="1.6" strokeLinecap="round"/><ellipse cx={cx} cy={cy+3} rx="5.2" ry="6" fill="#191714" stroke="#51483e" strokeWidth="1"/><ellipse cx={cx-1} cy={cy+2} rx="2" ry="3.5" fill="#39342e"/></g>})}
-<polygon points={poly([[-19,-19,47],[19,-19,47],[19,22,47],[-19,22,47]])} fill="#201c18"/>
-<polygon points={poly([[-35,-25,55],[35,-25,55],[38,34,55],[-38,34,55]])} fill="url(#rcChairSeat)" stroke="#30241b" strokeWidth="2"/>
-<path d={tube([[-38,34,55],[38,34,55]])} stroke="#1f1c19" strokeWidth="4" strokeLinecap="round"/>
-{[-1,1].map(side=><g key={side}><path d={tube([[side*36,-24,55],[side*43,-19,78],[side*43,-16,99],[side*43,29,99],[side*43,33,93],[side*43,30,63],[side*36,24,55]])} fill="none" stroke="#211e1b" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round"/><path d={tube([[side*43,-16,100],[side*43,29,100],[side*43,33,94]])} fill="none" stroke="#777064" strokeWidth="1.2" strokeLinecap="round"/></g>)}
-<polygon points={poly(outline)} fill="url(#rcChairFabric)" stroke="#30251e" strokeWidth="1.2"/>
-<polygon points={poly(outline)} fill="url(#rcWeave)" opacity=".8"/>
-{Array.from({length:10},(_,k)=>{const t=(k+1)/11;return <g key={k}><path d={tube([back(-35,t),back(0,t),back(35,t)])} stroke="#743713" strokeWidth="1.3" opacity=".8" fill="none"/><path d={tube([back(-35,t+.012),back(0,t+.012),back(35,t+.012)])} stroke="#f0a05a" strokeWidth=".85" opacity=".55" fill="none"/></g>})}
-{[-1,1].map(side=><g key={side}><path d={tube([back(side*35,0),back(side*36,.3),back(side*39,.7),back(side*39,1)])} stroke="#24211e" strokeWidth="3.8" fill="none" strokeLinecap="round"/><path d={tube([back(side*35,0),back(side*36,.3),back(side*39,.7),back(side*39,1)])} stroke="#6c6254" strokeWidth=".9" fill="none"/></g>)}
-<path d={tube([back(-39,1),back(0,1),back(39,1)])} stroke="#b85b25" strokeWidth="4.5" strokeLinecap="round" fill="none"/>
-<path d={tube([back(-37,1.008),back(0,1.008),back(37,1.008)])} stroke="#e79a54" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+<defs><linearGradient id="steelBack" x1="0" y1="0" x2=".8" y2="1"><stop stopColor="#dc853e"/><stop offset=".18" stopColor="#c66b2b"/><stop offset=".7" stopColor="#a64a1b"/><stop offset="1" stopColor="#713011"/></linearGradient><linearGradient id="steelEdge" x2="0" y2="1"><stop stopColor="#b96a32"/><stop offset="1" stopColor="#633016"/></linearGradient><linearGradient id="steelMetal"><stop stopColor="#1b1916"/><stop offset=".45" stopColor="#655c4f"/><stop offset=".7" stopColor="#302b25"/><stop offset="1" stopColor="#171613"/></linearGradient></defs>
+<ellipse rx="76" ry="14" fill="#20130c" opacity=".26"/><ellipse rx="49" ry="8" fill="#160e09" opacity=".30"/>
+<path d="M0 -51V-17" stroke="url(#steelMetal)" strokeWidth="12"/><path d="M0 -43V-19" stroke="#a39780" strokeWidth="1.5" opacity=".6"/>
+{legs.map(([u,v],k)=><g key={k}><path d={tube([[0,0,17],[u*.82,v*.82,9],[u,v,6]])} stroke="#211d19" strokeWidth="9" fill="none" strokeLinejoin="round" strokeLinecap="round"/><path d={tube([[0,0,20],[u*.82,v*.82,12],[u,v,9]])} stroke="#746b5d" strokeWidth="2" fill="none" strokeLinecap="round"/><g transform={`translate(${pt(u,v,3)})`}><ellipse rx="6" ry="7" fill="#171512" stroke="#50463a"/><ellipse cx="-1" cy="-1" rx="2.5" ry="4" fill="#37312a"/></g></g>)}
+<path d={seat(53)} fill="#26211b" stroke="#171512" strokeWidth="3"/>
+<path d={seat(57)} fill="url(#steelEdge)" stroke="#713714" strokeWidth="2"/>
+<path d={seat(68)} fill="url(#rcChairSeat)" stroke="#a65a27" strokeWidth="2"/><path d={seat(68)} fill="url(#rcWeave)" opacity=".5"/>
+<path d={front} fill="url(#steelEdge)" stroke="#703a1b" strokeWidth="2"/>
+{[-1,1].map(side=>{const u=side*51;const arm=`M${pt(side*37,-24,57)} Q${pt(u,-24,57)} ${pt(u,-19,73)} L${pt(u,24,73)} Q${pt(u,34,73)} ${pt(u,34,85)} L${pt(u,34,100)} Q${pt(u,34,105)} ${pt(u,27,105)} L${pt(u,-15,105)} Q${pt(u,-23,105)} ${pt(u,-23,96)} L${pt(u,-23,81)}`;return <g key={side}><path d={arm} fill="none" stroke="#211d19" strokeWidth="6" strokeLinecap="round"/><path d={arm} fill="none" stroke="#746657" strokeWidth="1.4" opacity=".75"/><path d={tube([[u,-14,106],[u,25,106]])} stroke="#783c1b" strokeWidth="11" strokeLinecap="round"/><path d={tube([[u,-14,108],[u,25,108]])} stroke="#d17a37" strokeWidth="7" strokeLinecap="round"/></g>})}
+<path d={back} fill="url(#steelBack)" stroke="#773b19" strokeWidth="2"/><path d={back} fill="url(#rcWeave)" opacity=".75"/><path d={rounded(44,-30,79,69)} fill="none" stroke="#e28a43" strokeWidth="1.3" opacity=".75"/>
+{[-1,1].map(side=><g key={side} transform={`translate(${pt(side*39,-32,83)})`}><rect x="-6" y="-19" width="12" height="25" rx="4" fill="url(#steelMetal)" stroke="#211b16"/>{[-13,0].map(v=><g key={v}><circle cy={v} r="3" fill="#b2a18a" stroke="#493d30"/><path d={`M-1.5 ${v}h3`} stroke="#514337" strokeWidth=".8"/></g>)}</g>)}
 </g>}
 function ResearchCubicles(){return <g pointerEvents="none"><defs>
 <linearGradient id="rcChairFabric" x2=".8" y2="1"><stop stopColor="#e38a43"/><stop offset=".48" stopColor="#b95b25"/><stop offset="1" stopColor="#783313"/></linearGradient><linearGradient id="rcChairSeat" x2="0" y2="1"><stop stopColor="#e58a40"/><stop offset="1" stopColor="#a64a1d"/></linearGradient><linearGradient id="rcOrange" x2="1" y2=".3"><stop stopColor="#a34415"/><stop offset=".48" stopColor="#c65a20"/><stop offset="1" stopColor="#8d3915"/></linearGradient>
