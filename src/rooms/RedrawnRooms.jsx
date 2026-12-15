@@ -218,11 +218,25 @@ return <g transform={`translate(${x} ${y}) scale(${scale})`} pointerEvents="none
 {[-1,1].map(side=><g key={side} transform={`translate(${pt(side*37,-32,86)})`}><rect x="-4" y="-12" width="8" height="18" rx="3" fill="#654127" stroke="#412619"/>{[-8,1].map(v=><g key={v}><circle cy={v} r="1.35" fill="#987956" stroke="#493d30"/><path d={`M-.7 ${v}h1.4`} stroke="#514337" strokeWidth=".45"/></g>)}</g>)}
 </g>}
 function ResearchDisplay({id,Artwork}){
- if(!id)return <g fill="#cbef91" fontFamily="monospace" fontSize="10.5">
- <text x="437" y="296">RESEARCH SYSTEM</text>
- <text x="437" y="320">&gt; SELECT A DRAWER</text>
- <text x="437" y="338">&gt; VIEW COVER</text>
- <text x="437" y="356">&gt; OPEN PROJECT_</text></g>;
+ if(!id)return <g clipPath="url(#researchGlass)" fill="#c6f790" fontFamily="monospace">
+ <text x="426" y="287" fontSize="9.3" letterSpacing=".7">RESEARCH SYSTEM</text>
+ <circle cx="570" cy="284" r="2" fill="#bfff75"><animate attributeName="opacity" values="1;1;.18;.18;1" dur="1.6s" repeatCount="indefinite"/></circle>
+ <g stroke="#74995a" strokeWidth=".5" opacity=".56">
+ {[0,1,2,3,4].map(i=><path key={i} d={`M427 ${295+i*12}h146`}/>)}
+ {Array.from({length:13},(_,i)=><path key={i} d={`M${428+i*12} 295v48`}/>)}</g>
+ <g className="rs-bars">{[10,17,13,25,20,31,24,29,35,24,31,40].map((h,i)=>
+ <rect key={i} x={431+i*12} y={343-h} width="6" height={h} fill="#87d665" opacity=".55">
+ <animate attributeName="height" values={`${h};${42-h};${h}`} begin={`-${i*.28}s`} dur="6s" repeatCount="indefinite"/>
+ <animate attributeName="y" values={`${343-h};${301+h};${343-h}`} begin={`-${i*.28}s`} dur="6s" repeatCount="indefinite"/>
+ </rect>)}</g>
+ <path d="M428 332L440 323 452 326 464 308 476 318 488 302 500 314 512 311 524 306 536 315 548 305 560 308 572 297" stroke="#d0ff9a" strokeWidth="1.4" fill="none" pathLength="1" strokeDasharray="1 1">
+ <animate attributeName="stroke-dashoffset" values="1;0;0;1" keyTimes="0;.62;.95;1" dur="6s" repeatCount="indefinite"/></path>
+ <text x="426" y="363" fontSize="10">&gt; SELECT A DRAWER</text>
+ <rect x="535" y="355" width="6" height="9"><animate attributeName="opacity" values="1;0" calcMode="discrete" dur="1s" repeatCount="indefinite"/></rect></g>;
+
+
+
+
  return <g key={id} clipPath="url(#researchGlass)" className="rs-preview">
  <rect x="410" y="273" width="180" height="103" fill={({adidas:"#3a3d3d",nintendo:"#b45b4b","handle-with-care":"#b97658"})[id]||"#131918"}/>
  {id==='mr-bean'?<g transform="translate(410 273)">
@@ -244,14 +258,14 @@ function ResearchDisplay({id,Artwork}){
  <text x="500" y="368" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#d1f59b">&gt; OPEN PROJECT</text>
  </g>
 }
-function ResearchProps({Artwork,onProject,onObject,side=0}){
+function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,side=0}){
  const ids=['adidas','handle-with-care','nintendo','mr-bean','instant-noodles'];
  const [selected,setSelected]=React.useState(null);
- const [now,setNow]=React.useState(()=>new Date());React.useEffect(()=>{const t=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(t)},[]);
- const [lamp,setLamp]=React.useState(true);
+ const [now,setNow]=React.useState(()=>new Date());React.useEffect(()=>{if(side)return;const t=setInterval(()=>setNow(new Date()),10000);return()=>clearInterval(t)},[]);
+
  const paper=(x,y,w,h,kind)=><g transform={`translate(${x} ${y})`}><rect x="2" y="3" width={w} height={h} fill="#29170d" opacity=".4"/><rect width={w} height={h} fill="#e9d6ad" stroke="#b49a70"/><circle cx={w/2} cy="2" r="1.6" fill="#a87837"/>{kind===0?<><text x="5" y="15" fontSize="12" fontWeight="bold" fill="#35261b">GRAPHIC</text><text x="5" y="26" fontSize="12" fontWeight="bold" fill="#35261b">DESIGN</text>{['#e6a02a','#d97920','#bd4c21','#8b301c'].map((v,i)=><path key={i} d={`M4 ${h-8-i*8}Q${w*.5} ${h-8-i*8} ${w*.65} ${h-30-i*5}T${w-3} ${h-38-i*5}`} stroke={v} strokeWidth="7" fill="none"/>)}</>:kind===1?<>{Array.from({length:8},(_,i)=><rect key={i} x={4+i%4*(w-8)/4} y={7+Math.floor(i/4)*(h-10)/2} width={(w-10)/4} height={(h-13)/2} fill={['#e3a332','#c76b27','#9c4020','#563323','#f0c87d','#a97b43','#777344','#39291e'][i]}/>)}</>:kind===2?<><text x="5" y="23" fontSize="22" fontWeight="bold" fill="#34271c">Aa</text>{['ABCDEFGHIJK','LMNOPQRST','UVWXYZ','1234567890'].map((s,i)=><text key={i} x="5" y={33+i*7} fontSize="6.4" fill="#35261b">{s}</text>)}</>:<>{[0,1,2,3].map(i=><g key={i}><rect x={5+i%2*(w-8)/2} y={8+Math.floor(i/2)*15} width={(w-12)/2} height="12" fill="none" stroke="#8e7959" strokeWidth=".7"/><path d={`M${5+i%2*(w-8)/2} ${8+Math.floor(i/2)*15}l${(w-12)/2} 12`} stroke="#8e7959" strokeWidth=".6"/></g>)}{[0,1,2,3].map(i=><path key={i} d={`M6 ${44+i*5}H${w-8-i%2*10}`} stroke="#987450" strokeWidth=".8"/>)}</>}</g>;
  const books=(x,y,n=5)=><g transform={`translate(${x} ${y})`}>{Array.from({length:n},(_,i)=><g key={i}><rect x={i*13} y={i%2*1.5} width="12" height={66-i%2*1.5} rx="1" fill={['#a6531d','#f58c18','#ffab24','#cf5814','#ae4323'][i%5]} stroke="#4d321e"/><rect x={i*13+2} y={7+i%2*1.5} width="8" height="23" fill="#ffdda0"/><path d={`M${i*13+3} 17h6m-6 4h6`} stroke="#a28a66" strokeWidth=".6"/><circle cx={i*13+6} cy="56" r="3" fill="#34251a"/></g>)}</g>;
- const plant=(x,y)=><g transform={`translate(${x} ${y})`}><ellipse cy="23" rx="19" ry="4" fill="#25190f" opacity=".5"/><path d="M-15 0H15L11 24Q0 28 -11 24Z" fill="url(#rpPot)" stroke="#65401f"/><ellipse cy="0" rx="15" ry="4" fill="#40301a"/>{Array.from({length:25},(_,i)=>{const a=i*2.4,xx=Math.sin(a)*(18+i%4*5),yy=-8-(i%5)*8;return <g key={i}><path d={`M0 2Q0 -15 ${xx} ${yy}`} fill="none" stroke="#69702c"/><g transform={`translate(${xx} ${yy}) rotate(${i*137})`}><path d="M0 0C-13 -12 -22 0 -13 9Q-7 15 0 20Q8 12 13 5C18 -8 6 -12 0 0Z" fill={i%2?"url(#rpLeaf)":"url(#rpLeafDark)"} stroke="#526020" strokeWidth=".5"/><path d="M0 0V17M0 8l-8 -5M0 12l8 -7" stroke="#b0ad55" strokeWidth=".6" opacity=".7"/></g></g>})}</g>;
+ const plant=(x,y)=><g transform={`translate(${x} ${y})`}><ellipse cy="23" rx="19" ry="4" fill="#25190f" opacity=".5"/><path d="M-18 0H18L13 24Q0 27 -13 24Z" fill="url(#rpPot)" stroke="#65401f"/><ellipse cy="0" rx="18" ry="4" fill="#40301a"/>{Array.from({length:25},(_,i)=>{const a=i*2.4,xx=Math.sin(a)*(18+i%4*5),yy=-14-(i%5)*8;return <g key={i}><path d={`M0 2Q0 -15 ${xx} ${yy}`} fill="none" stroke="#69702c"/><g transform={`translate(${xx} ${yy}) rotate(${i*137})`}><path d="M0 0C-13 -12 -22 0 -13 9Q-7 15 0 20Q8 12 13 5C18 -8 6 -12 0 0Z" fill={i%2?"url(#rpLeaf)":"url(#rpLeafDark)"} stroke="#526020" strokeWidth=".5"/><path d="M0 0V17M0 8l-8 -5M0 12l8 -7" stroke="#b0ad55" strokeWidth=".6" opacity=".7"/></g></g>})}</g>;
  const keys=(x,y,cols,rows,step=7)=><g transform={`translate(${x} ${y})`}>{Array.from({length:cols*rows},(_,i)=><rect key={i} x={i%cols*step} y={Math.floor(i/cols)*5} width={step-1.4} height="3.8" rx=".7" fill={i%9===0?"#a98c62":"#e4d5b6"} stroke="#66543d" strokeWidth=".4"/>)}</g>;
  const typewriter=(x,y)=><g transform={`translate(${x} ${y})`}><ellipse cx="48" cy="1" rx="49" ry="5" fill="#382416" opacity=".4"/><rect x="23" y="-64" width="53" height="32" fill="#f1e5cb" stroke="#b6a17e"/><path d="M27 -57h43m-43 5h39m-39 5h42" stroke="#b2a58e" strokeWidth=".7"/><rect x="7" y="-38" width="82" height="8" rx="3" fill="#332d25"/><path d="M9 -32H86L96 -5Q96 0 90 0H5Q0 0 0 -5Z" fill="url(#rpIvory)" stroke="#827051"/><rect x="8" y="-24" width="80" height="21" rx="2" fill="#30291f"/>{Array.from({length:48},(_,i)=><g key={i}><rect x={12+i%12*6} y={-22+Math.floor(i/12)*5} width="5" height="4" rx=".7" fill="#24231f" stroke="#77705c" strokeWidth=".4"/><path d={`M${13+i%12*6} ${-20+Math.floor(i/12)*5}h2`} stroke="#e5d5b4" strokeWidth=".6"/></g>)}<rect x="35" y="-30" width="26" height="4" fill="#45372a"/><text x="48" y="-27" fontSize="3.5" textAnchor="middle" fill="#eee0bd">OLYMPIA</text></g>;
  const cup=(x,y)=><g transform={`translate(${x} ${y})`}><ellipse cy="2" rx="14" ry="3" fill="#3a2315" opacity=".4"/><path d="M-12 -24H12L10 0Q0 4 -10 0Z" fill="#9a5524" stroke="#4c301a"/><ellipse cy="-24" rx="12" ry="4" fill="#4b301c"/>{[-7,-3,2,7].map((v,i)=><g key={i}><path d={`M${v} -23l${v*.7} -${24+i%2*8}`} stroke={i===2?"#494638":"#e1ad43"} strokeWidth="2.6"/><path d={`M${v+v*.7} ${-47-i%2*8}l${v*.08} -4`} stroke="#4a3825" strokeWidth="1.5"/></g>)}<path d="M-10 -17H10M-10 -5H10" stroke="#e5a84b" strokeWidth="2"/></g>;
@@ -262,7 +276,7 @@ function ResearchProps({Artwork,onProject,onObject,side=0}){
  <path d="M0 0H150V5H0ZM0 62H150V67H0Z" fill="url(#rcCream)"/>
  <path d="M70 5V62" stroke="#c39467" strokeWidth="4"/>
  <rect y="67" width="150" height="31" fill="url(#rcUnder)"/>
- <rect x={side===1?65:10} y="68" width="74" height="4" fill="#ffe7a2"/>
+ <rect x={side===1?65:10} y="68" width="74" height="4" fill={night?"#362e2b":"#ffe7a2"}/>
  <ellipse cx="75" cy="58" rx="69" ry="4" fill="#1f1006" opacity=".67"/>
  {side===1?<g transform="translate(98 36) scale(.58)"><rect width="64" height="36" rx="4" fill="#302219" stroke="#dec39a" strokeWidth="3"/><rect width="64" height="9" fill="#c9ab80"/><circle cx="34" cy="22" r="15" fill="#211911" stroke="#dbbc8a" strokeWidth="4"/><circle cx="34" cy="22" r="8" stroke="#867557"/><path d="M7 0v-5h13v5" fill="#473321"/></g>:<g transform="translate(30 41)"><circle r="17" fill="#caa57b" stroke="#261609" strokeWidth="2"/>{[0,72,144,216,288].map(a=><circle key={a} transform={`rotate(${a})`} cy="-10" r="4.6" fill="#321d13"/>)}<circle r="3" fill="#43291f"/><path d="M19 0h17v18H19Z" fill="#9c5128"/><path d="M19 6h17m-17 6h17" stroke="#eed69b"/></g>}
  <g transform={side===1?'translate(30 42) scale(.67)':'translate(94 44) scale(.58)'}>{plant(0,0)}</g>
@@ -274,7 +288,7 @@ function ResearchProps({Artwork,onProject,onObject,side=0}){
  <ellipse cx="74" cy="160" rx="63" ry="3" fill="#4d2916" opacity=".5"/>
  {side===1?<g transform="translate(48 158) scale(.61)">{typewriter(0,0)}<path d="M-52 0L-49 -32H-7L-5 0Z" fill="#5f3b24"/>{[0,1,2,3].map(i=><rect key={i} x={-46+i%2*19} y={-28+Math.floor(i/2)*13} width="15" height="10" fill="#efe0b8"/>)}</g>:<g transform="translate(39 158) scale(.8)"><path d="M0 0L-7 -33H75L86 0Z" fill="#9d4b19" stroke="#562e16"/><path d="M4 -3L-2 -30H70L79 -3Z" fill="#f1dcab"/>{[0,1,2,3].map(i=><rect key={i} x={5+i%2*33} y={-27+Math.floor(i/2)*12} width="26" height="10" fill={i%2?"#806c4d":"#a58b61"}/>)}</g>}
  <g transform="translate(124 158) scale(.58)">{cup(0,0)}</g></g>:<>
-<g transform="translate(0 10) scale(1 .87)"> <g transform="translate(287 162) scale(1.55 1.44) translate(-287 -190)">{books(287,190,4)}</g>{['#71401d','#f47710','#b83216','#d34a18','#ff921b'].map((color,i)=><g key={i} transform={`translate(${389+i*15} 257) rotate(${i===4?-6:0})`}><rect y={-88+i*5} width="14" height={88-i*5} fill={color} stroke="#482711"/><path d={`M2 ${-80+i*5}h10m-10 4h10M2 -8h10M6 -58v22m3 -21v12`} stroke="#eab96b" opacity=".75"/></g>)}<g transform="translate(521 228) scale(1.13) translate(-530 -231)">{plant(530,231)}{Array.from({length:10},(_,i)=><ellipse key={i} cx={530+Math.sin(i*1.8)*9} cy={245+i*5} rx="7" ry="4" transform={`rotate(${i%2?35:-35} ${530+Math.sin(i*1.8)*9} ${245+i*5})`} fill={i%2?"#8e983c":"#63732b"} stroke="#465422" strokeWidth=".5"/>)}</g>
+<g transform="translate(0 10) scale(1 .87)"> <g transform="translate(287 162) scale(1.55 1.44) translate(-287 -190)">{books(287,190,4)}</g>{['#71401d','#f47710','#b83216','#d34a18','#ff921b'].map((color,i)=><g key={i} transform={`translate(${389+i*15} 257) rotate(${i===4?-6:0})`}><rect y={-88+i*5} width="14" height={88-i*5} fill={color} stroke="#482711"/><path d={`M2 ${-80+i*5}h10m-10 4h10M2 -8h10M6 -58v22m3 -21v12`} stroke="#eab96b" opacity=".75"/></g>)}<g transform="translate(524 231) scale(.99) translate(-530 -231)">{plant(530,231)}</g>
 <g transform="translate(646 231)" role="button" tabIndex={0} aria-label="Music" style={{cursor:'pointer',pointerEvents:'all'}}
  onClick={()=>onObject?.('music')} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onObject?.('music')}}}>
  <path d="M-61 -16V-65L-55 -73H54L60 -65V-16Z" fill="#c6ab8a" fillOpacity=".16" stroke="#d2b38e"/>
@@ -301,10 +315,48 @@ function ResearchProps({Artwork,onProject,onObject,side=0}){
  <path d="M11 -9l9 -4" stroke="#aca18a" strokeWidth="5"/>
 </g>{Array.from({length:7},(_,i)=><path key={i} d={`M${712+i*4} 257l10 -94h4l-10 94Z`} fill={['#b18a54','#d5bd8c','#8b492a','#44372a','#c69a57'][i%5]} stroke="#51351f" strokeWidth=".5"/>)}</g>
  {paper(209,264,94,115,0)}{paper(311,269,70,39,1)}{paper(311,313,70,68,2)}<g transform="translate(625 265) scale(1.45 1.32)"><rect width="43" height="54" fill="#e9d6ad" stroke="#b49a70"/>{[0,1,2,3].map(i=><path key={i} d={`M5 ${8+i*4}H22Q${40-i*3} ${8+i*4} ${40-i*3} 24T18 ${38+i*3}L${12+i*4} 51`} fill="none" stroke={["#a8401c","#d66a20","#e8a02c","#63341f"][i]} strokeWidth="3"/>)}</g>{paper(699,265,46,66,2)}{paper(752,265,62,80,3)}
- <g transform="translate(650 345)"><rect width="73" height="27" rx="3" fill="#34281e" stroke="#b29a73"/><rect x="4" y="4" width="31" height="19" rx="1" fill="#171813"/><rect x="38" y="4" width="31" height="19" rx="1" fill="#171813"/><text x="19" y="19" textAnchor="middle" fontSize="16" fill="#eee1c3">{String(now.getHours()).padStart(2,'0')}</text><text x="53" y="19" textAnchor="middle" fontSize="16" fill="#eee1c3">{String(now.getMinutes()).padStart(2,'0')}</text><path d="M4 13H69" stroke="#6a6050" opacity=".45"/></g>
+<g transform="translate(643 343)" role="button" tabIndex={0} aria-label="Night mode" aria-pressed={night}
+ onClick={onMode} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onMode()}}}
+ style={{cursor:'pointer',pointerEvents:'all'}} className="rs-clock">
+ <title>{night?'Turn on ceiling lights':'Switch to night mode'}</title>
+ <rect x="1" y="3" width="86" height="33" rx="5" fill="#351d12" opacity=".64"/>
+ <rect width="86" height="33" rx="4" fill="url(#rpWood)" stroke="#edc188" strokeWidth="1.4"/>
+ <rect x="3" y="3" width="80" height="27" rx="3" fill="#1d1612" stroke="#452d1c"/>
+ {[now.getHours(),now.getMinutes()].map((n,i)=><g key={i} transform={`translate(${6+31*i} 5)`}>
+ <rect width="28" height="23" rx="1.6" fill="#312c27"/><rect width="28" height="11" rx="1" fill="#433d35"/>
+ <text x="14" y="18" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="18" fill="#ffecc1">{String(n).padStart(2,'0')}</text>
+ <path d="M0 11.5H28" stroke="#160f0d" opacity=".82"/></g>)}
+ <path d="M68 5V28" stroke="#745839"/><g transform="translate(75 13)">
+ {night?<path d="M2 -5A5 5 0 1 0 5 3Q-2 4 2 -5Z" fill="#beeaff"/>:<g fill="#ffc359" stroke="#ffcc62"><circle r="2.5"/>{[0,45,90,135].map(a=><path key={a} transform={`rotate(${a})`} d="M0 -4V-5.5M0 4V5.5"/>)}</g>}
+ <rect x="-4" y="8" width="8" height="4" rx="2" fill={night?"#507288":"#92602c"}/><circle cx={night?2:-2} cy="10" r="2" fill="#ffedc2"/></g></g>
 <g transform="translate(0 34)"><ellipse cx="503" cy="433" rx="330" ry="7" fill="#48240f" opacity=".18"/><ellipse cx="307" cy="437" rx="18" ry="4" fill="#49220e" opacity=".5"/>
-<g transform="translate(177 423) scale(1.37 1.39) translate(-210 -435)"> <g role="button" tabIndex="0" aria-label="Toggle desk lamp" onClick={()=>setLamp(v=>!v)} onKeyDown={e=>{if(e.key==='Enter')setLamp(v=>!v)}} style={{cursor:'pointer',pointerEvents:'all'}}>{lamp&&<ellipse pointerEvents="none" cx="246" cy="390" rx="80" ry="48" fill="url(#rpLamp)"/>}<ellipse cx="210" cy="435" rx="25" ry="5" fill="#9c581f" stroke="#5d391d"/><path d="M210 430L188 372L221 322" stroke="#75451f" strokeWidth="7" fill="none"/><path d="M210 430L188 372L221 322" stroke="#d28b35" strokeWidth="3" fill="none"/><path d="M217 429L195 372L228 325" stroke="#d28b35" strokeWidth="3" fill="none"/><path d="M208 416l-12 -32m4 -22l19 -28" stroke="#392b20" strokeWidth="3" strokeDasharray="1 2"/><circle cx="188" cy="372" r="5" fill="#674326"/><path d="M214 320L225 314L233 324Q245 322 254 335L222 350Q218 337 222 331Z" fill="url(#rpOrange)" stroke="#70401b"/><ellipse cx="238" cy="343" rx="17" ry="5" transform="rotate(-24 238 343)" fill={lamp?"#fff0ba":"#8b633c"}/></g></g>
- <g transform="translate(211 432) scale(1.21 1.25)"><ellipse cx="30" rx="34" ry="4" fill="#372519" opacity=".4"/><path d="M8 -31H52L62 0H0Z" fill="url(#rpIvory)" stroke="#8c7655"/><path d="M0 -33Q4 -45 15 -44H46Q57 -45 61 -33L56 -27H46L43 -35H18L15 -27H5Z" fill="url(#rpIvory)" stroke="#8c7655"/>{keys(20,-26,3,4,7)}<path d="M4 -28q-9 -6 -9 8v13q0 6 -7 6h-5" fill="none" stroke="#443326" strokeWidth="2"/></g><g transform="translate(157 442)"><path d="M0 -4H42V0H0Z" fill="#4b3020"/><path d="M2 -6L38 -10L41 -6L3 -3Z" fill="url(#rpWood)" stroke="#4d3320"/><path d="M5 -4H35" stroke="#c9b18b"/></g>
+<defs>
+ <linearGradient id="rsEnamel" x2=".95" y2=".28"><stop stopColor="#631e15"/><stop offset=".27" stopColor="#c42c1d"/><stop offset=".55" stopColor="#ff5536"/><stop offset=".78" stopColor="#df2816"/><stop offset="1" stopColor="#8f2016"/></linearGradient>
+ <linearGradient id="rsBakelite" x2=".2" y2="1"><stop stopColor="#96c5ae"/><stop offset=".18" stopColor="#5b9e8b"/><stop offset=".67" stopColor="#317a70"/><stop offset="1" stopColor="#185049"/></linearGradient>
+ <linearGradient id="rsBeam" x2=".25" y2="1"><stop stopColor="#ffea9f" stopOpacity=".52"/><stop offset="1" stopColor="#ffbc51" stopOpacity="0"/></linearGradient>
+ </defs>
+ {lamp&&<g pointerEvents="none"><path d="M200 308L240 288L368 426H194Z" fill="url(#rsBeam)" opacity={night?.86:.53}/><ellipse cx="271" cy="410" rx="109" ry="44" fill="url(#rpLamp)"/></g>}
+ <g role="button" tabIndex={0} aria-label="Toggle desk lamp" aria-pressed={lamp} onClick={()=>setLamp(v=>!v)}
+ onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setLamp(v=>!v)}}} style={{cursor:'pointer',pointerEvents:'all'}}>
+ <ellipse cx="181" cy="429" rx="34" ry="6" fill="#36200e" opacity=".5"/>
+ <path d="M148 422Q151 414 177 414T206 422V427Q177 434 148 427Z" fill="#741e14" stroke="#53190f"/>
+ <ellipse cx="177" cy="421" rx="29" ry="6" fill="url(#rsEnamel)"/>
+ <path d="M153 421Q159 417 173 418" stroke="#ff9370" fill="none"/>
+ <path d="M177 417L140 343L190 284" fill="none" stroke="#491c11" strokeWidth="8" strokeLinejoin="round"/>
+ <path d="M177 417L140 343L190 284M185 414L151 344L196 289" fill="none" stroke="#bf2d1c" strokeWidth="4"/>
+ <path d="M176 417L139 343L189 284M185 414L151 344L196 289" stroke="#ff7950" strokeWidth="1.3" fill="none"/>
+ <path d="M176 407L151 357M154 334L188 294" stroke="#482c1b" strokeWidth="3" strokeDasharray="1.4 1"/>
+ <rect x="170" y="407" width="14" height="13" rx="3" fill="url(#rsEnamel)"/>
+ {[[177,408],[145,343],[192,285]].map(([x,y])=><g key={y} transform={`translate(${x} ${y})`}><circle r="7" fill="#711d12" stroke="#46190e"/><circle r="4.8" fill="url(#rpWood)"/><path d="M-2 1L2 -1" stroke="#362110" strokeWidth="1.5"/></g>)}
+ <g transform="translate(214 301) rotate(-25)">
+ <rect x="-11" y="-43" width="22" height="25" rx="6" fill="url(#rsEnamel)" stroke="#641f13"/>
+ <path d="M-7 -36v7m4 -7v7m4 -7v7m4 -7v7" stroke="#752015" strokeWidth="1.6"/>
+ <path d="M-25 0Q-23 -18 -10 -24H10Q23 -18 25 0Z" fill="url(#rsEnamel)" stroke="#702112"/>
+ <path d="M-13 -8Q-10 -19 -5 -21" stroke="#ff9972" strokeWidth="2" fill="none"/>
+ <ellipse rx="25" ry="7.2" fill={lamp?'#ffdb84':'#663022'} stroke="#872317" strokeWidth="1.4"/>
+ <ellipse rx="14" ry="5.3" fill={lamp?'#fffee0':'#bd8c6a'}/>
+ </g></g>
+ <g transform="translate(211 432) scale(1.21 1.25)"><ellipse cx="30" rx="34" ry="4" fill="#372519" opacity=".4"/><path d="M8 -31H52L62 -3V1H0V-3Z" fill="url(#rsBakelite)" stroke="#173e39"/><path d="M0 -33Q4 -45 15 -44H46Q57 -45 61 -33L56 -27H46L43 -35H18L15 -27H5Z" fill="url(#rsBakelite)" stroke="#173e39"/><rect x="18" y="-28" width="24" height="21" rx="2" fill="#173c36"/>{keys(20,-26,3,4,7)}<path d="M3 -2h56M15 -41h31" stroke="#b9d9b4" opacity=".62"/><path d="M4 -28q-9 -6 -9 8v9q0 5 -5 5h-5" fill="none" stroke="#443326" strokeWidth="2"/></g><g transform="translate(157 442)"><path d="M0 -4H42V0H0Z" fill="#4b3020"/><path d="M2 -6L38 -10L41 -6L3 -3Z" fill="url(#rpWood)" stroke="#4d3320"/><path d="M5 -4H35" stroke="#c9b18b"/></g>
  <g transform="translate(307 438) scale(1.2)"><path d="M-12 -24H12V-2Q0 4 -12 -2Z" fill="#9a5524" stroke="#4c301a"/><ellipse cy="-24" rx="12" ry="4" fill="#39251a"/><path d="M12 -20Q27 -20 17 -8H12" fill="none" stroke="#a9662e" strokeWidth="3"/>{[-7,0,7].map(x=><ellipse key={x} cx={x} cy="-11.5" rx="2.6" ry="5" fill="#dc8336"/>)}<path d="M-10 -17H10M-10 -6H10" stroke="#e5a84b" strokeWidth="2"/></g>{cup(350,432)}
 <g role="button" tabIndex={0} aria-label={selected?'Open '+byId[selected].name+' on terminal':'Select a project drawer first'} aria-disabled={!selected}
  onClick={()=>selected&&onProject(selected)} onKeyDown={e=>{if(selected&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onProject(selected)}}}
@@ -320,7 +372,7 @@ function ResearchProps({Artwork,onProject,onObject,side=0}){
  <rect x="416" y="273" width="168" height="102" rx="10" fill="url(#rpScreen)"/>
  <text x="402" y="272" fontWeight="800" fontSize="7" fill="#fff2cd">IBM</text>
  <ResearchDisplay id={selected} Artwork={Artwork}/>
- <g clipPath="url(#researchGlass)" pointerEvents="none">{Array.from({length:34},(_,i)=><path key={i} d={`M416 ${274+3*i}h168`} stroke="#cfeeb1" opacity=".065"/>)}</g>
+ <g clipPath="url(#researchGlass)" pointerEvents="none"><g transform="translate(416 273) scale(.7962 .843)"><defs><linearGradient id={`rsSweep-main`} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#fff8df" stopOpacity="0"/><stop offset=".5" stopColor="#fff8df" stopOpacity=".42"/><stop offset="1" stopColor="#fff8df" stopOpacity="0"/></linearGradient></defs><defs><linearGradient id={`rsReflect-main`} x1="0" y1="0" x2=".8" y2="1"><stop stopColor="#fff9e5" stopOpacity=".30"/><stop offset=".55" stopColor="#fff9e5" stopOpacity=".08"/><stop offset="1" stopColor="#fff9e5" stopOpacity="0"/></linearGradient></defs><path d="M5 8Q105 -2 206 8L206 20Q105 7 5 22Z" fill={`url(#rsReflect-main)`}/><path d="M8 14Q2 58 9 105L15 98Q10 55 17 13Z" fill={`url(#rsReflect-main)`}/><rect width="211" height="121" filter="url(#rNoise)" opacity=".035"/><rect width="211" height="121" fill="url(#rScan)" opacity=".24"/><rect width="211" height="25" y="-25" fill={`url(#rsSweep-main)`}><animate attributeName="y" from="-25" to="121" dur={`2.7s`} begin={`0s`} repeatCount="indefinite"/></rect><rect width="211" height="121" fill="#fff5d9" opacity="0" pointerEvents="none"><animate attributeName="opacity" values="0;0;.045;.085;.025;0;0" keyTimes="0;.25;.39;.52;.73;.88;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur={`4s`} begin={`0s`} repeatCount="indefinite"/></rect><rect x="1" y="1" width="209" height="119" rx=12 fill="none" stroke="#e4f4df" strokeOpacity=".24" strokeWidth="2"/></g></g>
  <path d="M385 432H615V441H385Z" fill="#644527"/>
  <path d="M392 397H608L617 436H383Z" fill="url(#rpIvory)" stroke="#765638"/>
  <path d="M405 404H558L561 429H400ZM565 404H596L601 429H567Z" fill="#4c3525"/>
@@ -344,6 +396,7 @@ function ResearchProps({Artwork,onProject,onObject,side=0}){
  <g transform="translate(730 325) rotate(-4)"><rect width="25" height="20" fill="#eed084"/><path d="M5 6h15M5 10h12M5 14h14" stroke="#a58047" strokeWidth=".8"/></g>
   <g transform="translate(758 437) scale(1.17 1.14)"><ellipse cx="29" cy="1" rx="32" ry="3.2" fill="#412411" opacity=".42"/><rect x="0" y="-41" width="58" height="41" rx="3" fill="url(#rpIvory)" stroke="#71604a"/><rect x="5" y="-36" width="48" height="15" fill="#413b31"/>{Array.from({length:9},(_,i)=><path key={i} d={`M7 ${-35+i*1.4}h44`} stroke="#85765e" strokeWidth=".6"/>)}<rect x="6" y="-18" width="46" height="8" fill="#3a332a"/>{Array.from({length:7},(_,i)=><rect key={i} x={6+i*7} y="-8" width="6" height="5" rx=".7" fill={i===1?"#b94a29":"#d9c8a8"} stroke="#574536" strokeWidth=".5"/>)}<rect x="10" y="-17" width="38" height="6" rx="1" fill="#786b55" stroke="#c0ac86"/><circle cx="19" cy="-14" r="2" fill="#26251e"/><circle cx="39" cy="-14" r="2" fill="#26251e"/></g></g>
 <style>{`
+.rs-clock:hover>rect:nth-of-type(2),.rs-clock:focus-visible>rect:nth-of-type(2){stroke:#fff2b1;stroke-width:2.4}
 .rs-face{transition:transform .32s ease-out}
 .rs-files{transition:transform .32s ease-out;transform:scaleY(0)}
 .rs-drawer[aria-pressed=true] .rs-face{transform:translateY(13px) scaleY(.91)}
@@ -378,7 +431,9 @@ function ResearchProps({Artwork,onProject,onObject,side=0}){
 })}
  </>}</g>
 }
-function ResearchCubicles({Artwork,onProject,onObject}){return <g pointerEvents="none"><defs>
+function ResearchCubicles({Artwork,onProject,onObject}){const [night,setNight]=React.useState(false);
+ const [lamp,setLamp]=React.useState(true);
+ return <g pointerEvents="none"><defs>
 <linearGradient id="rcChairFabric" x2=".8" y2="1"><stop stopColor="#e38a43"/><stop offset=".48" stopColor="#b95b25"/><stop offset="1" stopColor="#783313"/></linearGradient><linearGradient id="rcChairSeat" x2="0" y2="1"><stop stopColor="#e58a40"/><stop offset="1" stopColor="#a64a1d"/></linearGradient><linearGradient id="rcOrange" x2="1" y2=".3"><stop stopColor="#a34415"/><stop offset=".48" stopColor="#c65a20"/><stop offset="1" stopColor="#8d3915"/></linearGradient>
 <linearGradient id="rcCream" x2="1" y2="0"><stop stopColor="#b99a70"/><stop offset=".45" stopColor="#f2d9ac"/><stop offset="1" stopColor="#c5a47b"/></linearGradient>
 <linearGradient id="rcBack" x2="0" y2="1"><stop stopColor="#4b2514"/><stop offset=".35" stopColor="#a56b38"/><stop offset="1" stopColor="#79502d"/></linearGradient>
@@ -401,16 +456,44 @@ function ResearchCubicles({Artwork,onProject,onObject}){return <g pointerEvents=
  <path d={`M${x} 151l8 14v80l-8 14Z`} fill="#361b0c"/>
  <ellipse cx={x+(i===3?85:45)} cy="256" rx={i===3?84:44} ry="4.5" fill="#1c0c04" opacity=".65"/></g>)}
  <path d="M158 260H842V268H158Z" fill="url(#rcCream)"/><path d="M159 261H841" stroke="#ffe0a6" strokeWidth="2"/>
-<path d="M278 150H753L741 160H290Z" fill="#29190e" opacity=".65"/>{[374,474,574].map(x=><path key={x} d={`M${x+7} 150L${x+12} 160V253L${x+7} 261Z`} fill="#76502e" stroke="#4c301d" strokeWidth=".5"/>)}<rect x="166" y="150" width="112" height="111" fill="url(#rcDoor)" stroke="#6a431a" strokeWidth="1.5"/><rect x="753" y="150" width="81" height="111" fill="url(#rcDoor)" stroke="#6a431a" strokeWidth="1.5"/>
-{[259,770].map(x=><circle key={x} cx={x} cy="239" r="8" fill="#2b2118" stroke="#c58d36" strokeWidth="1.4"/>)}
+<path d="M278 150H753L741 160H290Z" fill="#29190e" opacity=".65"/>{[374,474,574].map(x=><path key={x} d={`M${x+7} 150L${x+12} 160V253L${x+7} 261Z`} fill="#76502e" stroke="#4c301d" strokeWidth=".5"/>)}{[[158,121],[752,90]].map(([x,w])=><g key={x} transform={`translate(${x} 144)`}>
+ <rect width={w} height="122" fill="#713b11"/>
+ <rect x="1" y="1" width={w-2} height="119" fill="url(#rcDoor)"/>
+ <path d={`M2 119V2H${w-2}`} stroke="#ffda74" strokeWidth="2" fill="none"/>
+ <path d={`M2 119H${w-2}V2`} fill="none" stroke="#ab5c10" strokeWidth="2"/>
+ </g>)}
+{[260,771].map(x=><g key={x}><circle cx={x+1} cy="240" r="8.4" fill="#8a460e"/><circle cx={x} cy="238" r="7.7" fill="#31211a" stroke="#ffcb57"/><path d={`M${x-5} 235q4 -5 9 -2`} stroke="#886849" fill="none"/></g>)}
 <rect x="169" y="269" width="662" height="43" fill="url(#rcUnder)"/>{[335,665].map(x=><g key={x}><ellipse cx={x} cy="327" rx="155" ry="85" fill="url(#rcGlow)"/><rect x={x-85} y="270" width="170" height="12" rx="3" fill="#b88b50"/><rect x={x-81} y="272" width="162" height="7" rx="2" fill="#fff0bc"/></g>)}</g>
 <rect x="175" y="441" width="650" height="151" fill="url(#rcBack)"/><rect x="175" y="441" width="650" height="151" fill="url(#rcWeave)"/><rect x="175" y="455" width="650" height="100" fill="url(#rcUnder)"/><rect x="175" y="585" width="650" height="12" fill="#3c281a"/>
 <g transform="translate(0 490) scale(1 .782) translate(0 -456)">{[135,700].map(x=><g key={x}><ellipse cx={x+82} cy="611" rx="90" ry="10" fill="#24150b" opacity=".43"/><path d={x===135?"M300 456L322 444V587L300 612Z":"M700 456L678 444V587L700 612Z"} fill="#87613d" stroke="#634427" strokeWidth="1.5"/><rect x={x} y="456" width="165" height="156" fill="#352318" stroke="#b99a70" strokeWidth="3"/>{[0,1,2].map((n)=><g key={n}><rect x={x+5} y={460+n*49} width="155" height={45} fill="url(#rcDrawer)" stroke="#392317"/><path d={`M${x+7} ${461+n*49}h151`} stroke="#ad7948" strokeWidth="1" opacity=".65"/><path d={`M${x+128} ${481+n*49}h21`} stroke="#e8c9a0" strokeWidth="4.5" strokeLinecap="round"/><path d={`M${x+128} ${484+n*49}h21`} stroke="#362419" strokeWidth="2" opacity=".65"/></g>)}</g>)}</g>
 <g transform="translate(0 34)"><path d="M169 418H831L875 443H125Z" fill="url(#rcDesk)" stroke="#b99a70" strokeWidth="1.5"/><path d="M125 443H875V455H125Z" fill="url(#rcCream)" stroke="#a78155" strokeWidth="1"/></g>
 </g></defs>
-<ResearchProps side={1}/><ResearchProps side={2}/>
+<ResearchProps night={night} side={1}/><ResearchProps night={night} side={2}/>
 <path d="M0 220L23 226V486L0 495Z M1000 220L977 226V486L1000 495Z" fill="url(#rcOrange)" stroke="#d7b98b" strokeWidth="4"/>
-<ResearchChair x={103} y={526} scale={.70} angle={1.2}/><ResearchChair x={904} y={526} scale={.70} angle={-1.1}/><use href="#rcUnit" transform="translate(80 24) scale(.84 .914)"/><g transform="translate(80 24) scale(.84 .914)"><ResearchProps Artwork={Artwork} onProject={onProject} onObject={onObject}/></g><ResearchChair x={500} y={643} scale={1.23} angle={0}/></g>}
+<ResearchChair x={103} y={526} scale={.70} angle={1.2}/><ResearchChair x={904} y={526} scale={.70} angle={-1.1}/><g opacity={night?1:0} style={{transition:'opacity .5s'}}>
+ <rect width="1000" height="625" fill="#050917" opacity=".79"/>
+ <path d="M0 0H1000V173L902 200H98L0 173Z" fill="#0a1428" opacity=".41"/>
+ <ellipse cx="500" cy="554" rx="410" ry="115" fill="url(#rsPool)" opacity=".47"/></g>
+ <use href="#rcUnit" transform="translate(80 24) scale(.84 .914)"/><g transform="translate(80 24) scale(.84 .914)"><ResearchProps night={night} onMode={()=>setNight(v=>!v)} lamp={lamp} setLamp={setLamp} Artwork={Artwork} onProject={onProject} onObject={onObject}/></g><ResearchChair x={500} y={643} scale={1.23} angle={0}/>
+ <defs>
+ <radialGradient id="rsPool"><stop stopColor="#ffbe68" stopOpacity=".72"/><stop offset="1" stopColor="#ffbb6b" stopOpacity="0"/></radialGradient>
+ <radialGradient id="rsFall"><stop stopColor="#000"/><stop offset=".44" stopColor="#111"/><stop offset="1" stopColor="#000" stopOpacity="0"/></radialGradient>
+ <radialGradient id="rsCRTGlow"><stop stopColor="#adffb3" stopOpacity=".44"/><stop offset="1" stopColor="#82ffa9" stopOpacity="0"/></radialGradient>
+ <mask id="rsLights" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="625">
+ <rect width="1000" height="625" fill="white"/>
+ {[361,639].map(x=><ellipse key={x} cx={x} cy="299" rx="166" ry="195" fill="url(#rsFall)"/>)}
+ <ellipse cx="500" cy="374" rx="176" ry="180" fill="url(#rsFall)"/>
+ <rect x="428" y="303" width="144" height="98" rx="9" fill="black"/>
+ <rect x="620" y="337" width="73" height="32" fill="black"/>
+ {lamp&&<ellipse cx="285" cy="387" rx="108" ry="133" fill="url(#rsFall)"/>}
+ </mask></defs>
+ <g pointerEvents="none" opacity={night?1:0} style={{transition:'opacity .5s'}}>
+ <path d="M164 130H180L222 151H778L820 130H836V592L806 586H651L636 570H364L350 586H194L164 592Z" fill="#080c1c" opacity=".68" mask="url(#rsLights)"/>
+ <path d="M422 454Q418 450 430 447H570Q582 448 578 454V625H422Z" fill="#120e1b" opacity=".48"/>
+ {[361,639].map(x=><ellipse key={x} cx={x} cy="257" rx="140" ry="52" fill="url(#rsPool)" opacity=".65"/>)}
+ <ellipse cx="500" cy="422" rx="114" ry="34" fill="url(#rsCRTGlow)" opacity=".6"/>
+ <rect x="429" y="305" width="142" height="94" rx="9" stroke="#b8ffaf" opacity=".28" fill="none"/>
+ </g></g>}
 function Research({Artwork,onProject,onObject}){return <g><defs><linearGradient id="rsWood" x2="0" y2="1"><stop stopColor="#593019"/><stop offset=".45" stopColor="#784623"/><stop offset="1" stopColor="#502a16"/></linearGradient><pattern id="rsGrain" width="73" height="230" patternUnits="userSpaceOnUse"><path d="M3 0Q12 48 5 94T9 230M16 0Q8 60 22 110T16 230M30 0Q48 65 31 125T30 230M40 0Q59 72 43 137T42 230M60 0Q49 45 63 110T60 230M69 0Q64 90 70 160T69 230" fill="none" stroke="#442510" strokeOpacity=".19" strokeWidth=".55"/></pattern><clipPath id="rsWalls"><path d="M0 173.18L98 200H902L1000 173.18V449.31L902 422H98L0 449.31Z"/></clipPath><clipPath id="rsCeilingClip"><path d="M0 0H1000V173.18L902 200H98L0 173.18Z"/></clipPath><linearGradient id="rsLuminous" x2="0" y2="1"><stop stopColor="#fffdf7"/><stop offset="1" stopColor="#f5eddf"/></linearGradient></defs><g clipPath="url(#rsWalls)"><defs><linearGradient id="rsVeneerLight" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#b47743" stopOpacity=".27"/><stop offset=".35" stopColor="#b47743" stopOpacity=".09"/><stop offset="1" stopColor="#211007" stopOpacity=".35"/></linearGradient></defs><rect width="1000" height="625" fill="#48200e"/>{Array.from({length:30},(_,i)=>{const x=i*35-10;const center=x+17+Math.sin(i*4.7)*5;const apex=210+((i*73)%165);return <g key={i}><rect x={x} y="170" width="35" height="290" fill={['#582a12','#502510','#5c2d14','#552810','#532710'][i%5]}/>{Array.from({length:25},(_,j)=>{const u=x+1+j*1.35;const k=Math.sin(i*17+j*.7)*2.8+Math.sin(j*2.31+i)*1.2;return <path key={'fine'+j} d={`M${u} 165 C${u+k} 230 ${u-k} 275 ${u} 315 S${u+k} 400 ${u} 465`} fill="none" stroke={j%4===0?'#a56537':'#35180b'} strokeOpacity={j%4===0?.15:.19} strokeWidth=".42"/>})}{Array.from({length:8},(_,j)=>{const w=2+j*1.8;const y=apex-j*12;return <path key={'cat'+j} d={`M${center-w} 465 C${center-w*.85} ${y+85} ${center-w*.6} ${y+24} ${center} ${y} C${center+w*.6} ${y+24} ${center+w*.85} ${y+85} ${center+w} 465`} fill="none" stroke={j%3===0?'#a06032':'#381a0c'} strokeOpacity=".16" strokeWidth=".65"/>})}<path d={`M${x} 170V465`} stroke="#241006" strokeOpacity=".75" strokeWidth="1.15"/><path d={`M${x+1.1} 170V465`} stroke="#c58b51" strokeOpacity=".22" strokeWidth=".65"/></g>})}<defs><filter id="rsWoodFiber" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".16 .009" numOctaves="3" seed="17"/><feColorMatrix type="saturate" values="0"/></filter><radialGradient id="rsWallGlow" cx=".5" cy="0" rx=".6" ry="1"><stop stopColor="#ffc080" stopOpacity=".13"/><stop offset="1" stopColor="#ffc080" stopOpacity="0"/></radialGradient></defs><rect x="0" y="170" width="1000" height="290" filter="url(#rsWoodFiber)" opacity=".34" style={{mixBlendMode:"soft-light"}}/><rect width="1000" height="625" fill="url(#rsVeneerLight)"/><rect x="0" y="170" width="1000" height="290" fill="url(#rsWallGlow)"/><path d="M0 173.18L98 200V422L0 449.31Z" fill="#32180d" opacity=".19"/><path d="M1000 173.18L902 200V422L1000 449.31Z" fill="#32180d" opacity=".25"/><defs><linearGradient id="rsCornerL"><stop stopColor="#170a04" stopOpacity=".48"/><stop offset="1" stopColor="#170a04" stopOpacity="0"/></linearGradient><linearGradient id="rsCornerR" x1="1" x2="0"><stop stopColor="#170a04" stopOpacity=".48"/><stop offset="1" stopColor="#170a04" stopOpacity="0"/></linearGradient><linearGradient id="rsTopContact" x2="0" y2="1"><stop stopColor="#211006" stopOpacity=".38"/><stop offset="1" stopColor="#211006" stopOpacity="0"/></linearGradient></defs><rect x="98" y="200" width="48" height="222" fill="url(#rsCornerL)"/><rect x="854" y="200" width="48" height="222" fill="url(#rsCornerR)"/><rect x="98" y="200" width="804" height="9" fill="url(#rsTopContact)"/><path d="M98 200V422M902 200V422" stroke="#321b10" strokeOpacity=".7" strokeWidth="1.5"/></g><g clipPath="url(#rsCeilingClip)" pointerEvents="none"><path d="M0 0H1000V173.18L902 200H98L0 173.18Z" fill="url(#rsLuminous)"/>{(()=>{const p=(x,z)=>{const s=1/(1+z*.006);return [500+x*s,310*(1-s)].join(',')};const q=(x,z,w,h)=>[p(x,z),p(x+w,z),p(x+w,z+h),p(x,z+h)].join(' ');return <>{Array.from({length:60},(_,r)=>Array.from({length:80},(_,i)=><polygon key={'fine'+r+':'+i} points={q((i-40)*25,r*6,25,6)} fill="none" stroke="#cbb99e" strokeOpacity=".25" strokeWidth=".4"/>))}{Array.from({length:14},(_,r)=>Array.from({length:20},(_,i)=><g key={'grid'+r+':'+i}><polygon points={q((i-10)*125,r*24,125,24)} fill="none" stroke="#805633" strokeWidth={4/(1+r*.12)}/><polygon points={q((i-10)*125+3,r*24+1.5,119,21)} fill="none" stroke="#d5ab79" strokeWidth="1"/></g>))}</>})()}</g><path d="M0 173.18L98 200H902L1000 173.18" fill="none" stroke="#805633" strokeWidth="4"/><path d="M0 173.18L98 200H902L1000 173.18" fill="none" stroke="#c39a6c" strokeWidth="1.3"/><defs><clipPath id="researchCarpetClip"><path d="M98 422H902L1000 449.31V625H0V449.31Z"/></clipPath></defs><g clipPath="url(#researchCarpetClip)" pointerEvents="none"><path d="M98 422H902L1000 449.31V625H0V449.31Z" fill="#ed7025"/>{(()=>{const project=(x,z)=>{const s=1/(1+z*.000898);return [500+x*s,310+315*s].join(',')};const poly=pts=>pts.map(([x,y])=>project(x*.45,y*.45)).join(' ');const brown="#40271e",red="#b71918";const rows=Array.from({length:16},(_,i)=>i-1),cols=Array.from({length:65},(_,i)=>i-32);const hex=(x,y,w,h)=>poly([[x,y-h],[x+w,y-h/2],[x+w,y+h/2],[x,y+h],[x-w,y+h/2],[x-w,y-h/2]]);return <>{rows.map(k=>cols.map(j=>{const x=j*136,y=k*382+(j%2===0?215:292),yn=k*382+(j%2===0?292:215);return <polygon key={'b'+k+':'+j} points={poly([[x,y-23],[x+136,yn-23],[x+136,yn+23],[x,y+23]])} fill={brown}/>;}))}{rows.map(k=>cols.map(j=>{const x=j*136,even=j%2===0,y=k*382+(even?371:136),target=k*382+(even?597:-90);return <g key={'m'+k+':'+j}><polygon points={poly([[x-20,y],[x+20,y],[x+20,target],[x-20,target]])} fill={brown}/><polygon points={hex(x,y,78,90)} fill={brown}/><polygon points={hex(x,y,38,44)} fill={red}/></g>}))}</>})()}<defs><radialGradient id="rsFloorLight" cx=".5" cy=".38" r=".72" gradientTransform="translate(0 .17) scale(1 .65)"><stop stopColor="#ffe0a0" stopOpacity=".19"/><stop offset=".48" stopColor="#ffe0a0" stopOpacity=".07"/><stop offset="1" stopColor="#ffe0a0" stopOpacity="0"/></radialGradient><radialGradient id="rsFloorShade" cx=".5" cy=".28" r=".72"><stop offset=".2" stopColor="#251208" stopOpacity="0"/><stop offset=".72" stopColor="#251208" stopOpacity=".13"/><stop offset="1" stopColor="#251208" stopOpacity=".38"/></radialGradient><linearGradient id="rsFloorContact" x2="0" y2="1"><stop stopColor="#211006" stopOpacity=".42"/><stop offset=".16" stopColor="#211006" stopOpacity="0"/></linearGradient></defs><rect y="422" width="1000" height="203" fill="url(#rsFloorLight)"/><rect y="422" width="1000" height="203" fill="url(#rsFloorShade)"/><rect y="422" width="1000" height="203" fill="url(#rsFloorContact)"/></g><path d="M0 449.31L98 422H902L1000 449.31L1000 443.31L902 417H98L0 443.31Z" fill="#50301e"/><path d="M0 449.31L98 422H902L1000 449.31" fill="none" stroke="#48433e" strokeWidth="1.2"/><g fill="#261406" opacity=".53"><ellipse cx="105" cy="535" rx="57" ry="9"/><ellipse cx="903" cy="535" rx="57" ry="9"/><ellipse cx="500" cy="612" rx="93" ry="13"/></g><ResearchCubicles Artwork={Artwork} onProject={onProject} onObject={onObject}/></g>}
 
 function Video({onProject,onObject,Artwork}){
