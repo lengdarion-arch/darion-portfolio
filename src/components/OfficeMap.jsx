@@ -330,28 +330,8 @@ const Miniature = memo(function Miniature({ id }) {
   )
 })
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-function travel(stage, room, reverse) {
-  const from = stage.getBoundingClientRect(),
-    to = room.querySelector('.od-scene').getBoundingClientRect()
-  const scale = from.width / to.width
-  const zoom =
-    'translate(' +
-    (from.left - to.left) * scale +
-    'px,' +
-    (from.top - to.top) * scale +
-    'px) scale(' +
-    scale +
-    ')'
-  return stage.animate([{ transform: 'none' }, { transform: zoom }], {
-    duration: reverse ? 420 : 530,
-    easing: 'cubic-bezier(.44,.06,.22,1)',
-    fill: 'both',
-    direction: reverse ? 'reverse' : 'normal',
-  })
-}
 export default function OfficeMap({ onChoose, onClose, onQuick, lastRoom }) {
-  const stage = useRef(null),
-    animation = useRef(null)
+  const stage = useRef(null)
   useLayoutEffect(() => {
     const el = stage.current
     const previous = lastRoom && el.querySelector('[data-room="' + lastRoom + '"]')
@@ -359,11 +339,7 @@ export default function OfficeMap({ onChoose, onClose, onQuick, lastRoom }) {
     if (previous) {
       previous.focus({ preventScroll: true })
       if (compact) previous.scrollIntoView({ block: 'nearest' })
-      else if (!reduce()) animation.current = travel(el, previous, true)
     } else el.focus({ preventScroll: true })
-    return () => {
-      animation.current?.cancel()
-    }
   }, [])
   // Measure actual frame cadence. On a busy renderer rotate live previews, keeping
   // every miniature mounted so clocks, lights and screen selections retain state.
@@ -393,25 +369,8 @@ export default function OfficeMap({ onChoose, onClose, onQuick, lastRoom }) {
     frame=requestAnimationFrame(sample)
     return ()=>{cancelAnimationFrame(frame);clearInterval(timer);el.parentElement?.removeEventListener('scrollend',budget)}
   },[])
-  function enter(ev, id) {
-    const el = stage.current,
-      button = ev.currentTarget
-    if (reduce()) {
-      onChoose(id)
-      return
-    }
-    if (el.dataset.entering) return
-    el.dataset.entering = id
-    button.classList.add('chosen')
-    animation.current?.cancel()
-    const anim =
-      el.clientWidth < 860
-        ? button.animate([{ opacity: 1 }, { opacity: 0.6 }], { duration: 170 })
-        : travel(el, button, false)
-    animation.current = anim
-    anim.onfinish = () => {
-      if (el.isConnected) onChoose(id)
-    }
+  function enter(id) {
+    onChoose(id)
   }
   return (
     <div className="scene-panel od-panel">
@@ -428,7 +387,7 @@ export default function OfficeMap({ onChoose, onClose, onQuick, lastRoom }) {
                   data-room={id}
                   className="od-bay"
                   aria-label={'Enter ' + name}
-                  onClick={(ev) => enter(ev, id)}
+                  onClick={() => enter(id)}
                 >
                   <span className="od-opening">
                     <Miniature id={id} />
