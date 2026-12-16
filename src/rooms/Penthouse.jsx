@@ -1024,7 +1024,7 @@ function Broadcast({ project }) {
         {project && r(893, 544, 267, 65, '#122126')}
         <g textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="bold" fill="#fff1bb">
           <text x="1023" y={project ? 568 : 554} fontSize={project ? 22 : 26}>
-            {project?.name || 'DIGITAL EXPERIENCES & STORYTELLING'}
+            {project?.name || 'PROJECTS'}
           </text>
           <text x="1023" y={project ? 588 : 579} fontSize="14" letterSpacing="1">
             {project ? 'OPEN PROJECT  ›' : 'TUNE IN  ›'}
