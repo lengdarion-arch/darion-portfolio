@@ -1,4 +1,4 @@
-import React, { memo, useState } from 'react'
+import React, { memo, useState, useEffect, useRef } from 'react'
 import { forDepartment } from '../data/projects'
 import './penthouse.css'
 
@@ -571,11 +571,11 @@ function Pothos() {
       {e(90, 217, 44, 7, '#46331c', ivory, 3)}
       {series(17, (i) => {
         const x = 42 + ((i * 37) % 91),
-          y = 148 + ((i * 23) % 56)
+          y = 151 + ((i * 23) % 53)
         return (
           <g key={i}>
-            {l('M88 218Q' + (x + 15) + ' ' + (y - 24) + ' ' + x + ' ' + y, '#525921', 2)}
-            {leaf(x, y, Math.sin(i * 5) * 76, i, 0.88 + (i % 3) * 0.15)}
+            {l('M88 218Q' + (88 + (x - 88) * 0.55) + ' ' + (y + 18) + ' ' + x + ' ' + y, '#525921', 2)}
+            {leaf(x, y, 180 + (x - 88) * 1.65 + Math.sin(i * 5) * 23, i, 0.88 + (i % 3) * 0.15)}
           </g>
         )
       })}
@@ -783,6 +783,29 @@ const Alcove = memo(function Alcove() {
   )
 })
 function Stereo({ playing, toggle }) {
+  const disc = useRef(null)
+  const arm = useRef(null)
+  const speed = useRef(playing ? 200 : 0)
+  const angle = useRef(0)
+  const armPosition = useRef(playing ? 1 : 0)
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame, last = performance.now()
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05); last = now
+      const target = playing ? 200 : 0
+      speed.current += Math.sign(target - speed.current) * Math.min(Math.abs(target - speed.current), dt * 180)
+      if (!reduced) angle.current = (angle.current + speed.current * dt) % 360
+      disc.current?.setAttribute('transform', `rotate(${angle.current})`)
+      const goal = playing ? 1 : 0
+      armPosition.current += Math.sign(goal - armPosition.current) * Math.min(Math.abs(goal - armPosition.current), reduced ? 1 : dt / 0.85)
+      const t = armPosition.current, lift = Math.sin(t * Math.PI) * 5
+      arm.current?.setAttribute('transform', `translate(226 ${497-lift}) scale(1 .35) rotate(${(1-t)*-34}) scale(1 ${1/.35}) translate(-226 -497)`)
+      if (!reduced && (playing || speed.current > 0 || t !== goal)) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [playing])
   return (
     <>
       {p('M12 558L396 536L456 548V703H12Z', '@wood')}
@@ -824,7 +847,7 @@ function Stereo({ playing, toggle }) {
         {e(151, 509, 68, 11, '@chrome')}
         {e(151, 506, 69, 11, '#171619')}
         <g transform={u(151, 506, 1, 0.15)}>
-          <g className={playing ? 'ph-spin' : ''}>
+          <g ref={disc}>
             {series(9, (i) => (
               <g key={i}>{e(0, 0, 26 + i * 5, 26 + i * 5, 'none', '#585457', 1.2)}</g>
             ))}
@@ -835,8 +858,10 @@ function Stereo({ playing, toggle }) {
         </g>
         {r(150, 500, 2, 7, ivory)}
         {e(226, 497, 8, 6, ink)}
-        {l(playing ? 'M241 492L224 497L191 507L181 504' : 'M241 492L226 497L218 511H207', '@chrome', 5)}
-        {r(playing ? 176 : 203, playing ? 502 : 509, 12, 5, ink)}
+        <g ref={arm}>
+          {l('M241 492L226 497L191 507L181 504', '@chrome', 5)}
+          {r(176, 502, 12, 5, ink)}
+        </g>
         {r(110, 523, 156, 30, '@chrome')}
         {r(115, 526, 147, 23, '#382720')}
         {[136, 248].map((x) => (
@@ -1178,7 +1203,7 @@ const Furniture = memo(() => (
   </g>
 ))
 // App unmounts the room for Spotlight and ProjectPage. Keep the controls for this visit.
-let saved = { night: false, channel: -1, playing: false }
+let saved = { night: false, channel: -1, playing: true }
 export default function UX({ onProject }) {
   const [state, set] = useState(saved)
   const { night, channel, playing } = state
