@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
   Search,
 } from 'lucide-react'
+import '../rooms/Departments'
 import OfficeWorld from '../rooms/OfficeWorld'
 import penthouse from '../rooms/penthouse.css?inline'
 import { getDepartment } from '../data/projects'
@@ -262,44 +263,59 @@ svg.office-svg{display:block;width:100%;height:100%;overflow:hidden}
 .photo-record-spin{animation:od-spin 3.6s linear infinite}
 @keyframes od-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:host(.economy) [filter="url(#rsWoodFiber)"],:host(.economy) [filter="url(#rNoise)"]{display:none}
+:host(.economy) [filter="url(#hotelReflectionBlur)"]{filter:none}
 :host(.sleep) *{animation-play-state:paused!important}
 `
 const Miniature = memo(function Miniature({ id }) {
   const host = useRef(null)
   const [root, mount] = useState(null)
+  const [ready, setReady] = useState(false)
   useLayoutEffect(() => {
     const el = host.current
     mount(el.shadowRoot || el.attachShadow({ mode: 'open' }))
+    const watcher=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){setReady(true);watcher.disconnect()}
+    },{rootMargin:'80px'})
+    watcher.observe(el)
+    return ()=>watcher.disconnect()
   }, [])
   useLayoutEffect(() => {
-    if (!root) return
+    if (!root || !ready) return
     const el = host.current,
       svg = root.querySelector('svg'),
       motion = matchMedia('(prefers-reduced-motion: reduce)')
-    let visible = true
+    const limited=navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2
+    el.classList.toggle('economy',limited)
+    let visible = false
     const sync = () => {
-      const asleep = document.hidden || !visible
-      el.classList.toggle('sleep', asleep)
+      el.toggleAttribute('data-visible',visible)
+      const asleep = document.hidden || !visible || el.hasAttribute('data-rest')
+      el.classList.toggle('sleep', asleep || motion.matches)
+      if (svg) svg.toggleAttribute('data-asleep',asleep || motion.matches)
+      if (!svg) return
       if (asleep || motion.matches) svg.pauseAnimations()
       else svg.unpauseAnimations()
     }
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+      visible = entry.isIntersecting && (!limited || entry.intersectionRatio>.52)
       sync()
-    })
+    },{threshold:[0,.53]})
+    el.addEventListener('motionbudget',sync)
     observer.observe(el)
     motion.addEventListener('change', sync)
     document.addEventListener('visibilitychange', sync)
     sync()
     return () => {
+      el.removeEventListener('motionbudget',sync)
       observer.disconnect()
       motion.removeEventListener('change', sync)
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [root])
+  }, [root,ready])
   return (
     <span className="od-scene" ref={host} inert aria-hidden="true">
-      {root &&
+      {root && ready &&
         createPortal(
           <>
             <style>
@@ -349,6 +365,34 @@ export default function OfficeMap({ onChoose, onClose, onQuick, lastRoom }) {
       animation.current?.cancel()
     }
   }, [])
+  // Measure actual frame cadence. On a busy renderer rotate live previews, keeping
+  // every miniature mounted so clocks, lights and screen selections retain state.
+  useLayoutEffect(()=>{
+    const el=stage.current
+    if(reduce()||!matchMedia('(pointer:coarse), (max-width:900px)').matches)return
+    let frame,timer,start,count=0,first=0
+    const budget=()=>{
+      if(document.hidden)return
+      const rooms=[...el.querySelectorAll('.od-scene[data-visible]')]
+      rooms.forEach((host,i)=>{
+        const live=(i+rooms.length-first%rooms.length)%rooms.length<2 || host.parentElement.closest('button').matches(':focus-visible,:active')
+        host.toggleAttribute('data-rest',!live)
+        host.dispatchEvent(new Event('motionbudget'))
+      })
+      first+=2
+    }
+    const sample=now=>{
+      if(!start)start=now
+      if(now-start<480){count++;frame=requestAnimationFrame(sample);return}
+      if(!document.hidden&&count*1000/(now-start)<48){
+        budget()
+        timer=setInterval(budget,4800)
+        el.parentElement?.addEventListener('scrollend',budget)
+      }
+    }
+    frame=requestAnimationFrame(sample)
+    return ()=>{cancelAnimationFrame(frame);clearInterval(timer);el.parentElement?.removeEventListener('scrollend',budget)}
+  },[])
   function enter(ev, id) {
     const el = stage.current,
       button = ev.currentTarget

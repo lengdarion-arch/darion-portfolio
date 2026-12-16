@@ -777,6 +777,11 @@ function Stereo({ playing, toggle }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let frame, last = performance.now()
     const tick = (now) => {
+      const root=disc.current?.getRootNode()
+      if (root?.host?.classList.contains('sleep') || disc.current?.closest('[data-asleep]')) {
+        frame=requestAnimationFrame(tick)
+        return
+      }
       const dt = Math.min((now - last) / 1000, 0.05); last = now
       const target = playing ? 200 : 0
       speed.current += Math.sign(target - speed.current) * Math.min(Math.abs(target - speed.current), dt * 180)
@@ -917,6 +922,7 @@ function CoffeeTable({ next, signal }) {
         ))}
       </g>
       <Control label="Change channel" action={next}>
+        <rect x="894" y="735" width="135" height="110" fill="transparent"/>
         {p('M910 799L978 762L1022 777L960 813Z', shade)}
         {p('M915 786L1010 765V779L952 809L915 803Z', ink)}
         <g transform="matrix(1 .16 -.79 .41 974 757)">

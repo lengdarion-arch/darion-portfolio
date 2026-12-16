@@ -50,3 +50,50 @@ export function TouchList({room,choose}){
  {!room&&<div className="phone-personal">{['about','resume','contact'].map((id,i)=><button key={id} onClick={()=>choose(id)}>{['About me','Résumé','Contact'][i]}</button>)}</div>}
  </section>
 }
+
+// The scene stays mounted when the device rotates, preserving lights, channels and drawers.
+const centres={hub:.50,ux:.61,photo:.59,ad:.65,research:.50,graphic:.67,video:.50}
+export function Camera({room='hub',children}){
+ const view=React.useRef(null),gesture=React.useRef(null)
+ const [fit,setFit]=useState(false), [detail,setDetail]=useState(false)
+ React.useLayoutEffect(()=>{
+   const el=view.current,svg=el.querySelector('svg')
+   el.classList.toggle('economy',navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2)
+   const motion=matchMedia('(prefers-reduced-motion: reduce)')
+   let visible=true
+   const sync=()=>{
+     const pause=document.hidden||!visible||motion.matches
+     svg.toggleAttribute('data-asleep',pause)
+     el.classList.toggle('paused',pause)
+     if(pause)svg.pauseAnimations?.()
+     else svg.unpauseAnimations?.()
+   }
+   let width=-1
+   const resize=new ResizeObserver(()=>{
+     if(el.clientWidth===width)return
+     width=el.clientWidth
+     el.scrollLeft=fit?0:el.scrollWidth*centres[room]-width/2
+   })
+   resize.observe(el);resize.observe(svg)
+   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
+   observer.observe(svg)
+   motion.addEventListener('change',sync)
+   document.addEventListener('visibilitychange',sync)
+   sync()
+   return ()=>{observer.disconnect();resize.disconnect();motion.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)}
+ },[room,fit,detail])
+ return <>
+ <div data-room-view={room} className={'scene-camera'+(fit?' fit':detail?' detail':'')} ref={view}
+ onPointerDownCapture={e=>{gesture.current={x:e.clientX,y:e.clientY}}}
+ onPointerMoveCapture={e=>{const g=gesture.current;if(g&&Math.hypot(g.x-e.clientX,g.y-e.clientY)>9)g.moved=true}}
+ onPointerCancelCapture={()=>{gesture.current=null}}
+ onClickCapture={e=>{if(e.detail&&gesture.current?.moved){e.preventDefault();e.stopPropagation()}gesture.current=null}}>
+ {children}
+ </div>
+ <div className="camera-strip">
+ <span>{fit?'Full view':'↔  Swipe to explore'}</span>
+ <button aria-pressed={detail} onClick={()=>{setDetail(!detail);setFit(false)}}>{detail?'Reset':'Detail +'}</button>
+ <button aria-pressed={fit} onClick={()=>{setFit(!fit);setDetail(false)}}>{fit?'Reset':'Whole room'}</button>
+ </div>
+ </>
+}

@@ -122,3 +122,70 @@
  .portfolio-frame .scene-panel :is(.hub-rail,.room-navbar) button{min-height:36px}
  .phone-full{min-height:36px}
 }
+.tuning{height:100%;display:grid;place-items:center;color:#ebcc93;background:radial-gradient(#294139,#101916);font:600 16px monospace;letter-spacing:2px}
+.scene-camera{display:contents}
+.scene-camera.paused *{animation-play-state:paused!important}
+.camera-strip{display:none}
+.portfolio-frame>.scene-panel .scene-camera>svg.office-svg{display:block;width:100%;height:auto;aspect-ratio:8/5;min-height:0;flex:1;overflow:hidden;border-radius:6px 6px 0 0;animation:scene-reveal .48s ease both}
+@media (orientation:portrait) and (max-width:900px),(orientation:portrait) and (pointer:coarse){
+ .app-root .portfolio-frame>.scene-panel:not(.od-panel){display:block;overflow-x:hidden}
+ .scene-camera{display:block;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;max-width:100%;background:#19110b}
+ .scene-camera::-webkit-scrollbar{display:none}
+ .portfolio-frame>.scene-panel .scene-camera>svg.office-svg{width:max(100%,min(95svh,244vw));max-width:none;border-radius:0;touch-action:auto}
+ .portfolio-frame>.scene-panel .scene-camera.fit>svg.office-svg{width:100%}
+ .camera-strip{display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:linear-gradient(#433121,#2f2117);border-block:1px solid #88623c;color:#f0d7ad;font-size:13px}
+ .camera-strip button{background:none;color:#ffebbe;padding:0 10px;min-height:44px;border:none;border-left:1px solid #876945;font-weight:600}
+ .scene-camera [role=button]:active{filter:brightness(1.22)}
+ .portfolio-frame .scene-panel .office-impatient-cord{width:108px!important;height:46px!important}
+ .scene-panel .office-impatient-cord>span:nth-child(2){writing-mode:horizontal-tb!important;width:98px!important;height:32px!important;font-size:11px!important}
+ .portfolio-frame .room-express-overlay{width:108px!important;height:48px!important}
+}
+@media(orientation:landscape) and (max-height:600px),(orientation:landscape) and (pointer:coarse){
+ .app-root .portfolio-frame>.scene-panel .scene-camera>svg.office-svg{height:100%;min-width:0;border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-camera svg.office-svg,.scene-camera *{animation:none!important;transition:none!important}
+}
+@media (orientation:portrait) and (max-width:900px),(orientation:portrait) and (pointer:coarse){
+ .scene-camera{--span:230vw}
+ .scene-camera[data-room-view=research],.scene-camera[data-room-view=video]{--span:154vw}
+ .scene-camera[data-room-view=photo]{--span:157vw}
+ .scene-camera[data-room-view=graphic]{--span:192vw}
+ .scene-camera[data-room-view=ad]{--span:211vw}
+ .portfolio-frame>.scene-panel .scene-camera:not(.fit)>svg.office-svg{width:max(100%,min(95svh,var(--span)))}
+ .portfolio-frame>.scene-panel .scene-camera.detail>svg.office-svg{width:max(200vw, min(340vw,124svh))}
+ .portfolio-frame .scene-panel .office-impatient-cord{max-width:none!important}
+ .camera-strip button[aria-pressed=true]{color:#ffcf72;background:#211812}
+ .camera-strip{font-size:clamp(11px,3.3vw,14px)}
+ .camera-strip button{padding:0 6px;font-size:inherit}
+ .phone-personal{order:-1;margin:0 0 14px}
+ .phone-list:has(.phone-personal){display:flex;flex-direction:column}
+}
+@media(max-width:900px),(max-height:600px),(pointer:coarse){
+ .portfolio-frame .filter-bar button,.portfolio-frame .discipline-tabs button,.portfolio-frame .video-select button{min-height:44px}
+ .portfolio-frame :is(.round-arrow,.expand-button,.filmstrip-item){min-height:44px;min-width:44px}
+ .case-content,.case-content>*{min-width:0;overflow-wrap:anywhere}
+ .case-content :is(table,pre){display:block;overflow:auto;max-width:100%}
+ .case-content :is(img,iframe,video,canvas){max-width:100%;object-fit:contain}
+ .gallery-stage{touch-action:pan-y pinch-zoom}
+ .portfolio-frame .project-page .case-hero{height:auto;aspect-ratio:225/145}
+ .portfolio-frame .project-page .case-hero-label{min-height:44px;font-size:10px;right:4px;bottom:4px;letter-spacing:.02em}
+ .personal-page>.back-link{position:sticky;top:0;z-index:3;background:#eae0cc}
+}
+@media(max-width:650px){
+ .case-facts,.process-detail,.insight-grid,.personal-page .personal-layout{grid-template-columns:minmax(0,1fr)}
+}
+.scene-camera.economy .marker{animation-duration:4s}
+.scene-camera.economy .ph-wave{animation-duration:3.5s}
+.case-hero button.case-hero-label{border:0;cursor:zoom-in}
+.office-viewer[open]{position:fixed;inset:0;margin:0;max-height:none;max-width:none;width:100%;height:100dvh;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 12px);background:#101919;color:#f4e5ca;border:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;overscroll-behavior:contain}
+.office-viewer button{color:#ffedcc;border:1px solid #a57c51;background:#392819;min-height:44px;min-width:44px;justify-self:end;padding:6px 14px}
+.office-viewer footer{display:flex;align-items:center;justify-content:center;gap:14px}
+.office-viewer footer span{overflow:auto;max-height:18dvh;font-size:15px}
+.viewer-image{touch-action:pan-y pinch-zoom;min-height:0}
+.viewer-image>*{display:block;width:100%;height:100%;object-fit:contain}
+.scene-camera.economy [filter="url(#rsWoodFiber)"],.scene-camera.economy [filter="url(#rNoise)"]{display:none}
+.scene-camera.economy [filter="url(#hotelReflectionBlur)"]{filter:none}
+@media (orientation:portrait) and (max-width:900px),(orientation:portrait) and (pointer:coarse){
+ .scene-camera:not(.fit) .room-title{visibility:hidden}
+}

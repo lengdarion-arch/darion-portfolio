@@ -384,3 +384,16 @@
 .od-bay[data-room=video] .od-scene {filter:brightness(.92)}
 .od-bay .od-opening::before {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#20100922,transparent 23%,transparent 76%,#1c100921)}
 .od-bay:is(:hover,:focus-visible,.chosen) .od-scene {filter:none}
+@media(orientation:portrait) and (max-width:900px),(orientation:portrait) and (pointer:coarse){
+ .od-window{container-name:compact}
+ .od-stage{display:flex;flex-direction:column;justify-content:center;aspect-ratio:auto;min-height:100%;padding:4cqw 0 10cqw;background:radial-gradient(ellipse at 45% 0%,#f2a25055,transparent 55%),repeating-linear-gradient(90deg,#41200e,#642f14 10%,#301709 10.6%);overflow:hidden}
+ .od-stage:after{content:"";position:absolute;inset:auto 0 0;height:14%;z-index:-1;background:repeating-radial-gradient(ellipse at 15% 130%,#cb7734 0 6%,#e8ac61 7% 13%,#90320e 14% 20%);box-shadow:inset 0 16px 21px #210900aa}
+ .od-showroom{display:none}
+ .od-house{width:97%;margin:auto}
+ .od-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .od-bay{padding:1.5cqw 1cqw calc(8px + clamp(36px,9cqw,52px))}
+ .od-bay .od-plaque{height:clamp(36px,9cqw,52px);width:94%;min-width:0;white-space:normal;letter-spacing:.04em;padding:0 1.5cqw;gap:1cqw;bottom:4px;font-size:clamp(10px,2.8cqw,15px);line-height:1.2;border-radius:6px;text-wrap:balance}
+ .od-bay .od-plaque svg{width:4cqw;height:4cqw}
+ .od-bay .od-plaque .od-enter{display:none}
+ .od-light{width:6cqw;height:1.6cqw;left:calc(50% - 3cqw)}
+}
