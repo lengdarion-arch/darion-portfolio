@@ -1,54 +1,420 @@
-import React,{useState} from 'react';
-import {ArrowLeft,Map,Layers} from 'lucide-react';
-import {forDepartment} from '../data/projects';
-const tiles=[
- ['ux','UX Design',0,0,'#607a86','✎'],['ad','Advertising',1,0,'#a86872','✦'],['research','Research',2,0,'#53766f','▥'],
- ['photo','Photography',0,1,'#784a51','◉'],['graphic','Graphic Design',1,1,'#ae9368','▤'],['video','Video',2,1,'#476b71','▣']];
-const iso=(x,y)=>[400+(x-y)*.86,70+(x+y)*.43];
-const poly=(pts)=>pts.map(([x,y,z=0])=>{const [a,b]=iso(x,y);return a+','+(b-z)}).join(' ');
-function Furniture({x,y,w,d,h,color='#b18b61'}){return <g pointerEvents="none"><polygon points={poly([[x,y],[x+w,y],[x+w,y+d],[x,y+d]])} fill="#182b29" opacity=".35"/><polygon points={poly([[x,y+d],[x+w,y+d],[x+w,y+d,h],[x,y+d,h]])} fill="#6c5140"/><polygon points={poly([[x+w,y],[x+w,y+d],[x+w,y+d,h],[x+w,y,h]])} fill="#493e34"/><polygon points={poly([[x,y,h],[x+w,y,h],[x+w,y+d,h],[x,y+d,h]])} fill={color} stroke="#e2cba1" strokeWidth=".8"/></g>}
-function MiniRoom({id,x,y}){
- const F=({u,v,w,d,h,color})=><Furniture x={x+u} y={y+v} w={w} d={d} h={h} color={color}/>;
- const desk=(u,v,w=72)=><><F u={u} v={v} w={w} d={38} h={24}/><F u={u+8} v={v+5} w={w-16} d={20} h={26} color="#d8c9a6"/></>;
- const chair=(u,v)=><><F u={u} v={v} w={25} d={25} h={12} color="#718a78"/><F u={u} v={v+20} w={25} d={5} h={28} color="#718a78"/></>;
- return <g pointerEvents="none"><F u={8} v={8} w={191} d={7} h={40} color="#c6bca0"/><F u={8} v={15} w={7} d={145} h={40} color="#a8b4a2"/>
- {id==='ux'&&<>{desk(27,28,135)}<F u={38} v={34} w={55} d={5} h={47} color="#e4dfc7"/><F u={107} v={34} w={45} d={5} h={43} color="#354e58"/>{chair(72,78)}<F u={125} v={116} w={55} d={36} h={25} color="#b99b73"/></>}
- {id==='ad'&&<><F u={25} v={18} w={145} d={6} h={57} color="#d6b68b"/>{desk(40,70,120)}{chair(53,117)}{chair(122,117)}<F u={165} v={35} w={20} d={30} h={33} color="#a96c57"/></>}
- {id==='research'&&<>{desk(24,26,70)}{desk(111,26,70)}<F u={101} v={19} w={6} d={78} h={42} color="#b4bca3"/>{[35,122].map(u=><g key={u}><F u={u} v={31} w={36} d={15} h={42} color="#3d5551"/>{chair(u+7,75)}</g>)}<F u={146} v={115} w={39} d={35} h={55} color="#829a89"/><F u={24} v={125} w={75} d={30} h={24}/></>}
- {id==='photo'&&<><F u={23} v={25} w={155} d={34} h={26} color="#60464a"/>{[32,80,128].map(u=><F key={u} u={u} v={31} w={34} d={23} h={28} color="#b97568"/>)}<F u={35} v={86} w={28} d={25} h={49} color="#393b3e"/><F u={105} v={112} w={75} d={37} h={24} color="#a38b77"/></>}
- {id==='graphic'&&<>{desk(25,30,145)}<F u={38} v={35} w={52} d={27} h={35} color="#e6d5af"/><F u={105} v={35} w={47} d={27} h={35} color="#d3a87a"/>{chair(72,78)}<F u={30} v={120} w={145} d={30} h={18} color="#b69a70"/></>}
- {id==='video'&&<><F u={25} v={23} w={145} d={35} h={26} color="#8c735d"/>{[35,83,131].map(u=><F key={u} u={u} v={28} w={35} d={14} h={48} color="#354c50"/>)}{chair(77,78)}<F u={32} v={120} w={28} d={25} h={48} color="#485351"/><F u={112} v={112} w={66} d={42} h={22} color="#698078"/></>}
- </g>;
+import React, { memo, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import {
+  Atom,
+  Camera,
+  Megaphone,
+  ChartColumn,
+  PenTool,
+  Film,
+  ArrowLeft,
+  ArrowUpRight,
+  Search,
+} from 'lucide-react'
+import OfficeWorld from '../rooms/OfficeWorld'
+import penthouse from '../rooms/penthouse.css?inline'
+import { getDepartment } from '../data/projects'
+import './office-map.css'
+
+const rooms = ['ux', 'photo', 'ad', 'research', 'graphic', 'video'].map((id, i) => ({
+  id,
+  name: getDepartment(id).name,
+  Icon: [Atom, Camera, Megaphone, ChartColumn, PenTool, Film][i],
+}))
+const repeat = (count, fn) => Array.from({ length: count }, (_, i) => fn(i))
+const gold = 'url(#od-gold)',
+  wood = 'url(#od-wood)',
+  glow = 'url(#od-glow)'
+function Materials() {
+  const colors = {
+    gold: ['#8b4e1f', '#f2bf67', '#ffebac', '#aa612a', '#76401f'],
+    wood: ['#56260f', '#9c4d20', '#713313', '#aa5827', '#56240e'],
+    wall: ['#48200f', '#5d2e16', '#532912', '#61331a', '#472210'],
+    fold: ['#350b07', '#802110', '#a43816', '#681607', '#300805'],
+    edge: ['#ffc276', '#b8662b', '#753510', '#4b210e'],
+    shade: ['#ffbc45', '#f67110', '#b73505'],
+    sign: ['#492b17', '#281b14', '#170f0b'],
+  }
+  return (
+    <defs>
+      {Object.entries(colors).map(([id, cs]) => (
+        <linearGradient
+          id={'od-' + id}
+          key={id}
+          x2={['edge', 'sign', 'shade'].includes(id) ? 0 : 1}
+          y2={['edge', 'sign', 'shade'].includes(id) ? 1 : 0}
+        >
+          {cs.map((c, i) => (
+            <stop key={i} offset={i / (cs.length - 1)} stopColor={c} />
+          ))}
+        </linearGradient>
+      ))}
+      <radialGradient id="od-glow">
+        <stop stopColor="#fff6bc" stopOpacity=".96" />
+        <stop offset=".36" stopColor="#ffb640" stopOpacity=".42" />
+        <stop offset="1" stopColor="#ffad43" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id="od-globe" cx=".42" cy=".42" r=".63">
+        <stop stopColor="#fffbd3" />
+        <stop offset=".78" stopColor="#ffe293" />
+        <stop offset="1" stopColor="#e99730" />
+      </radialGradient>
+      <pattern id="od-grain" width="118" height="925" patternUnits="userSpaceOnUse">
+        <rect width="118" height="925" fill="url(#od-wall)" />
+        <path d="M0 0V925" stroke="#1f0b05" strokeWidth="4" />
+        <path d="M3 0V925" stroke="#ffc57640" />
+        {repeat(12, (i) => (
+          <path
+            key={i}
+            d={'M' + (8 + i * 9) + ' -12q' + ((i % 4) - 2) * 3 + ' 241 0 395t0 560'}
+            fill="none"
+            stroke={i % 2 ? '#ffcb7411' : '#290c052b'}
+            strokeWidth={1 + (i % 3)}
+          />
+        ))}
+      </pattern>
+      <pattern id="od-pile" width="19" height="13" patternUnits="userSpaceOnUse">
+        {repeat(17, (i) => (
+          <path
+            key={i}
+            d={'M' + ((i * 7) % 19) + ' ' + ((i * i * 5) % 13) + 'l2 -2'}
+            stroke={i % 3 ? '#fff0c02e' : '#46160736'}
+            strokeWidth="1.5"
+          />
+        ))}
+      </pattern>
+      <pattern id="od-waves" width="526" height="238" patternUnits="userSpaceOnUse" y="878">
+        <rect width="526" height="238" fill="#f3cd90" />
+        {[-526, 0, 526].map((x) => (
+          <g key={x} transform={'translate(' + x + ' 0)'}>
+            <path
+              d="M422 -63C423 73 53 14 53 156S410 154 422 263"
+              fill="none"
+              stroke="#b84213"
+              strokeWidth="190"
+            />
+            <path
+              d="M422 -63C423 73 53 14 53 156S410 154 422 263"
+              fill="none"
+              stroke="#df681e"
+              strokeWidth="111"
+            />
+            <path
+              d="M422 -63C423 73 53 14 53 156S410 154 422 263"
+              fill="none"
+              stroke="#efa22e"
+              strokeWidth="36"
+            />
+          </g>
+        ))}
+      </pattern>
+    </defs>
+  )
 }
-export default function OfficeMap({onClose,onChoose,onQuick}){
- const [hover,setHover]=useState(null);
- const chosen=tiles.find(t=>t[0]===hover);
- return <div className="office-map-view" role="dialog" aria-modal="true" aria-label="Office directory">
-  <div className="map-top"><button onClick={onClose}><ArrowLeft size={17}/> Back to office</button><span><Map size={16}/> OFFICE DIRECTORY</span><button onClick={onQuick}><Layers size={16}/> All work</button></div>
-  <svg className="office-map-svg" viewBox="-35 0 1050 625" role="group" aria-label="Isometric map of creative departments">
-  <defs><pattern id="office-map-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ced8c6" opacity=".14"/></pattern></defs>
-  <rect width="1000" height="625" fill="#233c3c"/><rect width="1000" height="625" fill="url(#office-map-grid)"/>
-  <ellipse cx="500" cy="379" rx="340" ry="158" fill="#112a2b" opacity=".62"/>
-  <polygon points={poly([[-12,28],[660,28],[660,456],[-12,456]])} fill="#8e9b85" stroke="#c6b591" strokeWidth="3"/>
-  {tiles.map(([id,title,col,row,color,symbol])=>{
-   const x=col*220,y=40+row*208,w=207,h=195;
-   const A=iso(x,y),B=iso(x+w,y),C=iso(x+w,y+h),D=iso(x,y+h);
-   const center=[(A[0]+C[0])/2,(A[1]+C[1])/2];const raise=hover===id?28:17;
-   const pts=[A,B,C,D].map(v=>v.join(',')).join(' ');
-   return <g key={id} className="map-tile" role="button" tabIndex="0" aria-label={'Go to '+title} onMouseEnter={()=>setHover(id)} onMouseLeave={()=>setHover(null)} onFocus={()=>setHover(id)} onBlur={()=>setHover(null)} onClick={()=>onChoose(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onChoose(id)}}}>
-    <polygon points={D.join(',')+' '+C.join(',')+' '+C[0]+','+(C[1]+raise)+' '+D[0]+','+(D[1]+raise)} fill="#304541"/>
-    <polygon points={B.join(',')+' '+C.join(',')+' '+C[0]+','+(C[1]+raise)+' '+B[0]+','+(B[1]+raise)} fill="#1b3331"/>
-    <polygon points={pts} fill={color} stroke="#ecdcb6" strokeWidth="3" strokeLinejoin="round"/>
-    <path d={'M'+(A[0]+11)+' '+(A[1]+9)+'L'+(B[0]-13)+' '+(B[1]-9)} stroke="#f4edd8" opacity=".33" strokeWidth="3"/>
-    <MiniRoom id={id} x={x} y={y}/><g visibility="hidden" transform={'translate('+center[0]+' '+(center[1]+42)+')'}>
-     <rect x="-65" y="-10" width="130" height="24" rx="2" fill="#243d39" stroke="#bfae88"/>
-     <text textAnchor="middle" y="6" fontSize="12" fontWeight="800" fill="#fbf1d9" paintOrder="stroke" stroke="#203b38" strokeWidth="4">{title}</text>
+function Leaves({ x, y, size }) {
+  return (
+    <g transform={'translate(' + x + ' ' + y + ') scale(' + size + ')'}>
+      {[-79, -52, -27, -10, 18, 42, 66].map((a, i) => (
+        <g key={a} transform={'rotate(' + a + ') scale(' + (1 - (i % 3) * 0.12) + ')'}>
+          <path d="M0 0Q-12 -97 14 -191" stroke="#464220" strokeWidth="6" fill="none" />
+          <path
+            d="M-2 -67Q-87 -184 25 -268C14 -198 85 -190 -2 -67"
+            fill={['#495121', '#303b19', '#677029'][i % 3]}
+          />
+          <path d="M-2 -67Q-22 -170 25 -268C12 -201 79 -180 -2 -67" fill="#18250b77" />
+        </g>
+      ))}
     </g>
-   </g>;
-  })}
-  {tiles.map(([id,title,col,row])=>{const [x,y]=iso(col*220+103,40+row*208+175);return <g key={id} pointerEvents="none" transform={'translate('+x+' '+y+')'}><rect x="-65" y="-10" width="130" height="23" rx="2" fill="#243d39" stroke="#bfae88"/><text y="6" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fbf1d9">{title}</text></g>})}
-  <path d="M479 517L500 529L521 517L500 505Z" fill="#e6d8b5"/><text x="500" y="554" textAnchor="middle" fill="#e9dfc7" fontSize="11" letterSpacing="2">MAIN OFFICE</text>
-  </svg>
-  <div className="map-bottom"><span>{chosen?chosen[1]:'Select a department'}</span><span>{chosen?forDepartment(chosen[0]).length+' projects':'Six departments · One portfolio'}</span></div>
- </div>;
+  )
+}
+const Showroom = memo(function Showroom() {
+  return (
+    <svg className="od-showroom" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+      <Materials />
+      <rect width="1600" height="1000" fill="url(#od-grain)" />
+      <ellipse cx="770" cy="280" rx="980" ry="580" fill={glow} opacity=".44" />
+      <rect y="808" width="1600" height="55" fill={wood} />
+      <path d="M0 808H1600" stroke="#c4834b" strokeWidth="5" />
+      <rect y="858" width="1600" height="142" fill="#652d14" />
+      <rect y="881" width="1600" height="119" fill="url(#od-waves)" />
+      <rect y="881" width="1600" height="119" fill="url(#od-pile)" />
+      <ellipse cx="804" cy="872" rx="737" ry="53" fill="#240e07" opacity=".65" />
+      <ellipse cx="800" cy="860" rx="698" ry="32" fill="#1c0b06" opacity=".55" />
+      {[168, 260, 1340, 1432].map((x, i) => (
+        <ellipse key={x} cx={x} cy={i === 0 || i === 3 ? 972 : 938} rx="52" ry="6" fill="#3d100766" />
+      ))}
+      <Leaves x={350} y={267} size={0.94} />
+      <ellipse cx="256" cy="40" rx="255" ry="226" fill={glow} opacity=".53" />
+      <path d="M149 27V0H378V27" fill="url(#od-edge)" />
+      <ellipse cx="264" cy="27" rx="115" ry="19" fill="#ffdc90" />
+      {repeat(4, (i) => (
+        <path key={i} d={'M' + i * 43 + ' 0h45l-21 851q-17 20 -45 5Z'} fill="url(#od-fold)" />
+      ))}
+      <g transform="translate(1501 112)">
+        <rect x="-9" y="2" width="182" height="301" fill="#2c1007" />
+        <rect width="172" height="292" fill="#f4cd91" stroke="url(#od-edge)" strokeWidth="9" />
+        {[0, 1, 2, 3].map((i) => (
+          <path
+            key={i}
+            d={
+              'M' +
+              (31 + i * 33) +
+              ' 265V168a' +
+              (129 - i * 33) +
+              ' ' +
+              (128 - i * 33) +
+              ' 0 0 1 ' +
+              (129 - i * 33) +
+              ' -' +
+              (128 - i * 33)
+            }
+            stroke={['#d86a13', '#903016', '#d68a1f', '#351d12'][i]}
+            strokeWidth="34"
+            fill="none"
+          />
+        ))}
+      </g>
+      <g transform="translate(56 272) scale(.91 1)">
+        <ellipse cy="613" rx="65" ry="12" fill="#34170d" />
+        <ellipse cy="608" rx="57" ry="10" fill={gold} />
+        <path d="M-39 607Q-6 602 -6 561V40H6V561Q6 601 39 607Z" fill={gold} />
+        <circle r="154" fill={glow} opacity=".56" />
+        <circle r="62" fill="url(#od-globe)" />
+        <path d="M-55 28Q0 19 55 28Q0 106 -55 28" fill={gold} />
+        <rect x="-10" y="57" width="20" height="16" fill={wood} />
+      </g>
+      <g transform="translate(1555 561)">
+        <path d="M-37 90L-55 309M28 90L50 311" stroke={wood} strokeWidth="16" />
+        <rect x="-70" y="88" width="176" height="18" rx="5" fill="url(#od-edge)" />
+        <ellipse cy="87" rx="70" ry="8" fill="#ca7540" />
+        <ellipse cy="16" rx="122" ry="168" fill={glow} opacity=".61" />
+        <path d="M-37 86Q-5 80 -5 57V-4H5V57Q5 80 37 86Z" fill={gold} />
+        <circle cy="-82" r="7" fill={gold} />
+        <path d="M-72 0C-72 -111 72 -111 72 0Z" fill="url(#od-shade)" />
+        <ellipse rx="72" ry="7" fill="#ffe79d" />
+        <path d="M-59 -28Q-44 -74 -3 -74" stroke="#ffcd72" strokeWidth="4" fill="none" />
+      </g>
+      <Leaves x={-64} y={936} size={0.74} />
+      <Leaves x={1586} y={1080} size={0.73} />
+    </svg>
+  )
+})
+function Roof() {
+  return (
+    <svg className="od-roof" viewBox="0 0 1430 206" aria-hidden="true">
+      <path d="M22 201V167L966 24L1016 154L1408 178V206Z" fill="#2e1c12" />
+      <path d="M25 195L956 45L996 192Z" fill="#302a21" />
+      <path d="M346 145L916 55L866 197H288Z" fill="#dcc69d0c" />
+      <path d="M20 196L966 41L1007 146L1404 171V195Z" fill="#120c0866" />
+      {[250, 382, 525, 673, 815, 960, 1090, 1210, 1335].map((x, i) => (
+        <rect
+          key={x}
+          x={x}
+          y={i < 6 ? 181 - x * 0.156 : 147 + (x - 1000) * 0.06}
+          width="9"
+          height={i < 6 ? 21 + x * 0.156 : 57 - (x - 1000) * 0.06}
+          fill={wood}
+        />
+      ))}
+      <path d="M20 197L1 174L965 22L1008 151L990 175L952 53Z" fill="url(#od-edge)" />
+      <path d="M0 166L971 12L1016 154L1000 157L960 28L0 181Z" fill="#f6d196" />
+      <path d="M969 18L1017 151L1000 160Z" fill="#ae6030" />
+      <path d="M964 134L1429 159L1407 183L966 156Z" fill="url(#od-edge)" />
+      <path d="M965 130L1429 153V165L965 142Z" fill="#ffe0a6" />
+      <ellipse cx="894" cy="130" rx="82" ry="64" fill={glow} opacity=".34" />
+      <path d="M865 127Q893 154 922 127Z" fill="#ffe19a" />
+      <ellipse cx="894" cy="126" rx="30" ry="6" fill={gold} />
+      {[1090, 1352].map((x) => (
+        <g key={x}>
+          <rect x={x} y="101" width="11" height="44" fill={gold} />
+          <rect x={x - 8} y={x === 1090 ? 131 : 144} width="27" height="7" rx="2" fill={gold} />
+        </g>
+      ))}
+      <g transform="translate(1033 25) rotate(-2 175 51)">
+        <rect x="3" y="6" width="347" height="104" rx="20" fill="#3c1709" />
+        <rect width="346" height="104" rx="19" fill="url(#od-sign)" stroke={gold} strokeWidth="6" />
+        <rect x="6" y="6" width="334" height="92" rx="14" fill="none" stroke="#c0844359" />
+        {repeat(8, (i) => (
+          <g key={i} transform={'translate(53 52) rotate(' + i * 45 + ')'}>
+            <path d="M0 0V-32" stroke="#f1bf70" strokeWidth="2" />
+            <circle cy="-32" r="4" fill="#f4c26e" />
+          </g>
+        ))}
+        <g fill="#ffe2af" fontFamily="Arial,sans-serif" fontWeight="bold" fontSize="38" textAnchor="middle">
+          <text x="213" y="45" textLength="154" lengthAdjust="spacingAndGlyphs" letterSpacing="8">
+            OFFICE
+          </text>
+          <text x="213" y="87" textLength="221" lengthAdjust="spacingAndGlyphs" letterSpacing="6">
+            DIRECTORY
+          </text>
+        </g>
+      </g>
+      <path d="M18 193H1412V206H18Z" fill="url(#od-edge)" />
+    </svg>
+  )
+}
+// Each live room owns its gradients, clips, keyframes and styles. The outer
+// button is the only interactive element exposed to visitors.
+const miniatureStyles = `
+:host{display:block;contain:strict;pointer-events:none}
+svg.office-svg{display:block;width:100%;height:100%;overflow:hidden}
+.marker,.ph-wave,.ph-hint,.ph-pilot{display:none}
+.photo-record-spin{animation:od-spin 3.6s linear infinite}
+@keyframes od-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:host(.sleep) *{animation-play-state:paused!important}
+`
+const Miniature = memo(function Miniature({ id }) {
+  const host = useRef(null)
+  const [root, mount] = useState(null)
+  useLayoutEffect(() => {
+    const el = host.current
+    mount(el.shadowRoot || el.attachShadow({ mode: 'open' }))
+  }, [])
+  useLayoutEffect(() => {
+    if (!root) return
+    const el = host.current,
+      svg = root.querySelector('svg'),
+      motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = true
+    const sync = () => {
+      const asleep = document.hidden || !visible
+      el.classList.toggle('sleep', asleep)
+      if (asleep || motion.matches) svg.pauseAnimations()
+      else svg.unpauseAnimations()
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    observer.observe(el)
+    motion.addEventListener('change', sync)
+    document.addEventListener('visibilitychange', sync)
+    sync()
+    return () => {
+      observer.disconnect()
+      motion.removeEventListener('change', sync)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [root])
+  return (
+    <span className="od-scene" ref={host} inert aria-hidden="true">
+      {root &&
+        createPortal(
+          <>
+            <style>
+              {id === 'ux' ? penthouse : ''}
+              {miniatureStyles}
+            </style>
+            <OfficeWorld department={id} miniature />
+          </>,
+          root,
+        )}
+    </span>
+  )
+})
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+function travel(stage, room, reverse) {
+  const from = stage.getBoundingClientRect(),
+    to = room.querySelector('.od-scene').getBoundingClientRect()
+  const scale = from.width / to.width
+  const zoom =
+    'translate(' +
+    (from.left - to.left) * scale +
+    'px,' +
+    (from.top - to.top) * scale +
+    'px) scale(' +
+    scale +
+    ')'
+  return stage.animate([{ transform: 'none' }, { transform: zoom }], {
+    duration: reverse ? 420 : 530,
+    easing: 'cubic-bezier(.44,.06,.22,1)',
+    fill: 'both',
+    direction: reverse ? 'reverse' : 'normal',
+  })
+}
+export default function OfficeMap({ onChoose, onClose, onQuick, lastRoom }) {
+  const stage = useRef(null),
+    animation = useRef(null)
+  useLayoutEffect(() => {
+    const el = stage.current
+    const previous = lastRoom && el.querySelector('[data-room="' + lastRoom + '"]')
+    const compact = el.clientWidth < 860
+    if (previous) {
+      previous.focus({ preventScroll: true })
+      if (compact) previous.scrollIntoView({ block: 'nearest' })
+      else if (!reduce()) animation.current = travel(el, previous, true)
+    } else el.focus({ preventScroll: true })
+    return () => {
+      animation.current?.cancel()
+    }
+  }, [])
+  function enter(ev, id) {
+    const el = stage.current,
+      button = ev.currentTarget
+    if (reduce()) {
+      onChoose(id)
+      return
+    }
+    if (el.dataset.entering) return
+    el.dataset.entering = id
+    button.classList.add('chosen')
+    animation.current?.cancel()
+    const anim =
+      el.clientWidth < 860
+        ? button.animate([{ opacity: 1 }, { opacity: 0.6 }], { duration: 170 })
+        : travel(el, button, false)
+    animation.current = anim
+    anim.onfinish = () => {
+      if (el.isConnected) onChoose(id)
+    }
+  }
+  return (
+    <div className="scene-panel od-panel">
+      <div className="od-window">
+        <section aria-label="Office directory" className="od-stage" ref={stage} tabIndex={-1}>
+          <Showroom />
+          <div className="od-house">
+            <Roof />
+            <div className="od-cases">
+              {rooms.map(({ id, name, Icon }) => (
+                <button
+                  type="button"
+                  key={id}
+                  data-room={id}
+                  className="od-bay"
+                  aria-label={'Enter ' + name}
+                  onClick={(ev) => enter(ev, id)}
+                >
+                  <span className="od-opening">
+                    <Miniature id={id} />
+                    <span className="od-light" />
+                  </span>
+                  <span className="od-plaque">
+                    <Icon aria-hidden size={20} />
+                    {name}
+                    <ArrowUpRight className="od-enter" aria-hidden size={16} />
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="od-base">
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+        </section>
+      </div>
+      <nav className="room-navbar" aria-label="Directory navigation">
+        <button onClick={onClose}>
+          <ArrowLeft size={15} /> Main office
+        </button>
+        <button onClick={onQuick}>
+          <Search size={14} /> Project index
+        </button>
+      </nav>
+    </div>
+  )
 }
