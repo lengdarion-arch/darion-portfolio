@@ -28,3 +28,5 @@ html:not([data-vinyl-playing=yes]) :is(.photo-record-spin,.adRecordSpin,.video-r
 .vinyl-panel-buttons button.vinyl-panel-skip{width:36px;height:40px;color:#f1dfbd}
 .vinyl-panel-buttons button.vinyl-panel-skip svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
 @media (max-width:360px){.vinyl-panel-buttons{gap:12px}}
+
+.vinyl-toolbar button[aria-pressed=true],.vinyl-panel-buttons button[aria-pressed=true]{color:#29231d;background:#d8ad69;outline:1px solid #f1dfbd}
