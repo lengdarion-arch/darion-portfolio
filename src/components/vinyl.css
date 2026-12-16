@@ -22,3 +22,9 @@ html:not([data-vinyl-playing=yes]) :is(.photo-record-spin,.adRecordSpin,.video-r
 .vinyl-panel-buttons button.vinyl-panel-shuffle{width:44px;height:44px;border:1px solid #b99a69;background:#28231e;color:#f1dfbd}
 .vinyl-panel-buttons button.vinyl-panel-shuffle svg{width:20px;height:20px;fill:none;stroke:currentColor}
 @media(pointer:coarse){.vinyl-toolbar button.vinyl-hover-shuffle{width:44px;height:44px}}
+
+/* Playlist navigation: outline transport icons with the play button still prominent. */
+.vinyl-toolbar button:not(.vinyl-hover-play) svg{fill:none;stroke:currentColor;stroke-width:2}
+.vinyl-panel-buttons button.vinyl-panel-skip{width:36px;height:40px;color:#f1dfbd}
+.vinyl-panel-buttons button.vinyl-panel-skip svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+@media (max-width:360px){.vinyl-panel-buttons{gap:12px}}
