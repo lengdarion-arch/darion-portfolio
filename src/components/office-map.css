@@ -1,4 +1,5 @@
 .od-window {
+  container-name: compact;
   container-type: inline-size;
   overflow: hidden;
   background: #432211;
@@ -224,7 +225,7 @@
 .portfolio-frame .od-room-nav button {
   gap: 4px;
 }
-@container (max-width:859px) {
+@container compact (max-width:859px) {
   .od-stage {
     aspect-ratio: auto;
     min-height: 100%;
@@ -269,7 +270,7 @@
       repeating-linear-gradient(90deg, #46220e, #793e1f 10%, #48220e 11%);
   }
 }
-@container (max-width:540px) {
+@container compact (max-width:540px) {
   .od-cases {
     grid-template-columns: 1fr;
   }
@@ -356,7 +357,7 @@
 .od-window {
   overscroll-behavior: contain;
 }
-@container (max-width:540px) {
+@container compact (max-width:540px) {
   .od-house {
     padding-top: 3.5%;
   }
@@ -372,3 +373,14 @@
     width: calc(100vw - 16px);
   }
 }
+
+/* Keep the brass legible while bringing down reflected and daylight highlights. */
+.od-showroom {filter:brightness(.75) saturate(.9)}
+.od-roof {filter:brightness(.86)}
+.od-bay[data-room=ux] .od-scene,.od-bay[data-room=research] .od-scene {filter:brightness(.82)}
+.od-bay[data-room=graphic] .od-scene {filter:brightness(.91)}
+.od-bay[data-room=photo] .od-scene {filter:brightness(1.06)}
+.od-bay[data-room=ad] .od-scene {filter:brightness(.94)}
+.od-bay[data-room=video] .od-scene {filter:brightness(.92)}
+.od-bay .od-opening::before {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#20100922,transparent 23%,transparent 76%,#1c100921)}
+.od-bay:is(:hover,:focus-visible,.chosen) .od-scene {filter:none}

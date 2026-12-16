@@ -1,0 +1,124 @@
+.phone-list,.phone-full{display:none}
+@media(max-width:900px),(max-height:600px),(pointer:coarse){
+ .app-root{height:100dvh;min-height:0;width:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:block;overflow:hidden;background:#171411}
+ .app-root .portfolio-frame,.app-root .portfolio-frame:has(>.scene-panel),.app-root .portfolio-frame:not(:has(>.scene-panel)){
+ width:100%;height:100%!important;max-height:none!important;min-height:0;aspect-ratio:auto;box-shadow:none;border:none;border-radius:0;overflow:hidden}
+ .portfolio-frame :is(button,a){touch-action:manipulation}
+ .portfolio-frame :is(button,a,input):focus-visible{outline:3px solid #d38b30;outline-offset:-3px}
+ .portfolio-frame :is(.room-navbar,.hub-rail) {height:52px;min-height:52px;max-height:none;gap:4px;padding:4px!important}
+ .portfolio-frame :is(.room-navbar,.hub-rail) button,.portfolio-frame .room-navbar.od-room-nav button{min-height:44px;height:auto;padding:4px 8px;font-size:12px;line-height:1.2;flex-shrink:1;justify-content:center}
+ .portfolio-frame :is(.room-navbar,.hub-rail) button svg{flex-shrink:0}
+ .portfolio-frame .hub-rail .scene-hint{display:none}
+ .portfolio-frame .hub-rail button:last-child{min-width:44px}
+ .portfolio-frame .od-panel .od-window{height:calc(100% - 52px);max-height:none!important;overflow:auto}
+ .app-root .portfolio-frame>.scene-panel.od-panel{height:100%}
+ .portfolio-frame .directory-page,.portfolio-frame .project-page,.portfolio-frame .personal-page{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding:60px 0 18px}
+ .portfolio-frame :is(.back-link,.focus-back,.solid-button,.filter-bar button,.directory-top button,.directory-count button,.directory-links button,.discipline-tabs button,.case-footer button){min-height:44px;font-size:14px;white-space:normal}
+ .portfolio-frame .directory-top,.portfolio-frame .project-chrome{position:sticky;top:0;background:#eae0cc;z-index:5;gap:8px;padding:6px 4%;margin:0;display:flex;align-items:center;justify-content:space-between}
+ .portfolio-frame .directory-top{margin:0 -4%}
+ .portfolio-frame .directory-page{padding:0 4% 32px}
+ .directory-heading{padding:16px 0 10px;gap:14px}
+ .directory-heading h1{font-size:clamp(28px,7vw,40px)}
+ .search-field{width:100%;max-width:360px;height:46px;min-width:0}
+ .search-field input{font-size:16px;min-width:0}
+ .filter-bar,.discipline-tabs{display:flex;flex-wrap:wrap;gap:5px;overflow:visible}
+ .portfolio-frame .filter-bar button,.portfolio-frame .discipline-tabs button{padding:7px 10px;min-height:40px;font-size:13px}
+ .portfolio-frame .tile-text strong{font-size:16px}
+ .portfolio-frame .tile-text span{font-size:13px}
+ .directory-links,.case-footer{flex-wrap:wrap;gap:6px}
+ .directory-links button,.case-footer button{padding:7px}
+ .case-header,.case-facts,.case-content{padding:20px 5%}
+ .case-header h1,.personal-layout h1{overflow-wrap:anywhere;line-height:1.05;font-size:clamp(31px,7.4vw,48px)}
+ .case-header .case-lead,.personal-layout p,.project-page p{font-size:16px;line-height:1.5}
+ .portfolio-frame .personal-page{padding:8px 6% 44px}
+ .personal-page .personal-layout{gap:20px;min-height:0;margin-top:16px}
+ .personal-page .portrait-mount,.personal-page .document-preview{max-height:34dvh;min-height:0;overflow:auto}
+ .personal-page .portrait-mount svg{max-height:30dvh}
+ .spotlight-page .focus-back{left:12px;top:12px}
+ .spotlight-page .focus-information{max-height:none;overflow:visible}
+ .spotlight-page .focus-information p{font-size:15px;line-height:1.4}
+ .intro-cover .impatient-cord{min-height:96px;right:3%;padding:0}
+ .office-impatient-cord,.room-express-overlay>.office-impatient-cord{width:46px!important;height:60px!important;right:0!important;transform:none!important}
+ .office-impatient-cord>span:first-child{max-height:12px;flex-shrink:0}
+ .office-impatient-cord>span:nth-child(2){max-height:55px;font-size:7px!important;flex-shrink:0}
+ .office-impatient-cord .office-skip-label{display:none!important}
+}
+@media (orientation:portrait) and (max-width:900px),(orientation:portrait) and (pointer:coarse){
+ .app-root .portfolio-frame>.scene-panel:not(.od-panel){
+ height:100%;overflow:auto;overscroll-behavior:contain;background:#211812}
+ .portfolio-frame .scene-panel:not(.od-panel) nav{position:sticky;top:0;z-index:20}
+ .phone-list{display:block;padding:16px 5% 24px;background:linear-gradient(#302319,#201711);color:#f4e3c1;border-top:1px solid #745434}
+ .phone-list h2{font-size:19px;margin:0 0 10px;font-weight:600}
+ .phone-list button{display:flex;align-items:center;width:100%;gap:14px;color:#ffedcf;text-align:left;border:0;border-top:1px solid #85674277;background:transparent;min-height:49px;font-size:15px;line-height:1.25;padding:9px 3px}
+ .phone-list button:active{background:#634326}
+ .phone-list button span{font:13px monospace;color:#e8b767}
+ .phone-list button svg{margin-left:auto;color:#d4a567;flex:none}
+ .phone-personal{display:flex;margin-top:8px;border:1px solid #83623c;border-radius:5px}
+ .phone-personal button{font-size:14px;min-height:44px;justify-content:center;border-top:0}
+ .phone-personal button+button{border-left:1px solid #83623c}
+ .spotlight-page{display:grid;grid-template-rows:minmax(180px,1fr) auto;overflow:auto;padding:62px 5% 8dvh}
+ .spotlight-page .spotlight-object{position:relative;inset:auto;width:85%;height:100%;margin:auto;min-height:0}
+ .spotlight-page .spotlight-object svg{position:absolute;inset:0}
+ .spotlight-page .focus-information{position:relative;inset:auto;padding:20px 14px}
+ .spotlight-page .focus-information h2{font-size:clamp(23px,6vw,32px);line-height:1.1;margin:0 0 10px}
+ .intro-cover>svg{position:absolute;inset:0;width:100%;height:100%;transform:none}
+ .intro-cover .rocker-switch{top:62%}
+ .intro-cover p{margin-inline:16px;line-height:1.6;font-size:12px!important}
+ .intro-cover .impatient-cord{height:calc(21% + var(--cord-extension,0px))}
+}
+@media(max-width:520px){
+ .project-chrome .eyebrow,.directory-top .eyebrow{display:none}
+ .portfolio-frame .directory-top{justify-content:flex-start}
+ .directory-heading{display:block}
+ .directory-heading h1{margin:6px 0 12px}
+ .search-field{max-width:none}
+ .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tile-text{padding:10px}
+ .case-facts,.process-detail,.insight-grid{grid-template-columns:1fr}
+ .portfolio-frame .room-navbar.od-room-nav button{font-size:12px;flex:1;padding:3px}
+ .portfolio-frame .room-navbar.od-room-nav button svg{display:none}
+ .portfolio-frame .room-navbar:before{display:none}
+ .case-footer{display:grid;grid-template-columns:1fr}
+}
+@media(max-width:359px){.project-grid{grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:600px),(orientation:landscape) and (pointer:coarse){
+ .app-root{--rail:clamp(94px,14vw,134px)}
+ .app-root .portfolio-frame>.scene-panel{height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--rail);align-items:center;background:#181410}
+ .app-root .portfolio-frame>.scene-panel>svg.office-svg{width:100%;height:100%;min-width:0;border-radius:0}
+ .app-root .portfolio-frame>.scene-panel .od-window{container-name:wide;align-self:center;width:min(100%,160dvh);height:auto;justify-self:center;overflow:hidden;max-height:none}
+ .od-house .od-plaque{font-size:1.12cqw;letter-spacing:0;padding:0 1.2cqw 0 .7cqw;min-height:2.7cqw}
+ .portfolio-frame .scene-panel :is(.hub-rail,.room-navbar){
+ width:100%;height:100%;max-height:none;display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:stretch;padding:52px 6px!important;
+ background:linear-gradient(90deg,#382418,#523522 45%,#342217);border-left:1px solid #a17c4e;border-top:0}
+ .portfolio-frame .scene-panel .room-navbar:before{display:none}
+ .portfolio-frame .scene-panel :is(.hub-rail,.room-navbar) button{min-height:44px;font-size:12px;padding:4px;gap:4px;flex:none}
+ .portfolio-frame .scene-panel .room-navbar button svg{display:none}
+ .portfolio-frame .scene-panel .room-express-overlay{width:var(--rail)!important;height:48px!important}
+ .portfolio-frame .scene-panel .office-impatient-cord,.portfolio-frame .scene-panel .room-express-overlay>.office-impatient-cord{
+ width:var(--rail)!important;right:0!important;height:48px!important;max-width:none!important;z-index:41!important}
+ .office-impatient-cord>span:first-child{max-height:5px}
+ .office-impatient-cord>span:nth-child(2){writing-mode:horizontal-tb!important;width:80%!important;height:34px!important;font-size:11px!important}
+ .phone-full{position:absolute;bottom:3px;right:3px;width:calc(var(--rail) - 6px);min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;color:#ffe5ba;background:#2a1e15;border:1px solid #876544;border-radius:5px;z-index:45;font-size:11px}
+ .phone-full small{position:absolute;bottom:100%;right:0;width:180px;padding:8px;background:#261a12}
+ [data-view=intro] .phone-full{left:8px;bottom:8px}
+ .intro-cover .rocker-switch{top:62%;min-height:44px}
+ .intro-cover .switch-plate{height:53px;width:44px}
+ .intro-cover .impatient-cord{height:calc(25% + var(--cord-extension,0px))}
+ .intro-cover p{bottom:1%!important}
+ .spotlight-page{overflow:auto;display:grid;grid-template-columns:38% 62%;align-items:center;padding:14px 5%;gap:0}
+ .spotlight-page .spotlight-object{position:relative;inset:auto;width:90%;height:65dvh;margin-top:26px}
+ .spotlight-cone{transform:translateX(-28%);clip-path:polygon(47% 0,53% 0,76% 98%,24% 98%)}
+ .spotlight-page .focus-information{position:relative;inset:auto;padding:14px 16px}
+ .spotlight-page .focus-information h2{font-size:clamp(20px,3.5vw,29px);line-height:1.12;margin:0 0 8px}
+ .spotlight-page .focus-information p{font-size:14px;margin-bottom:12px}
+ .directory-heading{display:flex;padding:12px 0}
+ .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .personal-page .personal-layout{grid-template-columns:34% 1fr}
+ .personal-page .portrait-mount,.personal-page .document-preview{max-height:65dvh}
+ .personal-page .portrait-mount svg{max-height:55dvh}
+}
+@media(orientation:landscape) and (max-height:300px){
+ .portfolio-frame .scene-panel :is(.hub-rail,.room-navbar){gap:1px;padding:42px 4px!important}
+ .portfolio-frame .scene-panel :is(.hub-rail,.room-navbar) button{min-height:36px}
+ .phone-full{min-height:36px}
+}
