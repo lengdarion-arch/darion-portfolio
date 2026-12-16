@@ -26,12 +26,12 @@ jobs:
         run: |
           python - <<'PY'
           import pathlib, urllib.request, urllib.parse, concurrent.futures
-          titles = ["Apero Hour","Backed Vibes (Clean)","Backbay Lounge","Bossa Antigua","Bass Vibes","George Street Shuffle","Lobby Time","Vibing Over Venus","Shades of Spring","Crinoline Dreams","Sidewalk Shade","Intractable","I Knew a Guy","Jazz Brunch","Groove Grove","Smooth Lovin","Long Stroll","Night on the Docks - Trumpet","Modern Jazz Samba","Space Jazz"]
+          titles = ["Apero Hour","Just As Soon","Backbay Lounge","Bossa Antigua","Bass Vibes","George Street Shuffle","Lobby Time","Vibing Over Venus","Shades of Spring","Crinoline Dreams","Sidewalk Shade","Intractable","I Knew a Guy","Jazz Brunch","Groove Grove","Smooth Lovin","Long Stroll","Night on the Docks - Trumpet","Modern Jazz Samba","Space Jazz"]
           dest = pathlib.Path('public/audio/office-radio')
           dest.mkdir(parents=True, exist_ok=True)
           def fetch(pair):
               i, title = pair
-              names = [title] if i != 1 else [title, 'Backed Vibes Clean', 'Backed Vibes', 'Backed Vibes (clean)']
+              names = [title]
               for name in names:
                   url = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(name) + '.mp3'
                   try:
@@ -50,8 +50,8 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
               available = [i for i in pool.map(fetch, enumerate(titles)) if i is not None]
           import json
-          if not available:
-              raise RuntimeError('No Office Radio recordings downloaded')
+          if len(available) != len(titles):
+              raise RuntimeError('Incomplete Office Radio collection; refusing to publish missing recordings')
           (dest / 'available.json').write_text(json.dumps(available))
           PY
       - run: npm run build -- --base=/darion-portfolio/
