@@ -34,7 +34,7 @@ Image galleries have manual carousels; videos use native controls, no autoplay. 
 
 - Black PORTFOLIO light-switch cover slides up to reveal teal/walnut creative studio.
 - Interactive main-office objects navigate to departments; pull-cord activates Impatient Mode.
-- UX: nighttime drafting boards and skyline. Photography: hanging prints/red darkroom. Advertising: warm sunset boardroom/blimps. Research: teal cubicles, tier 1 in front, Adidas black folder, vintage CRTs. Graphic: print/design studio. Video: four vintage screens.
+- Digital Experiences & Storytelling: Space Age penthouse. Photography: hanging prints/red darkroom. Advertising: warm sunset boardroom/blimps. Research: teal cubicles, tier 1 in front, Adidas black folder, vintage CRTs. Graphic: print/design studio. Video: four vintage screens.
 - Distinct rooms but unified mid-century illustration, perspective, shadows, frames and interaction logic.
 - Tier 1 prominence; no duplicated projects. A project has separate discipline sections and a single permanent URL state.
 - Real image carousel and video selectors once supplied; do not disguise illustrative artwork as final project media.
