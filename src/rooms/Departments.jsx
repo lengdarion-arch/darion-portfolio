@@ -212,7 +212,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  {side===1?<g transform="translate(48 158) scale(.61)">{typewriter(0,0)}<path d="M-52 0L-49 -32H-7L-5 0Z" fill="#5f3b24"/>{[0,1,2,3].map(i=><rect key={i} x={-46+i%2*19} y={-28+Math.floor(i/2)*13} width="15" height="10" fill="#efe0b8"/>)}</g>:<g transform="translate(39 158) scale(.8)"><path d="M0 0L-7 -33H75L86 0Z" fill="#9d4b19" stroke="#562e16"/><path d="M4 -3L-2 -30H70L79 -3Z" fill="#f1dcab"/>{[0,1,2,3].map(i=><rect key={i} x={5+i%2*33} y={-27+Math.floor(i/2)*12} width="26" height="10" fill={i%2?"#806c4d":"#a58b61"}/>)}</g>}
  <g transform="translate(124 158) scale(.58)">{cup(0,0)}</g></g>:<>
 <g transform="translate(0 10) scale(1 .87)"> <g transform="translate(287 162) scale(1.55 1.44) translate(-287 -190)">{books(287,190,4)}</g>{['#71401d','#f47710','#b83216','#d34a18','#ff921b'].map((color,i)=><g key={i} transform={`translate(${389+i*15} 257) rotate(${i===4?-6:0})`}><rect y={-88+i*5} width="14" height={88-i*5} fill={color} stroke="#482711"/><path d={`M2 ${-80+i*5}h10m-10 4h10M2 -8h10M6 -58v22m3 -21v12`} stroke="#eab96b" opacity=".75"/></g>)}<g transform="translate(524 231) scale(.99) translate(-530 -231)">{plant(530,231)}</g>
-<VinylTarget label="Research room record player"><g transform="translate(646 231)" style={{cursor:'pointer',pointerEvents:'all'}}>
+<g transform="translate(646 231)" style={{pointerEvents:onObject?'all':'none'}}><VinylTarget label="Research room record player">
  <path d="M-61 -16V-65L-55 -73H54L60 -65V-16Z" fill="#c6ab8a" fillOpacity=".16" stroke="#d2b38e"/>
  <path d="M-61 -65H60M-55 -73V-22H54V-73" stroke="#fff1ce" opacity=".32" fill="none"/>
  <path d="M-58 -20H57L64 3H-64Z" fill="#98653b" stroke="#482719"/>
@@ -234,7 +234,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  <circle cx="48" cy="-13" r="6" fill="#443127" stroke="#d7bd96"/>
  <path d="M48 -13L43 -24L14 -11" stroke="#edd6ae" strokeWidth="2.6" fill="none"/>
  <path d="M11 -9l9 -4" stroke="#aca18a" strokeWidth="5"/>
-</g></VinylTarget>{[
+</VinylTarget></g>{[
  ["#e2cda3","#242d38","BLUE NOTE","STEREO"],
  ["#c49a55","#482c20","SOUL","33⅓"],
  ["#9b3d2d","#f4dfb1","JAZZ","LP"],
