@@ -26,24 +26,33 @@ jobs:
         run: |
           python - <<'PY'
           import pathlib, urllib.request, urllib.parse, concurrent.futures
-          titles = ["Apero Hour","Backed Vibes (clean)","Backbay Lounge","Bossa Antigua","Bass Vibes","George Street Shuffle","Lobby Time","Vibing Over Venus","Shades of Spring","Crinoline Dreams","Sidewalk Shade","Intractable","I Knew a Guy","Jazz Brunch","Groove Grove","Smooth Lovin","Long Stroll","Night on the Docks - Trumpet","Modern Jazz Samba","Space Jazz"]
+          titles = ["Apero Hour","Backed Vibes (Clean)","Backbay Lounge","Bossa Antigua","Bass Vibes","George Street Shuffle","Lobby Time","Vibing Over Venus","Shades of Spring","Crinoline Dreams","Sidewalk Shade","Intractable","I Knew a Guy","Jazz Brunch","Groove Grove","Smooth Lovin","Long Stroll","Night on the Docks - Trumpet","Modern Jazz Samba","Space Jazz"]
           dest = pathlib.Path('public/audio/office-radio')
           dest.mkdir(parents=True, exist_ok=True)
           def fetch(pair):
               i, title = pair
-              url = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(title) + '.mp3'
-              try:
-                  req = urllib.request.Request(url, headers={'User-Agent':'OfficeRadio/1.0'})
-                  with urllib.request.urlopen(req, timeout=60) as response:
-                      data = response.read()
-                  if len(data) < 100000 or not (data.startswith(b'ID3') or data[0] == 255):
-                      raise ValueError('Not an MP3')
-                  (dest / f'{i}.mp3').write_bytes(data)
-                  print('Downloaded:', title)
-              except Exception as e:
-                  print('::warning::Audio unavailable: '+title+' '+str(e))
+              names = [title] if i != 1 else [title, 'Backed Vibes Clean', 'Backed Vibes', 'Backed Vibes (clean)']
+              for name in names:
+                  url = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(name) + '.mp3'
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent':'OfficeRadio/1.0'})
+                      with urllib.request.urlopen(req, timeout=60) as response:
+                          data = response.read()
+                      if len(data) < 100000 or not (data.startswith(b'ID3') or data[0] == 255):
+                          continue
+                      (dest / f'{i}.mp3').write_bytes(data)
+                      print('Downloaded:', title)
+                      return i
+                  except Exception as e:
+                      print('Attempt failed:', name, str(e))
+              print('::warning::Audio unavailable: '+title)
+              return None
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-              list(pool.map(fetch, enumerate(titles)))
+              available = [i for i in pool.map(fetch, enumerate(titles)) if i is not None]
+          import json
+          if not available:
+              raise RuntimeError('No Office Radio recordings downloaded')
+          (dest / 'available.json').write_text(json.dumps(available))
           PY
       - run: npm run build -- --base=/darion-portfolio/
       - uses: actions/configure-pages@v5
