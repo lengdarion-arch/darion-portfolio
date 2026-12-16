@@ -15,3 +15,10 @@ html:not([data-vinyl-playing=yes]) :is(.photo-record-spin,.adRecordSpin,.video-r
 .vinyl-panel-buttons{justify-content:center;align-items:center;gap:20px;padding:8px 0}.vinyl-panel-buttons button{border:0;background:transparent;width:44px;height:44px;border-radius:50%;color:#e5d1ad}.vinyl-panel-buttons button svg{width:22px;height:22px;fill:currentColor}.vinyl-panel-buttons button.vinyl-main-play{width:58px;height:58px;background:#f1dfbd;color:#29231d;border-radius:50%}.vinyl-panel-buttons button.vinyl-main-play:hover{background:#fff0d1}.vinyl-panel-buttons button:active{transform:scale(.95)}.vinyl-panel button.vinyl-panel-stop{display:flex;align-items:center;justify-content:center;gap:6px;align-self:center;min-height:32px;padding:4px 12px;font-size:11px;color:#d6bd97}.vinyl-panel-stop svg{width:11px;height:11px}
 
 .vinyl-toolbar{gap:2px;padding:3px 5px;border-radius:8px}.vinyl-toolbar button{border-radius:50%;width:24px;height:28px}.vinyl-toolbar button svg{width:12px;height:12px}.vinyl-toolbar button:not(:last-child) svg{fill:currentColor}.vinyl-toolbar button.vinyl-hover-play{width:28px;height:28px;background:#f1dfbd;color:#29231d}.vinyl-toolbar button.vinyl-hover-play:hover{background:#fff0d1}.vinyl-toolbar button:last-child{margin-left:3px}.vinyl-toolbar button:active{transform:scale(.94)}@media(pointer:coarse){.vinyl-toolbar button{width:44px;height:44px}.vinyl-toolbar button.vinyl-hover-play{width:44px;height:44px}.vinyl-toolbar button svg{width:15px;height:15px}}
+
+/* Random-record controls: subtle in the room, clearly available in the settings drawer. */
+.vinyl-toolbar button.vinyl-hover-shuffle{width:25px;height:28px;color:#e7d0ac}
+.vinyl-toolbar button.vinyl-hover-shuffle svg{fill:none;stroke:currentColor;stroke-width:2}
+.vinyl-panel-buttons button.vinyl-panel-shuffle{width:44px;height:44px;border:1px solid #b99a69;background:#28231e;color:#f1dfbd}
+.vinyl-panel-buttons button.vinyl-panel-shuffle svg{width:20px;height:20px;fill:none;stroke:currentColor}
+@media(pointer:coarse){.vinyl-toolbar button.vinyl-hover-shuffle{width:44px;height:44px}}
