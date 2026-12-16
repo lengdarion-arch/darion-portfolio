@@ -2,6 +2,7 @@ import React from 'react'
 import {byId} from '../data/projects'
 import {SceneMotion,ivory,click,mark,plate,art,block,OnSurface,Cabinet,RoomShell,buildings,City,lamp} from './RedrawnRooms'
 import UX from './Penthouse';
+import {VinylTarget,useMusic} from '../components/Vinyl';
 // Miniatures and full rooms share the same visibility and motion signals.
 function useAmbient(callback,ms){
  const canvas=React.useContext(SceneMotion)
@@ -184,6 +185,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  const [selected,setSelected]=React.useState(null);
  const [now,setNow]=React.useState(()=>new Date());useAmbient(()=>setNow(new Date()),side?0:10000);
 
+ const music=useMusic();
  const paper=(x,y,w,h,kind)=><g transform={`translate(${x} ${y})`}><rect x="2" y="3" width={w} height={h} fill="#29170d" opacity=".4"/><rect width={w} height={h} fill="#e9d6ad" stroke="#b49a70"/><circle cx={w/2} cy="2" r="1.6" fill="#a87837"/>{kind===0?<><text x="5" y="13" fontSize="9" fontWeight="bold" fill="#35261b">GRAPHIC</text><text x="5" y="23" fontSize="9" fontWeight="bold" fill="#35261b">DESIGN</text>{['#e6a02a','#d97920','#bd4c21','#8b301c'].map((v,i)=><path key={i} d={`M5 ${h-7-i*10}C${w*.38} ${h-7-i*10} ${w*.48} ${h-13-i*10} ${w*.65} ${h-36-i*8}C${w*.76} ${h-51-i*8} ${w*.83} ${h-46-i*9} ${w-.5} ${h-46-i*9}`} stroke={v} strokeWidth="9" fill="none"/>)}</>:kind===1?<>{Array.from({length:8},(_,i)=><rect key={i} x={4+i%4*(w-8)/4} y={7+Math.floor(i/4)*(h-10)/2} width={(w-10)/4} height={(h-13)/2} fill={['#e3a332','#c76b27','#9c4020','#563323','#f0c87d','#a97b43','#777344','#39291e'][i]}/>)}</>:kind===4?<><text x="5" y="23" fontSize="22" fontWeight="bold" fill="#34271c">Aa</text>{['ABCDEFGHIJK','LMNOPQRST','UVWXYZ','1234567890'].map((s,i)=><text key={i} x="5" y={31+i*6} fontSize="5.5" fill="#35261b">{s}</text>)}</>:kind===2?<><g transform={`translate(${w/2} ${h/2-2}) scale(${Math.min(w-12,h-19)/50})`}><rect x="-25" y="-25" width="50" height="50" fill="#513324"/>{[0,1,2,3].map(i=><g key={i} transform={`rotate(${i*90})`}><path d="M0 0V-23H23A23 23 0 0 1 0 0Z" fill={['#d88a2c','#b94b25','#e9b955','#a96b37'][i]}/><path d="M0 0V-14H14A14 14 0 0 1 0 0Z" fill="#e9d6ad"/><path d="M0 0V-7H7A7 7 0 0 1 0 0Z" fill="#513324"/></g>)}</g><text x={w/2} y={h-4} textAnchor="middle" fontSize="3.5" fontWeight="bold" fill="#39291f">MODULAR FORM / 1974</text></>:<>{[0,1,2,3].map(i=><g key={i}><rect x={5+i%2*(w-8)/2} y={8+Math.floor(i/2)*15} width={(w-12)/2} height="12" fill="none" stroke="#8e7959" strokeWidth=".7"/><path d={`M${5+i%2*(w-8)/2} ${8+Math.floor(i/2)*15}l${(w-12)/2} 12`} stroke="#8e7959" strokeWidth=".6"/></g>)}{[0,1,2,3].map(i=><path key={i} d={`M5 ${h*.54+i*h*.075}h${(w-12)*(i%2?.8:1)}`} stroke="#8e7959" strokeWidth=".8"/>)}</>}</g>;
  const books=(x,y,n=5)=><g transform={`translate(${x} ${y})`}>{Array.from({length:n},(_,i)=><g key={i}><rect x={i*13} y={i%2*1.5} width="12" height={66-i%2*1.5} rx="1" fill={['#a6531d','#f58c18','#ffab24','#cf5814','#ae4323'][i%5]} stroke="#4d321e"/><rect x={i*13+2} y={7+i%2*1.5} width="8" height="23" fill="#ffdda0"/><path d={`M${i*13+3} 17h6m-6 4h6`} stroke="#a28a66" strokeWidth=".6"/><circle cx={i*13+6} cy="56" r="3" fill="#34251a"/></g>)}</g>;
  const plant=(x,y)=><g transform={`translate(${x} ${y})`}><ellipse cy="23" rx="19" ry="4" fill="#25190f" opacity=".5"/><path d="M-18 0H18L13 24Q0 27 -13 24Z" fill="url(#rpPot)" stroke="#65401f"/><ellipse cy="0" rx="18" ry="4" fill="#40301a"/>{Array.from({length:25},(_,i)=>{const a=i*2.4,xx=Math.sin(a)*(18+i%4*5),yy=-14-(i%5)*8;return <g key={i}><path d={`M0 2Q0 -15 ${xx} ${yy}`} fill="none" stroke="#69702c"/><g transform={`translate(${xx} ${yy}) rotate(${i*137})`}><path d="M0 0C-13 -12 -22 0 -13 9Q-7 15 0 20Q8 12 13 5C18 -8 6 -12 0 0Z" fill={i%2?"url(#rpLeaf)":"url(#rpLeafDark)"} stroke="#526020" strokeWidth=".5"/><path d="M0 0V17M0 8l-8 -5M0 12l8 -7" stroke="#b0ad55" strokeWidth=".6" opacity=".7"/></g></g>})}</g>;
@@ -210,8 +212,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  {side===1?<g transform="translate(48 158) scale(.61)">{typewriter(0,0)}<path d="M-52 0L-49 -32H-7L-5 0Z" fill="#5f3b24"/>{[0,1,2,3].map(i=><rect key={i} x={-46+i%2*19} y={-28+Math.floor(i/2)*13} width="15" height="10" fill="#efe0b8"/>)}</g>:<g transform="translate(39 158) scale(.8)"><path d="M0 0L-7 -33H75L86 0Z" fill="#9d4b19" stroke="#562e16"/><path d="M4 -3L-2 -30H70L79 -3Z" fill="#f1dcab"/>{[0,1,2,3].map(i=><rect key={i} x={5+i%2*33} y={-27+Math.floor(i/2)*12} width="26" height="10" fill={i%2?"#806c4d":"#a58b61"}/>)}</g>}
  <g transform="translate(124 158) scale(.58)">{cup(0,0)}</g></g>:<>
 <g transform="translate(0 10) scale(1 .87)"> <g transform="translate(287 162) scale(1.55 1.44) translate(-287 -190)">{books(287,190,4)}</g>{['#71401d','#f47710','#b83216','#d34a18','#ff921b'].map((color,i)=><g key={i} transform={`translate(${389+i*15} 257) rotate(${i===4?-6:0})`}><rect y={-88+i*5} width="14" height={88-i*5} fill={color} stroke="#482711"/><path d={`M2 ${-80+i*5}h10m-10 4h10M2 -8h10M6 -58v22m3 -21v12`} stroke="#eab96b" opacity=".75"/></g>)}<g transform="translate(524 231) scale(.99) translate(-530 -231)">{plant(530,231)}</g>
-<g transform="translate(646 231)" role="button" tabIndex={0} aria-label="Music" style={{cursor:'pointer',pointerEvents:'all'}}
- onClick={()=>onObject?.('music')} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onObject?.('music')}}}>
+<VinylTarget label="Research room record player"><g transform="translate(646 231)" style={{cursor:'pointer',pointerEvents:'all'}}>
  <path d="M-61 -16V-65L-55 -73H54L60 -65V-16Z" fill="#c6ab8a" fillOpacity=".16" stroke="#d2b38e"/>
  <path d="M-61 -65H60M-55 -73V-22H54V-73" stroke="#fff1ce" opacity=".32" fill="none"/>
  <path d="M-58 -20H57L64 3H-64Z" fill="#98653b" stroke="#482719"/>
@@ -223,8 +224,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
    <circle r="50" cy="7" fill="#b59770" stroke="#412816" strokeWidth="3"/>
    <circle r="50" fill="#191819" stroke="#dbbf8c" strokeWidth="2"/>
    {[17,21,24,28,32,36,40,44,47].map(r=><circle key={r} r={r} fill="none" stroke="#544d44" strokeWidth=".9"/>)}
-   <g>
-    <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.8s" repeatCount="indefinite"/>
+   <g className="research-vinyl-spin" style={{animation:"researchVinylSpin 1.8s linear infinite",animationPlayState:music?.playing?"running":"paused"}}><style>{`@keyframes researchVinylSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.research-vinyl-spin{animation:none!important}}`}</style>
     <path d="M-45 -8A46 46 0 0 1 -30 -35L-12 -11L-16 -4ZM17 2L46 5L42 19L15 7Z" fill="#ece6cd" opacity=".48"/>
     <circle r="15" fill="#f18432"/><path d="M-12 -4H9M-9 1H4" stroke="#702e15" strokeWidth="2"/>
     <circle cx="8" cy="7" r="4" fill="#fff3b9"/>
@@ -234,7 +234,7 @@ function ResearchProps({night,onMode,lamp,setLamp,Artwork,onProject,onObject,sid
  <circle cx="48" cy="-13" r="6" fill="#443127" stroke="#d7bd96"/>
  <path d="M48 -13L43 -24L14 -11" stroke="#edd6ae" strokeWidth="2.6" fill="none"/>
  <path d="M11 -9l9 -4" stroke="#aca18a" strokeWidth="5"/>
-</g>{[
+</g></VinylTarget>{[
  ["#e2cda3","#242d38","BLUE NOTE","STEREO"],
  ["#c49a55","#482c20","SOUL","33⅓"],
  ["#9b3d2d","#f4dfb1","JAZZ","LP"],
