@@ -1,7 +1,7 @@
 import React,{useState,useEffect} from 'react';
 const scenes={
  hub:['main-office.webp',[
- ['ad','Advertising & Campaigns',125,96,110,132],['ux','UX & Interactive Design',86,244,164,180],['photo','Photography',331,412,86,69],['graphic','Graphic Design',443,410,126,70],['contact','Contact',589,407,96,72],['video','Video & Content Production',605,242,120,92],['research','Research & Strategy',768,253,120,193],['about','About Me',780,83,99,140],['resume','Résumé',437,274,130,58],['music','Music',292,278,96,59]]],
+ ['ad','Advertising & Campaigns',125,96,110,132],['ux','Digital Experiences & Storytelling',86,244,164,180],['photo','Photography',331,412,86,69],['graphic','Graphic Design',443,410,126,70],['contact','Contact',589,407,96,72],['video','Video & Content Production',605,242,120,92],['research','Research & Strategy',768,253,120,193],['about','About Me',780,83,99,140],['resume','Résumé',437,274,130,58],['music','Music',292,278,96,59]]],
  ux:['ux-room.webp',[['pokepals','PokéPals',83,230,350,275],['home-at-hokkien','Home@Hokkien',582,230,344,275]]],
  photo:['photo-room.webp',[['product-photography','Product photography',77,159,205,260],['portrait-photography','Portrait photography',290,159,205,260],['architecture-photography','Architectural photography',500,159,204,260],['moving-in-melaka','Moving in Melaka',714,151,209,262]]],
  ad:['advertising-room.webp',[['adidas','Adidas',149,263,238,214],['grabfood','GrabFood',388,263,229,214],['handle-with-care','Handle With Care',615,263,230,214]]],
