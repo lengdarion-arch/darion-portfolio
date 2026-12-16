@@ -1,0 +1,31 @@
+import React,{createContext,useContext,useState,useRef,useEffect,useCallback} from 'react';
+import {createPortal} from 'react-dom';
+import {Play,Pause,Square,Menu,X} from 'lucide-react';
+import './vinyl.css';
+const Music=createContext(null);
+export const useMusic=()=>useContext(Music);
+export const PLAYLIST_URL=''; // Add the authorised Spotify playlist URL here later.
+export function VinylTarget({children,label='Vinyl player'}){
+ const music=useMusic();
+ return <g className="vinyl-target" role="button" tabIndex={0} aria-label={label+' — show playback controls'} onPointerEnter={e=>{if(e.pointerType==='mouse')music?.show(e.currentTarget)}} onPointerLeave={e=>{if(e.pointerType==='mouse')music?.hideSoon()}} onFocus={e=>music?.show(e.currentTarget)} onBlur={()=>music?.hideSoon()} onClick={e=>{e.stopPropagation();music?.show(e.currentTarget)}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();music?.show(e.currentTarget,true)}}}>{children}</g>
+}
+export function VinylProvider({children}){
+ const [playing,setPlaying]=useState(false),[panel,setPanel]=useState(false),[anchor,setAnchor]=useState(null),[position,setPosition]=useState(null),[source,setSource]=useState(''),[name,setName]=useState(''),[volume,setVolume]=useState(.65),[status,setStatus]=useState('');
+ const audio=useRef(null),timer=useRef(null),toolbar=useRef(null),url=useRef(null);
+ const hold=()=>clearTimeout(timer.current);
+ const hideSoon=()=>{hold();timer.current=setTimeout(()=>{if(!toolbar.current?.contains(document.activeElement))setAnchor(null)},350)};
+ const show=(el,keyboard=false)=>{if(el.getRootNode()!==document)return;hold();setAnchor(el);const r=el.getBoundingClientRect();setPosition({x:r.left+r.width/2,y:r.top});if(keyboard)setTimeout(()=>toolbar.current?.querySelector('button')?.focus(),0)};
+ useEffect(()=>{if(!anchor)return;let frame;const tick=()=>{if(!anchor.isConnected){setAnchor(null);return}const r=anchor.getBoundingClientRect();setPosition(p=>p&&Math.abs(p.x-r.left-r.width/2)<.5&&Math.abs(p.y-r.top)<.5?p:{x:r.left+r.width/2,y:r.top});frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[anchor]);
+ useEffect(()=>{const close=e=>{if(e.key==='Escape'){setPanel(false);setAnchor(null)}};const outside=e=>{if(!toolbar.current?.contains(e.target)&&!e.target.closest?.('.vinyl-target'))setAnchor(null)};document.addEventListener('keydown',close);document.addEventListener('pointerdown',outside);return()=>{document.removeEventListener('keydown',close);document.removeEventListener('pointerdown',outside);clearTimeout(timer.current)}},[]);
+ useEffect(()=>{document.documentElement.dataset.vinylPlaying=playing?'yes':'no';return()=>delete document.documentElement.dataset.vinylPlaying},[playing]);
+ useEffect(()=>{if(audio.current)audio.current.volume=volume},[volume]);
+ useEffect(()=>()=>{if(url.current)URL.revokeObjectURL(url.current)},[]);
+ const play=async()=>{if(!source){setStatus('No music source connected yet. Add a local audio file in settings.');return}try{await audio.current.play();setStatus('')}catch{setStatus('Playback could not start. Try another audio file.')}};
+ const pause=()=>audio.current?.pause();
+ const stop=()=>{if(audio.current){audio.current.pause();audio.current.currentTime=0}setStatus('Stopped')};
+ const load=e=>{const file=e.target.files?.[0];if(!file)return;stop();if(url.current)URL.revokeObjectURL(url.current);url.current=URL.createObjectURL(file);setSource(url.current);setName(file.name);setStatus('Ready to play')};
+ const open=()=>{setPanel(true);setAnchor(null)};
+ return <Music.Provider value={{playing,show,hideSoon,open}}>{children}<audio ref={audio} src={source||undefined} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setStatus('Audio unavailable')}}/>
+ {createPortal(<>{anchor&&position&&<div ref={toolbar} className="vinyl-toolbar" style={{left:Math.max(90,Math.min(window.innerWidth-90,position.x)),top:Math.max(48,position.y-5)}} onPointerEnter={hold} onPointerLeave={hideSoon} onFocus={hold} onBlur={hideSoon} role="group" aria-label="Vinyl playback controls"><button title="Play" aria-label="Play" onClick={play}><Play/></button><button title="Pause" aria-label="Pause" onClick={pause}><Pause/></button><button title="Stop" aria-label="Stop" onClick={stop}><Square/></button><button title="Music settings" aria-label="Music settings" onClick={open}><Menu/></button>{status&&!source&&<span className="vinyl-hint" role="status">{status}</span>}</div>}
+ {panel&&<aside className="vinyl-panel" aria-label="Hi-fi settings"><header><span>HI-FI / OFFICE RADIO</span><button aria-label="Close music settings" onClick={()=>setPanel(false)}><X/></button></header><div className="vinyl-panel-display"><small>{playing?'NOW PLAYING':'STANDBY'}</small><strong>{name||'No record selected'}</strong><span role="status">{status||'Choose a local audio file to test playback.'}</span></div><div className="vinyl-panel-buttons"><button onClick={play} aria-label="Play"><Play/></button><button onClick={pause} aria-label="Pause"><Pause/></button><button onClick={stop} aria-label="Stop"><Square/></button></div><label>VOLUME <input type="range" min="0" max="1" step=".01" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label><label className="vinyl-file">SELECT LOCAL RECORD<input type="file" accept="audio/*" onChange={load}/></label><small>Local files stay on your device.</small>{PLAYLIST_URL?<a href={PLAYLIST_URL} target="_blank" rel="noreferrer">Open Spotify playlist ↗</a>:<small>Spotify playlist not connected yet.</small>}</aside>}</>,document.body)}</Music.Provider>
+}
