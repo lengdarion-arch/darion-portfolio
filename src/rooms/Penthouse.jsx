@@ -1024,7 +1024,7 @@ function Broadcast({ project }) {
         {project && r(893, 544, 267, 65, '#122126')}
         <g textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="bold" fill="#fff1bb">
           <text x="1023" y={project ? 568 : 554} fontSize={project ? 22 : 26}>
-            {project?.name || 'DIGITAL PROJECTS'}
+            {project?.name || 'DIGITAL EXPERIENCES & STORYTELLING'}
           </text>
           <text x="1023" y={project ? 588 : 579} fontSize="14" letterSpacing="1">
             {project ? 'OPEN PROJECT  ›' : 'TUNE IN  ›'}
@@ -1108,7 +1108,7 @@ function TV({ project, next, open, signal }) {
       <g pointerEvents="none" className="ph-night">
         <g opacity=".24">{e(1023, 509, 168, 128, '@light')}</g>
       </g>
-      <Control label={project ? 'Open ' + project.name : 'Tune in to digital projects'} action={open}>
+      <Control label={project ? 'Open ' + project.name : 'Tune in to Digital Experiences & Storytelling'} action={open}>
         <Broadcast key={project?.id || 'idle'} project={project} />
         {p(glass, 'transparent', '#07121655', 7)}
       </Control>
@@ -1124,7 +1124,7 @@ function TV({ project, next, open, signal }) {
         JVC
       </text>
       <ChannelLight signal={signal} />
-      <Control label="Tuning dial · next UX channel" action={next}>
+      <Control label="Tuning dial · next digital project channel" action={next}>
         {e(1031, 342, 38, 15, shade)}
         {r(998, 321, 66, 29, '@chrome', 9)}
         {e(1031, 323, 34, 19, '@white', ink, 1)}
