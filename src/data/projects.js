@@ -1,7 +1,7 @@
 // Edit this file to maintain all projects. No duplicate case studies across rooms.
 // Add original images/videos to public/media/<slug> and reference their paths in media arrays.
 export const departments=[
-{id:'ux',name:'Digital Experiences & Storytelling',short:'Digital Experiences',object:'draft',description:'Digital experiences, interactive design and research-led storytelling.'},
+{id:'ux',name:'Digital Experiences & Storytelling',short:'Digital Experiences & Storytelling',object:'draft',description:'Digital experiences, interactive design and research-led storytelling.'},
 {id:'photo',name:'Photography',short:'Photography',object:'camera',description:'Product, portrait, documentary and travel photography.'},
 {id:'ad',name:'Advertising & Campaigns',short:'Advertising',object:'noticeboard',description:'Campaign ideas, copywriting and creative execution.'},
 {id:'research',name:'Research & Strategy',short:'Research',object:'filingcabinet',description:'Consumer insights, analysis and strategic direction.'},
