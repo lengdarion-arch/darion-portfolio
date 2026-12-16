@@ -289,16 +289,43 @@
   }
 }
 .ph-pilot {
-  animation: ph-pilot 3s ease-in-out infinite;
+  animation: ph-pilot 4.8s ease-in-out infinite;
 }
 @keyframes ph-pilot {
   0%,
+  10%,
+  21%,
   100% {
-    opacity: 0.3;
+    opacity: 0;
   }
-  50% {
+  5%,
+  15% {
     opacity: 1;
   }
+}
+.ph-hint {
+  opacity: 0;
+  animation: ph-hint 4.8s ease-in-out infinite;
+}
+@keyframes ph-hint {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  11%,
+  21% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+.ph-control:is(:hover, :focus-visible) .ph-hint {
+  animation: none;
+  opacity: 1;
 }
 .ph-wave,
 .ph-flash {
@@ -347,6 +374,12 @@
     transform: translateY(-27px);
   }
   .night .ph-window {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-hint {
     opacity: 1;
   }
 }

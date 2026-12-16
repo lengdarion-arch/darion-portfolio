@@ -565,7 +565,8 @@ function Pothos() {
   )
   return (
     <g>
-      {e(99, 275, 54, 7, shade)}
+      {e(97, 274, 48, 5, shade)}
+      {e(91, 274, 26, 2.6, '#4a230f99')}
       {p('M46 217C37 246 55 274 71 274H111Q142 265 134 217Z', '@white')}
       {e(90, 217, 44, 7, '#46331c', ivory, 3)}
       {series(17, (i) => {
@@ -599,8 +600,9 @@ function Pothos() {
 }
 function Weltron() {
   return (
-    <g transform="translate(202 230)">
-      {e(3, 58, 48, 6, shade)}
+    <g transform="translate(202 231)">
+      {e(4, 58, 43, 5, shade)}
+      {e(0, 58, 35, 3, '#50270dc9')}
       {p('M-23 39L-35 57Q0 63 35 57L24 39Z', '@chrome')}
       {e(0, 0, 55, 55, '@orb')}
       {l('M-55 0Q-35 4 -24 3', '#9f3c0d', 1.3)}
@@ -637,7 +639,7 @@ function Weltron() {
 function Astro() {
   const vessel = 'M-9 -111H9L21 -56Q23 -47 13 -31H-13Q-23 -47 -21 -56Z'
   return (
-    <g transform="translate(295 295) scale(1 .92)" className="ph-astro">
+    <g transform="translate(295 293) scale(1 .92)" className="ph-astro">
       <defs>
         <clipPath id="ph-vessel">
           <path d={vessel} />
@@ -683,8 +685,8 @@ function Astro() {
 }
 function Saturn() {
   return (
-    <g transform="translate(351 301) scale(.91 .84)">
-      {e(0, 0, 24, 4, shade)}
+    <g transform="translate(351 295) scale(.91 .8)">
+      {e(1, 1, 25, 4, '#4a230f8c')}
       {r(-20, -7, 40, 8, ink, 1)}
       {r(-12, -10, 24, 4, '#655b52')}
       {[-8, 0, 8].map((x) => (
@@ -739,10 +741,10 @@ const Alcove = memo(function Alcove() {
         </g>
       ))}
       <g transform="translate(0 10)">
-        {p('M0 286L383 316V348L0 310Z', '#62341955')}
-        {p('M0 272L377 301L406 310L0 281Z', '#e5a365')}
-        {p('M0 281L406 310V322L0 296Z', '@wood')}
-        {l('M0 294L406 321', '#522612', 3)}
+        {p('M0 293L383 307V337L0 321Z', '#62341955')}
+        {p('M0 271L381 285L406 307L0 292Z', '#e5a365')}
+        {p('M0 292L406 307V321L0 307Z', '@wood')}
+        {l('M0 306L406 320', '#522612', 3)}
         <g transform="translate(161 335) skewY(3)">
           {r(-9, 3, 150, 150, shade)}
           {r(-5, 0, 145, 148, '#542f20')}
@@ -769,7 +771,10 @@ const Alcove = memo(function Alcove() {
           {r(46, -6, 55, 3, ivory)}
           <g className="ph-night">{p('M45 -3H104L137 65H6Z', '@spot')}</g>
         </g>
-        <Pothos />
+        {l('M0 292L405 307', '#ffd598', 1.5)}
+        <g transform="translate(0 11)">
+          <Pothos />
+        </g>
         <Weltron />
         <Astro />
         <Saturn />
@@ -869,6 +874,18 @@ function Arco() {
     </>
   )
 }
+function RemoteSignal({ idle = false }) {
+  return (
+    <g className={idle ? 'ph-hint' : 'ph-wave'}>
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={u(991, 754 - i * 5, 1 + i * 0.48)}>
+          {l('M-8 0Q0 -7 8 0', '#9e4209', 3.6)}
+          {l('M-8 0Q0 -7 8 0', '#fff6b6', 1.5)}
+        </g>
+      ))}
+    </g>
+  )
+}
 function CoffeeTable({ next, signal }) {
   return (
     <>
@@ -897,27 +914,23 @@ function CoffeeTable({ next, signal }) {
           {series(8, (i) => (
             <g key={i}>{r(6 + (i % 2) * 14, 6 + Math.floor(i / 2) * 13, 11, 9, ink, 4)}</g>
           ))}
-          {e(17, 61, 10, 7, orange)}
+          {e(17, 61, 14, 10, '#703516')}
+          {e(17, 61, 12, 8, '#ee6006')}
         </g>
         <g pointerEvents="none">
           <g className="ph-pilot">
-            {e(943, 785, 23, 11, '@light')}
-            {e(943, 785, 7, 2.6, '#ffeb8a')}
+            {e(943, 785, 33, 18, '@light')}
+            {e(943, 785, 14, 6, '#ffae09', '#ff8919', 2)}
+            {e(943, 785, 10, 4, '#fffbd1')}
           </g>
+          {signal === 0 && <RemoteSignal idle />}
           {signal > 0 && (
             <g key={signal}>
               <g className="ph-flash">
                 {e(943, 785, 37, 20, '@light')}
                 {e(943, 785, 9, 3, 'white')}
               </g>
-              <g className="ph-wave">
-                {[0, 1, 2].map((i) => (
-                  <g key={i} transform={u(991, 754 - i * 6, 1 + i * 0.48)}>
-                    {l('M-8 0Q0 -7 8 0', '#ac4e0d', 3)}
-                    {l('M-8 0Q0 -7 8 0', '#fff6b6', 1.5)}
-                  </g>
-                ))}
-              </g>
+              <RemoteSignal />
             </g>
           )}
         </g>
