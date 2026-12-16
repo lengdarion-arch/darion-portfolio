@@ -1,3 +1,4 @@
+import {VinylTarget,useMusic} from '../components/Vinyl';
 import React, { memo, useState, useEffect, useRef } from 'react'
 import { forDepartment } from '../data/projects'
 import './penthouse.css'
@@ -829,7 +830,7 @@ function Stereo({ playing, toggle }) {
           </g>
         ))}
       </g>
-      <Control label={playing ? 'Stop turntable' : 'Spin vinyl'} action={toggle} pressed={playing}>
+      <VinylTarget>
         {p('M59 516L97 492H234L267 517L267 551L109 558L59 550Z', ink)}
         {p('M59 516L97 492H234L267 517L110 524Z', '@white')}
         {p('M57 512L59 483L103 424L237 429L248 443L199 504L190 517Z', '#e4f9ff32', ivory, 2)}
@@ -864,7 +865,7 @@ function Stereo({ playing, toggle }) {
         {e(224, 536, 3, 3, playing ? orange : '#78422c')}
         {r(78, 500, 8, 10, ink)}
         {e(240, 511, 6, 3, ink)}
-      </Control>
+      </VinylTarget>
     </>
   )
 }
@@ -1194,10 +1195,11 @@ const Furniture = memo(() => (
   </g>
 ))
 // App unmounts the room for Spotlight and ProjectPage. Keep the controls for this visit.
-let saved = { night: false, channel: -1, playing: true }
+let saved = { night: false, channel: -1, playing: false }
 export default function UX({ onProject }) {
   const [state, set] = useState(saved)
-  const { night, channel, playing } = state
+  const { night, channel } = state
+  const playing = useMusic()?.playing ?? false
   function update(change) {
     saved = { ...state, ...change }
     set(saved)
