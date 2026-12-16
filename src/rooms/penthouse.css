@@ -2,6 +2,7 @@
   animation: ph-travel 96s linear infinite;
 }
 .ph-room {
+  --balcony: #699ab077;
   --zenith: #5196c4;
   --haze: #e4f3f8;
   --far: #e5f0fa;
@@ -17,19 +18,20 @@
   --table: #fff2dd;
 }
 .ph-room.night {
+  --balcony: #2546784a;
   --zenith: #07132e;
   --haze: #436893;
   --far: #345277;
-  --stone: #3d506c;
+  --stone: #354b69;
   --side: #1c2947;
   --pane: #142541;
   --frame: #17203b;
-  --rim: #9d8c87;
+  --rim: #b08c71;
   --train: #aabacd;
   --coach: #ffe0a4;
   --rear: #463949;
   --near: #aa6550;
-  --table: #f1dbc4;
+  --table: #f9e1c7;
 }
 .ph-room :is(stop, path, rect, ellipse) {
   transition:
@@ -43,13 +45,13 @@
   transition: opacity 0.7s;
 }
 .ph-room .ph-steady {
-  opacity: 0.52;
+  opacity: 0.19;
 }
 .night :is(.ph-night, .ph-steady) {
   opacity: 1;
 }
 .night .ph-furniture {
-  filter: brightness(0.79) saturate(0.95);
+  filter: brightness(0.91) saturate(1.04);
 }
 .ph-furniture {
   transition: filter 0.65s;
@@ -81,9 +83,6 @@
 }
 .night .ph-cloud {
   opacity: 0.14;
-}
-.night .ph-window {
-  animation: ph-lit 18s linear infinite;
 }
 .ph-beacon {
   animation: ph-lit 3s ease infinite;
@@ -204,5 +203,150 @@
   }
   .scene-panel:has(.ph-room) .office-skip-label {
     display: none !important;
+  }
+}
+.ph-room {
+  --return: #b68a64;
+  --plaster: #f6d7b3;
+  --trim: #e3bb94;
+}
+.ph-room.night {
+  --return: #79472d;
+  --plaster: #d59962;
+  --trim: #986645;
+}
+.ph-spot,
+.ph-aura {
+  opacity: 0.46;
+  transition: opacity 0.7s;
+}
+.night .ph-spot,
+.night .ph-aura {
+  opacity: 0.95;
+}
+.ph-astro {
+  color: #ffab17;
+  animation: ph-lava 76s linear infinite;
+}
+.ph-wax {
+  animation: ph-drift ease-in-out infinite;
+}
+@keyframes ph-lava {
+  0%,
+  100% {
+    color: #ffb60e;
+  }
+  14% {
+    color: #ff6b00;
+  }
+  30% {
+    color: #ff3537;
+  }
+  47% {
+    color: #ff32a4;
+  }
+  65% {
+    color: #ab59ff;
+  }
+  80% {
+    color: #377cff;
+  }
+  91% {
+    color: #f05b86;
+  }
+}
+@keyframes ph-drift {
+  0%,
+  100% {
+    transform: translateY(8px) scale(1.4, 0.57);
+  }
+  16% {
+    transform: translate(2px, -4px) scale(0.88, 1.44);
+  }
+  39% {
+    transform: translate(-3px, -40px) scale(0.77, 1.13);
+  }
+  54% {
+    transform: translate(0, -59px) scale(1.13, 0.59);
+  }
+  72% {
+    transform: translate(3px, -43px) scale(0.7, 1.24);
+  }
+  90% {
+    transform: translate(-1px, -11px) scale(0.96, 1.26);
+  }
+}
+.ph-card {
+  animation: ph-flip 0.45s ease-in-out;
+}
+@keyframes ph-flip {
+  45% {
+    transform: scaleY(0.04);
+    opacity: 0.54;
+  }
+  75% {
+    transform: scaleY(1.05);
+  }
+}
+.ph-pilot {
+  animation: ph-pilot 3s ease-in-out infinite;
+}
+@keyframes ph-pilot {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.ph-wave,
+.ph-flash {
+  opacity: 0;
+  animation: ph-flash 0.6s ease-out;
+}
+.ph-wave {
+  animation-name: ph-wave;
+}
+@keyframes ph-flash {
+  10%,
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes ph-wave {
+  0% {
+    transform: translateY(5px);
+  }
+  20%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-5px);
+  }
+}
+.night :is(.ph-bank, .ph-window) {
+  animation-name: ph-occupied;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes ph-occupied {
+  0%,
+  31%,
+  100% {
+    opacity: 0;
+  }
+  35%,
+  96% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-wax {
+    transform: translateY(-27px);
+  }
+  .night .ph-window {
+    opacity: 1;
   }
 }

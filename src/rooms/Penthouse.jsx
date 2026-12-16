@@ -83,16 +83,71 @@ function Materials() {
       <pattern id="ph-mesh" width="5" height="5" patternUnits="userSpaceOnUse">
         {e(2, 2, 1.7, 1.7, ink)}
       </pattern>
-      <pattern id="ph-city" width="14" height="21" patternUnits="userSpaceOnUse">
-        {r(2, 3, 9, 12, 'var(--pane)')}
-        {r(2, 3, 9, 2, '#21374c50')}
-      </pattern>
-      <pattern id="ph-band" width="16" height="22" patternUnits="userSpaceOnUse">
-        {r(0, 2, 16, 13, 'var(--pane)')}
-        {r(0, 2, 16, 3, '#1b33455c')}
-        {r(7, 2, 1, 13, '#ffecd677')}
-      </pattern>
     </defs>
+  )
+}
+// Stable occupancy per tower, with shared switches for suites and whole floors.
+function Windows({ i, w, h }) {
+  const random = (n) => {
+    const v = Math.sin((i + 1) * 89.31 + n * 43.73) * 13247
+    return v - Math.floor(v)
+  }
+  const cols = Math.floor((w - 6) / 11),
+    pitch = (w - 8) / cols,
+    dy = i % 2 ? 20 : 22
+  const lights = ['#ffdfa0', '#ffce75', '#fff0bf', '#ffe7ae', '#d6edff']
+  return (
+    <g>
+      {series(Math.floor((h - 6) / dy), (j) => {
+        const y = 8 + j * dy,
+          floor = random(930 + j),
+          dark = floor < 0.1,
+          bank = floor > 0.945
+        const frequency = bank ? 36 : 18
+        const timing = {
+          animationDuration: frequency + random(j + 500) * 9 + 's',
+          animationDelay: -random(j + 1000) * frequency + 's',
+        }
+        return (
+          <g key={j}>
+            {r(w + 4, y + 4, 11, 10, '#122d483d')}
+            {r(4, y, w - 8, dy - 7, 'var(--pane)')}
+            {l('M4 ' + y + 'h' + (w - 8), '#0e233655', 2)}
+            <g className={bank ? 'ph-bank' : ''} style={timing}>
+              {series(cols, (k) => {
+                const n = j * 19 + k + 123,
+                  pair = floor > 0.8 && k < 2
+                const active = !dark && (bank || pair || random(n) < 0.47 + (i % 4) * 0.035)
+                const changing = !bank && (pair || random(n + 400) < 0.21)
+                return (
+                  <g key={k}>
+                    {active && (
+                      <rect
+                        className={changing ? 'ph-window' : 'ph-steady'}
+                        x={5 + k * pitch}
+                        y={y + 1}
+                        width={pitch - 2}
+                        height={dy - 9}
+                        fill={lights[Math.floor(random(n + 900) * 4.25)]}
+                        style={
+                          pair
+                            ? timing
+                            : {
+                                animationDuration: 19 + random(n + 701) * 14 + 's',
+                                animationDelay: -random(n + 300) * 25 + 's',
+                              }
+                        }
+                      />
+                    )}
+                    {r(4 + k * pitch, y, i % 2 ? 2 : 1, dy - 6, 'var(--stone)')}
+                  </g>
+                )
+              })}
+            </g>
+          </g>
+        )
+      })}
+    </g>
   )
 }
 function Tower({ x, y, w, i }) {
@@ -117,31 +172,21 @@ function Tower({ x, y, w, i }) {
           {r(w * 0.15, -25, w * 0.7, 26, 'var(--stone)')}
           {r(w * 0.32, -42, w * 0.36, 19, 'var(--side)')}
           {l('M' + w / 2 + ' -42v-43', 'var(--stone)', 3)}
-          <circle className="ph-beacon" cx={w / 2} cy="-85" r="2" fill="#ff6443" />
+          <circle
+            className="ph-beacon"
+            style={{ animationDelay: -i * 0.7 + 's', animationDuration: 2 + i * 0.12 + 's' }}
+            cx={w / 2}
+            cy="-85"
+            r="2"
+            fill="#ff6443"
+          />
         </>
       )}
       {i % 3 === 0 && r(7, -10, w * 0.48, 11, 'var(--side)')}
       {r(0, 0, w, h, 'var(--stone)', i % 5 === 2 ? 12 : 0)}
       {p('M' + w + ' 0l18 9v' + h + 'h-18Z', 'var(--side)')}
-      {r(4, 9, w - 8, h - 13, i % 2 ? '@city' : '@band')}
-      {series(Math.floor(h / 22) - 1, (j) => (
-        <g key={j}>
-          {r(w + 4, 13 + j * 22, 11, 10, '#122d483d')}
-          {(j * 7 + i) % 5 < 3 && (
-            <rect
-              x={5 + ((i * 5 + j * 3) % Math.floor((w - 13) / 14)) * 14}
-              y={i % 2 ? j * 21 + 24 : j * 22 + 24}
-              width="9"
-              height="12"
-              fill="#ffe6a0"
-              className={(i + j) % 3 ? 'ph-window' : 'ph-steady'}
-              style={{ animationDuration: 13 + ((i * j) % 23) + 's', animationDelay: -j * 3 - i + 's' }}
-            />
-          )}
-        </g>
-      ))}
-      {i % 4 === 2 &&
-        series(6, (j) => <g key={j}>{r(4 + (j * (w - 9)) / 5, 8, 3, h - 9, 'var(--stone)')}</g>)}
+      <Windows i={i} w={w} h={h} />
+      {i % 4 === 2 && series(2, (j) => <g key={j}>{r(2 + j * (w - 7), 8, 3, h - 9, 'var(--stone)')}</g>)}
       {i % 3 === 1 && series(3, (j) => <g key={j}>{r(12 + (j * (w - 22)) / 2, 0, 4, h, 'var(--stone)')}</g>)}
     </g>
   )
@@ -272,16 +317,16 @@ const Panorama = memo(function Panorama() {
         {p('M-4 0H4L14 300H-14Z', 'var(--stone)')}
         {l('M0 0V-85', 'var(--stone)', 3)}
         {p('M-43 2L0 -9L43 2L21 16H-22Z', 'var(--stone)')}
-        {p('M-37 2H37L26 9H-26Z', 'var(--pane)')}
+        {p('M-37 2H37L26 9H-26Z', 'var(--coach)')}
       </g>
-      {p('M0 502Q814 462 1672 502V650H0Z', 'var(--side)')}
+      <g opacity=".44">{p('M0 502Q814 462 1672 502V650H0Z', 'var(--side)')}</g>
       {l('M0 503Q814 463 1672 503M0 540Q814 500 1672 540', 'var(--stone)', 5)}
       {series(16, (i) => (
         <g key={i}>{r(103 * i + 30, 491 + Math.pow((i - 8) / 2, 2), 6, 142, 'var(--stone)')}</g>
       ))}
       <Transit />
-      {p('M0 447H1672V641Q835 574 0 641Z', '#699ab077')}
-      {l('M0 457H1672M0 527H1672', '#ffffff88', 4)}
+      {p('M0 447H1672V641Q835 574 0 641Z', 'var(--balcony)')}
+      {l('M0 457H1672M0 527H1672', '#ffffff59', 3)}
       {series(8, (i) => (
         <g key={i}>
           {r(
@@ -510,49 +555,231 @@ function Control({ label, action, children, pressed }) {
     </g>
   )
 }
-function Stereo({ playing, toggle }) {
+function Pothos() {
+  const leaf = (x, y, a, k, s) => (
+    <g transform={'translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + s + ')'}>
+      {p('M0 0C-14 -8 -24 13 0 37C5 27 28 -8 0 0', ['#506024', '#889326', '#405120', '#a6a531'][k % 4])}
+      {p('M0 0Q-5 9 0 37C9 21 26 -9 0 0', '#233f1675')}
+      {l('M0 0Q-3 12 0 32M-1 13L-9 7M-1 19L8 10', '#e9d25f99', 0.9)}
+    </g>
+  )
   return (
-    <>
-      {p('M0 257L316 317V330L0 278Z', '@wood')}
-      {series(11, (i) => (
-        <g key={i} transform={u(74 + 21 * i, 272 + i * 4)}>
-          {r(0, -104 + i * 4, 20, 104 - i * 4, [ink, ivory, orange, '#c4470f'][i % 4], 2)}
-          {r(3, -93 + i * 4, 2, 41, '#ffffff77')}
-          {e(10, -15, 3, 4, ink)}
-        </g>
-      ))}
-      {series(3, (i) => (
-        <g key={i} transform={u(15 + i * 19, 252, 1 - i * 0.11)}>
-          {l('M0 0Q6 35 -4 70T1 131', '#576518', 2)}
-          {series(6, (j) => (
-            <g key={j} transform={u(Math.cos(j) * 5, 19 + j * 18, j % 2 ? 1 : -1, 1)}>
-              {p('M0 0Q22 -10 17 23Q0 17 0 0', j % 3 ? '#65771c' : '#9d9b26')}
+    <g>
+      {e(99, 275, 54, 7, shade)}
+      {p('M46 217C37 246 55 274 71 274H111Q142 265 134 217Z', '@white')}
+      {e(90, 217, 44, 7, '#46331c', ivory, 3)}
+      {series(17, (i) => {
+        const x = 42 + ((i * 37) % 91),
+          y = 148 + ((i * 23) % 56)
+        return (
+          <g key={i}>
+            {l('M88 218Q' + (x + 15) + ' ' + (y - 24) + ' ' + x + ' ' + y, '#525921', 2)}
+            {leaf(x, y, Math.sin(i * 5) * 76, i, 0.88 + (i % 3) * 0.15)}
+          </g>
+        )
+      })}
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={u(36 + i * 19, 220, 1, 1 - i * 0.29)}>
+          {l('M26 0C-19 28 26 71 0 131S-9 198 -16 245', '#4e591d', 2)}
+          {series(10, (j) => (
+            <g key={j}>
+              {leaf(
+                j < 5 ? 6 + Math.sin(j) * 5 : -8 - (j - 5) * 2,
+                14 + j * 24,
+                j % 2 ? 42 : -34,
+                j + i,
+                1.03 - j * 0.065,
+              )}
             </g>
           ))}
         </g>
       ))}
-      <Plant x={49} y={261} s={0.66} />
-      <g transform="translate(151 331) skewY(5)">
-        {r(-7, 1, 120, 155, ink)}
-        {r(0, 0, 117, 155, ivory)}
-        {r(9, 10, 99, 134, '#ad360f')}
-        {[0, 1, 2].map((i) => (
-          <g key={i}>
-            {l(
-              'M' +
-                (21 + i * 27) +
-                ' 144V98Q' +
-                (21 + i * 27) +
-                ' ' +
-                (24 + i * 27) +
-                ' 108 ' +
-                (24 + i * 27),
-              i % 2 ? '#d7500d' : orange,
-              24,
-            )}
+    </g>
+  )
+}
+function Weltron() {
+  return (
+    <g transform="translate(202 230)">
+      {e(3, 58, 48, 6, shade)}
+      {p('M-23 39L-35 57Q0 63 35 57L24 39Z', '@chrome')}
+      {e(0, 0, 55, 55, '@orb')}
+      {l('M-55 0Q-35 4 -24 3', '#9f3c0d', 1.3)}
+      {l('M-41 -29Q-22 -57 11 -51', '#ffd992', 3)}
+      {e(-36, 4, 11, 24, '@mesh')}
+      <g transform="translate(11 0) scale(.92 1)">
+        {e(0, 0, 47, 47, '@chrome')}
+        {e(0, 0, 44, 44, '@black', '#fff2d3', 1)}
+        {e(0, 0, 40, 40, 'none', '#73695d')}
+        {r(-32, -14, 64, 15, '#121010', 2)}
+        {[0, 1].map((j) => (
+          <g key={j} transform={u(-29, -12 + j * 7)}>
+            {series(30, (i) => (
+              <g key={i}>{r(i * 2, 0, 0.8, i % 5 ? 2 : 4, '#dfcb9c')}</g>
+            ))}
           </g>
         ))}
+        {r(9, -13, 1.5, 14, orange)}
+        <text y="-20" fill="#efd397" fontSize="6" textAnchor="middle" letterSpacing="1">
+          WELTRON
+        </text>
+        {series(5, (i) => (
+          <g key={i} transform={u(-26 + i * 13, 15)}>
+            {r(-2, -10, 4, 3, ivory, 1)}
+            {e(0, 0, 5, 5, '@chrome')}
+            {l('M0 0l-2 -3', ivory)}
+          </g>
+        ))}
+        {r(-16, 26, 32, 4, '#070708', 1)}
       </g>
+    </g>
+  )
+}
+function Astro() {
+  const vessel = 'M-9 -111H9L21 -56Q23 -47 13 -31H-13Q-23 -47 -21 -56Z'
+  return (
+    <g transform="translate(295 295) scale(1 .92)" className="ph-astro">
+      <defs>
+        <clipPath id="ph-vessel">
+          <path d={vessel} />
+        </clipPath>
+        <radialGradient id="ph-aura">
+          <stop stopColor="currentColor" />
+          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g className="ph-aura">
+        {e(0, -59, 57, 77, '@aura')}
+        {e(0, 0, 45, 6, '@aura')}
+      </g>
+      {e(2, 0, 26, 4, shade)}
+      {p('M-20 0L-11 -23L-15 -35H15L11 -23L20 0Q1 4 -20 0M-10 -109L-7 -130H7L10 -109Z', '@chrome')}
+      {p(vessel, '#231039')}
+      <g clipPath="url(#ph-vessel)">
+        {r(-23, -111, 46, 81, 'currentColor')}
+        <g fill="#240522" opacity=".52">
+          {p(vessel, '#28072a')}
+        </g>
+        <g fill="currentColor">
+          {[-1, 1, 0].map((k, i) => (
+            <g key={k} transform={u(k * 8, -42 - i * 3)}>
+              <g
+                className="ph-wax"
+                style={{ animationDuration: [14, 21, 26][i] + 's', animationDelay: [-5, -13, -2][i] + 's' }}
+              >
+                <path d="M0 -11C12 -10 6 -3 9 4C11 14 -9 15 -9 5S-8 -11 0 -11" />
+                {e(-3, -5, 3, 4, '#fff3c850')}
+              </g>
+            </g>
+          ))}
+          <path d="M-26 -39Q-12 -49 0 -42T26 -40V-27H-26ZM-17 -120V-104Q0 -95 17 -104V-120Z" />
+        </g>
+        {e(0, -33, 23, 24, '@light')}
+        {l('M-7 -106L-17 -55Q-18 -47 -13 -41M8 -102L15 -68', '#ffffff99', 2)}
+      </g>
+      {e(0, -31, 12, 2, '#fff0a0')}
+      {l('M-13 -32H13M-18 -1H18', ivory, 1.3)}
+    </g>
+  )
+}
+function Saturn() {
+  return (
+    <g transform="translate(351 301) scale(.91 .84)">
+      {e(0, 0, 24, 4, shade)}
+      {r(-20, -7, 40, 8, ink, 1)}
+      {r(-12, -10, 24, 4, '#655b52')}
+      {[-8, 0, 8].map((x) => (
+        <g key={x}>{p('M' + (x - 2) + ' -18l-2 8h8l-2 -8Z', '@chrome')}</g>
+      ))}
+      {p('M-11 -16V-99L-7 -113V-135L-4 -140V-145L0 -152L4 -145V-140L7 -135V-113L11 -99V-16Z', '@white')}
+      {l('M0 -151V-172M-4 -145L0 -164L4 -145M-4 -146L2 -154L-2 -159', ink, 1)}
+      {r(-1.5, -168, 3, 12, '#967352')}
+      {[-99, -58, -37, -19].map((y) => (
+        <g key={y}>{r(-11, y, 22, 2, ink)}</g>
+      ))}
+      {[-10, 1].map((x) => (
+        <g key={x}>
+          {r(x, -77, 6, 19, ink)}
+          {r(x, -34, 5, 16, ink)}
+          {r(x * 0.65, -131, 4, 10, ink)}
+        </g>
+      ))}
+      {p('M-7 -114H7L9 -108H-9ZM-11 -33L-17 -14H-11ZM11 -33L17 -14H11Z', ink)}
+      {r(-5, -90, 10, 6, '#bc3420')}
+      {r(-5, -90, 4, 3, '#203153')}
+      <text x="0" y="-50" textAnchor="middle" fontSize="5.5" fontWeight="bold" fill="#a53223">
+        USA
+      </text>
+    </g>
+  )
+}
+const Alcove = memo(function Alcove() {
+  return (
+    <g pointerEvents="none">
+      <defs>
+        <linearGradient id="ph-plaster">
+          <stop stopColor="var(--return)" />
+          <stop offset=".46" stopColor="var(--plaster)" />
+          <stop offset="1" stopColor="var(--trim)" />
+        </linearGradient>
+        <radialGradient id="ph-spot" cx=".5" cy="0" r="1">
+          <stop stopColor="#fffbd6" />
+          <stop offset=".43" stopColor="#ffd485" stopOpacity=".46" />
+          <stop offset="1" stopColor="#ffcc71" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {p('M0 56Q154 111 385 156V635H0Z', '@plaster')}
+      {p('M0 55Q163 114 385 156L359 164Q161 149 0 91Z', 'var(--trim)')}
+      {p('M0 90L18 99V630H0Z', '#6f432b55')}
+      {l('M18 99V630M383 156V614', '#fff1cd99', 2)}
+      {[116, 244].map((x, i) => (
+        <g key={x} transform={u(x, 111 + i * 26)}>
+          <g className="ph-spot">{p('M-8 5Q-68 6 -104 162H104Q68 6 8 5Z', '@spot')}</g>
+          {e(0, 0, 19, 5, '#8e6546')}
+          {e(0, 1, 15, 3.5, '#fffeed')}
+        </g>
+      ))}
+      <g transform="translate(0 10)">
+        {p('M0 286L383 316V348L0 310Z', '#62341955')}
+        {p('M0 272L377 301L406 310L0 281Z', '#e5a365')}
+        {p('M0 281L406 310V322L0 296Z', '@wood')}
+        {l('M0 294L406 321', '#522612', 3)}
+        <g transform="translate(161 335) skewY(3)">
+          {r(-9, 3, 150, 150, shade)}
+          {r(-5, 0, 145, 148, '#542f20')}
+          {r(0, 0, 142, 147, '@white')}
+          {r(9, 9, 124, 128, '#af350b')}
+          {[0, 1, 2].map((i) => (
+            <g key={i}>
+              {l(
+                'M' +
+                  (21 + i * 25) +
+                  ' 137V121A' +
+                  (100 - i * 25) +
+                  ' ' +
+                  (100 - i * 25) +
+                  ' 0 0 1 121 ' +
+                  (21 + i * 25) +
+                  'H133',
+                i === 1 ? '#d4480d' : orange,
+                24,
+              )}
+            </g>
+          ))}
+          {r(43, -9, 61, 5, '@chrome', 2)}
+          {r(46, -6, 55, 3, ivory)}
+          <g className="ph-night">{p('M45 -3H104L137 65H6Z', '@spot')}</g>
+        </g>
+        <Pothos />
+        <Weltron />
+        <Astro />
+        <Saturn />
+      </g>
+    </g>
+  )
+})
+function Stereo({ playing, toggle }) {
+  return (
+    <>
       {p('M12 558L396 536L456 548V703H12Z', '@wood')}
       {p('M12 558L396 536L456 548L84 564Z', '#f6b169')}
       {r(82, 556, 373, 144, '#6e361c', 4)}
@@ -622,10 +849,10 @@ function Stereo({ playing, toggle }) {
   )
 }
 function Arco() {
-  const arc = 'M47 653C40 478 79 146 288 146Q391 146 426 247'
+  const arc = 'M313 653C316 183 395 108 426 247'
   return (
     <>
-      {r(9, 625, 77, 83, '@white', 5)}
+      {r(276, 625, 77, 83, '@white', 5)}
       {l(arc, '#392e2c', 11)}
       {l(arc, '#bbb2a9', 7)}
       {l(arc, '#fff', 2)}
@@ -642,7 +869,7 @@ function Arco() {
     </>
   )
 }
-function CoffeeTable({ next }) {
+function CoffeeTable({ next, signal }) {
   return (
     <>
       <g className="ph-night">{e(965, 870, 403, 125, '@light')}</g>
@@ -662,24 +889,7 @@ function CoffeeTable({ next }) {
           </g>
         ))}
       </g>
-      {e(1117, 784, 74, 14, shade)}
-      {r(1049, 759, 125, 21, '@gold', 5)}
-      {e(1111, 780, 62, 14, '@gold', '#7c3407', 2)}
-      {e(1111, 760, 62, 14, '#ffa50099', '#793303', 2)}
-      {e(1111, 764, 46, 9, '#a8360566', '#fff4ad', 3)}
-      {series(6, (i) => (
-        <g key={i}>
-          {r(
-            1107 + 56 * Math.cos((i * Math.PI) / 3),
-            757 + 13 * Math.sin((i * Math.PI) / 3),
-            9,
-            10,
-            '@gold',
-            2,
-          )}
-        </g>
-      ))}
-      <Control label="Remote · next UX channel" action={next}>
+      <Control label="Change channel" action={next}>
         {p('M910 799L978 762L1022 777L960 813Z', shade)}
         {p('M915 786L1010 765V779L952 809L915 803Z', ink)}
         <g transform="matrix(1 .16 -.79 .41 974 757)">
@@ -688,6 +898,28 @@ function CoffeeTable({ next }) {
             <g key={i}>{r(6 + (i % 2) * 14, 6 + Math.floor(i / 2) * 13, 11, 9, ink, 4)}</g>
           ))}
           {e(17, 61, 10, 7, orange)}
+        </g>
+        <g pointerEvents="none">
+          <g className="ph-pilot">
+            {e(943, 785, 23, 11, '@light')}
+            {e(943, 785, 7, 2.6, '#ffeb8a')}
+          </g>
+          {signal > 0 && (
+            <g key={signal}>
+              <g className="ph-flash">
+                {e(943, 785, 37, 20, '@light')}
+                {e(943, 785, 9, 3, 'white')}
+              </g>
+              <g className="ph-wave">
+                {[0, 1, 2].map((i) => (
+                  <g key={i} transform={u(991, 754 - i * 6, 1 + i * 0.48)}>
+                    {l('M-8 0Q0 -7 8 0', '#ac4e0d', 3)}
+                    {l('M-8 0Q0 -7 8 0', '#fff6b6', 1.5)}
+                  </g>
+                ))}
+              </g>
+            </g>
+          )}
         </g>
         {r(893, 739, 140, 94, 'transparent')}
       </Control>
@@ -788,7 +1020,7 @@ function Broadcast({ project }) {
     </g>
   )
 }
-function TV({ project, next, open }) {
+function TV({ project, next, open, signal }) {
   return (
     <>
       {e(1048, 724, 153, 18, shade)}
@@ -844,6 +1076,9 @@ function TV({ project, next, open }) {
       )}
       {p(glass, '@glass', '#06090a', 14)}
       {p(glass, 'none', '#464445', 5)}
+      <g pointerEvents="none" className="ph-night">
+        <g opacity=".24">{e(1023, 509, 168, 128, '@light')}</g>
+      </g>
       <Control label={project ? 'Open ' + project.name : 'Tune in to UX projects'} action={open}>
         <Broadcast key={project?.id || 'idle'} project={project} />
         {p(glass, 'transparent', '#07121655', 7)}
@@ -859,6 +1094,7 @@ function TV({ project, next, open }) {
       >
         JVC
       </text>
+      <ChannelLight signal={signal} />
       <Control label="Tuning dial · next UX channel" action={next}>
         {e(1031, 342, 38, 15, shade)}
         {r(998, 321, 66, 29, '@chrome', 9)}
@@ -878,23 +1114,46 @@ function TV({ project, next, open }) {
 function Clock({ night, toggle }) {
   return (
     <Control label={night ? 'Switch to day' : 'Switch to night'} action={toggle} pressed={night}>
-      <g transform="translate(674 199)">
-        {e(0, 2, 42, 42, ink)}
-        {e(0, 0, 42, 42, '@chrome')}
-        {e(0, 0, 37, 37, night ? '#152942' : ivory)}
-        {series(12, (i) => (
-          <g key={i} transform={'rotate(' + 30 * i + ')'}>
-            {r(-1, -34, 2, 6, night ? ivory : ink)}
-          </g>
-        ))}
-        {l(night ? 'M-18 10L0 0V-23' : 'M-18 -11L0 0L19 -16', night ? ivory : ink, 4)}
-        {e(0, 0, 4, 4, orange)}
-        {e(0, 0, 64, 64, 'transparent')}
-        <text y="22" fontSize="11" fontWeight="bold" textAnchor="middle" fill={night ? ivory : ink}>
-          {night ? 'PM' : 'AM'}
-        </text>
+      <g transform="translate(1042 738) skewY(2)">
+        {e(79, 62, 86, 10, shade)}
+        {r(14, 53, 116, 11, ink, 5)}
+        {r(8, -6, 151, 67, '@edge', 18)}
+        {p('M7 4Q10 -7 33 -7H140Q159 -7 159 11L143 18Z', '@sun')}
+        {r(0, 0, 146, 61, '@sun', 16)}
+        {l('M4 33V16Q4 3 18 3H126', '#ffd48b', 2)}
+        {r(7, 7, 132, 47, '@chrome', 11)}
+        {r(10, 9, 126, 43, '#100f0e', 9)}
+        <g key={String(night)} fill="#fff3d9" fontFamily="Arial" textAnchor="middle">
+          {['10', '08', night ? 'PM' : 'AM'].map((v, i) => (
+            <g key={i} transform={u(37 + i * 41, 31)}>
+              <g className="ph-card" style={{ animationDelay: i * 0.055 + 's' }}>
+                {r(-19, -18, i === 2 ? 33 : 38, 35, '@black', 4)}
+                <text y={i === 2 ? 4 : 9} x={i === 2 ? -3 : 0} fontSize={i === 2 ? 15 : 27}>
+                  {v}
+                </text>
+                {i < 2 && r(-19, -1, 38, 1.4, '#05040388')}
+              </g>
+            </g>
+          ))}
+        </g>
+        {r(-6, -12, 173, 100, 'transparent')}
       </g>
     </Control>
+  )
+}
+function ChannelLight({ signal }) {
+  return (
+    <g pointerEvents="none">
+      {r(1003, 646, 43, 9, '#8c330a', 5)}
+      {e(1024, 650, 37, 12, '@light')}
+      {r(1008, 648, 33, 5, '#ffdc6c', 3)}
+      {signal > 0 && (
+        <g key={signal} className="ph-flash">
+          {e(1024, 650, 57, 21, '@light')}
+          {r(1008, 648, 33, 5, 'white', 3)}
+        </g>
+      )}
+    </g>
   )
 }
 const Furniture = memo(() => (
@@ -914,22 +1173,30 @@ export default function UX({ onProject }) {
     saved = { ...state, ...change }
     set(saved)
   }
-  const next = () => update({ channel: (channel + 1) % projects.length })
+  const [signal, send] = useState(0)
+  const next = () => {
+    send((n) => n + 1)
+    update({ channel: (channel + 1) % projects.length })
+  }
   const project = projects[channel]
   return (
     <g className={'ph-room' + (night ? ' night' : '')} transform="scale(.598086) translate(0 41)">
       <Materials />
       <Panorama />
+      <g transform="translate(94 0)">
+        <Arco />
+      </g>
+      <Alcove />
       <Furniture />
       <g className="ph-furniture">
         <Stereo playing={playing} toggle={() => update({ playing: !playing })} />
       </g>
-      <Arco />
+
       <g className="ph-furniture">
         <Sofa />
       </g>
-      <CoffeeTable next={next} />
-      <TV project={project} next={next} open={project ? () => onProject(project.id) : next} />
+      <CoffeeTable signal={signal} next={next} />
+      <TV signal={signal} project={project} next={next} open={project ? () => onProject(project.id) : next} />
       <Clock night={night} toggle={() => update({ night: !night })} />
     </g>
   )
