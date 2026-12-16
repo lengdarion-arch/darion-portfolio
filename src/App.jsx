@@ -53,7 +53,7 @@ function Portfolio(){
    lastRoute.current=key
  },[page,intro,room,focus,project,person,fromMap,quickOrigin,quickFilter,projectOrigin,personOrigin])
  const showMap=()=>setPage('map');
- const selectObject=id=>{if(id==='map'){setPage('map');return}if(id==='music'){music.open();return}if(['about','resume','contact'].includes(id)){openPersonal(id,page);return}setFromMap(false);setFocus({kind:'department',id});setPage('focus')};
+ const selectObject=id=>{if(id==='map'){setPage('map');return}if(id==='music'){return}if(['about','resume','contact'].includes(id)){openPersonal(id,page);return}setFromMap(false);setFocus({kind:'department',id});setPage('focus')};
  const selectProject=id=>{setFocus({kind:'project',id});setPage('focus')};
  const explore=()=>{if(focus?.kind==='department'){setRoom(focus.id);setPage('room')}else if(focus?.kind==='project'){openProject(focus.id,'room',room)}};
  const openProject=(id,from='quick',department=null)=>{if(!byId[id])return;setProject({id,department:department&&byId[id].categories.includes(department)?department:null});setProjectOrigin(from);scrollRef.current=window.scrollY;setPage('project')};
