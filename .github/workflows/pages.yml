@@ -55,6 +55,8 @@ jobs:
           (dest / 'available.json').write_text(json.dumps(available))
           PY
       - run: npm run build -- --base=/darion-portfolio/
+        env:
+          VITE_SPOTIFY_CLIENT_ID: ${{ vars.VITE_SPOTIFY_CLIENT_ID }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
