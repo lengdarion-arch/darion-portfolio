@@ -22,6 +22,7 @@ export function VinylProvider({children}){
  const [available,setAvailable]=useState([]);
  useEffect(()=>{let active=true;fetch(import.meta.env.BASE_URL+'audio/office-radio/available.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('manifest');return r.json()}).then(ids=>{if(active){const valid=ids.filter(i=>Number.isInteger(i)&&i>=0&&i<FREE_TRACKS.length);setAvailable(valid);if(valid.length&&!valid.includes(0))setFreeIndex(valid[0])}}).catch(()=>{if(active)setStatus('Office Radio catalogue could not load. Refresh to retry.')});return()=>{active=false}},[]);
  const pendingPlay=useRef(false),spotify=useRef(null),embedHost=useRef(null),[spotifyReady,setSpotifyReady]=useState(false);
+ const individual=useRef(false);
  const recentTracks=useRef([]),trackId=useRef(''),pendingTrack=useRef('');
  const history=useRef([]),historyIndex=useRef(-1);
  const [selectedTrack,setSelectedTrack]=useState(null);
@@ -52,7 +53,7 @@ export function VinylProvider({children}){
   const track=spotifyTracks.find(item=>item.id===id);
   if(!track)return;
   if(addToHistory){if(historyIndex.current<0&&trackId.current&&trackId.current!==id){history.current=[trackId.current];historyIndex.current=0}history.current=history.current.slice(0,historyIndex.current+1);if(history.current.at(-1)!==id)history.current.push(id);historyIndex.current=history.current.length-1}
-  trackId.current=id;setSelectedTrack(track);if(spotifyConnect.ready){spotifyConnect.start(id).then(()=>{authStarted.current=true;setStatus('')}).catch(e=>setStatus(e.message));return}pendingTrack.current='spotify:track:'+id;pendingPlay.current=true;
+  individual.current=true;trackId.current=id;setSelectedTrack(track);if(spotifyConnect.ready){spotifyConnect.start(id).then(()=>{authStarted.current=true;setStatus('')}).catch(e=>setStatus(e.message));return}pendingTrack.current='spotify:track:'+id;pendingPlay.current=true;
   // The embed has no native skip commands. Switch content and request playback in the same gesture.
   if(spotifyReady&&spotify.current){setPlaying(false);(spotify.current.loadEntity||spotify.current.loadUri).call(spotify.current,pendingTrack.current);pendingTrack.current='';pendingPlay.current=false;spotify.current.play();setStatus('Starting selected track…');}
   else setStatus('Loading Spotify for the selected track…');
@@ -85,9 +86,21 @@ export function VinylProvider({children}){
  const load=e=>{const file=e.target.files?.[0];if(!file)return;stop();if(url.current)URL.revokeObjectURL(url.current);url.current=URL.createObjectURL(file);setSource(url.current);setName(file.name);setStatus('Ready to play')};
  const open=()=>{setPanel(true);setAnchor(null)};
  useEffect(()=>{if(mode!=='curated'||source||!embedHost.current)return;let active=true;const host=embedHost.current;const mount=document.createElement('div');host.appendChild(mount); 
-  const init=api=>{if(!active)return;api.createController(mount,{uri:pendingTrack.current||(trackId.current?'spotify:track:'+trackId.current:playlistUri),width:'100%',height:352},controller=>{if(!active){controller.destroy();return}pendingTrack.current='';
+  const init=api=>{if(!active)return;const initialUri=pendingTrack.current||(individual.current&&trackId.current?'spotify:track:'+trackId.current:playlistUri);
+  api.createController(mount,{uri:initialUri,width:'100%',height:352},controller=>{if(!active){controller.destroy();return}if(pendingTrack.current&&pendingTrack.current===initialUri)pendingTrack.current='';
   spotify.current=controller;controller.addListener('ready',()=>{if(active){setSpotifyReady(true);setStatus('Player ready. Press Play.');if(pendingTrack.current){(controller.loadEntity||controller.loadUri).call(controller,pendingTrack.current);pendingTrack.current='';}if(pendingPlay.current){pendingPlay.current=false;controller.play();setStatus('Starting Spotify… If blocked, press Play again.')}}});
-  controller.addListener('playback_update',e=>{if(active&&!document.documentElement.hasAttribute('data-spotify-full-ready')){if(!e.data)return;const id=(e.data?.playingURI||e.data?.uri||'').replace('spotify:track:','');if(!e.data.isPaused&&PLAYLIST_TRACK_IDS.includes(id)&&id!==trackId.current){trackId.current=id;setSelectedTrack(spotifyTracks.find(t=>t.id===id));history.current=history.current.slice(0,historyIndex.current+1);history.current.push(id);historyIndex.current=history.current.length-1}setPlaying(e.data.isPaused===false&&!e.data.isBuffering);if(e.data.isPaused===false&&!e.data.isBuffering)setStatus('')}});})};
+  controller.addListener('playback_update',e=>{if(active&&!document.documentElement.hasAttribute('data-spotify-full-ready')){if(!e.data)return;const id=(e.data.playingURI||e.data.uri||'').replace('spotify:track:','');
+  // Ignore late updates from the old track during a controller content switch.
+  if(individual.current && id && id!==trackId.current)return;
+  if(!individual.current && e.data.isPaused===false && !e.data.isBuffering){
+    // Playlist embeds may report just the playlist URI. Seed navigation from
+    // the first item without displaying an unconfirmed title.
+    const confirmed=PLAYLIST_TRACK_IDS.includes(id);
+    const cursor=confirmed?id:(trackId.current||PLAYLIST_TRACK_IDS[0]);
+    if(confirmed)setSelectedTrack(spotifyTracks.find(t=>t.id===id));
+    if(cursor && cursor!==trackId.current){trackId.current=cursor;history.current=history.current.slice(0,historyIndex.current+1);history.current.push(cursor);historyIndex.current=history.current.length-1}
+  }
+  setPlaying(e.data.isPaused===false&&!e.data.isBuffering);if(e.data.isPaused===false&&!e.data.isBuffering)setStatus('')}});})};
   if(window.__officeSpotifyAPI)init(window.__officeSpotifyAPI);else{window.onSpotifyIframeApiReady=api=>{window.__officeSpotifyAPI=api;init(api)};if(!document.getElementById('office-spotify-api')){const script=document.createElement('script');script.id='office-spotify-api';script.src='https://open.spotify.com/embed/iframe-api/v1';script.async=true;script.onerror=()=>{script.remove();if(active)setStatus('Spotify could not load. Open the playlist directly below.')};document.body.appendChild(script)}}
   return()=>{active=false;spotify.current?.pause();spotify.current?.destroy();spotify.current=null;host.replaceChildren();setSpotifyReady(false);setPlaying(false)}},[source,mode,embedRevision]);
  return <Music.Provider value={{playing:playing||demoPlaying,show,hideSoon,open}}>{children}<audio ref={audio} src={mode==='free'?undefined:source||undefined} preload="none" onWaiting={()=>setPlaying(false)} onPlaying={()=>{setPlaying(true);setStatus('')}} onPause={()=>setPlaying(false)} onEnded={()=>{setPlaying(false);if(mode==='free')skip(1)}} onError={()=>{if(audio.current?.error){setPlaying(false);setStatus('Could not load this recording. Choose another track.')}}}/>
