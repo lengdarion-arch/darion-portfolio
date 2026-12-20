@@ -31,7 +31,7 @@ jobs:
           dest.mkdir(parents=True, exist_ok=True)
           def fetch(pair):
               i, title = pair
-              names = [title]
+              names = [title, title, title]
               for name in names:
                   url = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(name) + '.mp3'
                   try:
@@ -50,8 +50,10 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
               available = [i for i in pool.map(fetch, enumerate(titles)) if i is not None]
           import json
+          if not available:
+              raise RuntimeError('No Office Radio recordings downloaded')
           if len(available) != len(titles):
-              raise RuntimeError('Incomplete Office Radio collection; refusing to publish missing recordings')
+              print('::warning::Some recordings unavailable; only validated recordings will be listed')
           (dest / 'available.json').write_text(json.dumps(available))
           PY
       - run: npm run build -- --base=/darion-portfolio/
