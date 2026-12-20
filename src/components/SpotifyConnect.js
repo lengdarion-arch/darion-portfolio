@@ -51,6 +51,7 @@ export function useSpotifyConnect(onState,onTrack){
    const verifier=random(),state=random();
    const challenge=encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
    sessionStorage.setItem(PENDING,JSON.stringify({state,verifier,created:Date.now()}));
+   try{const office=history.state?.office;if(office)sessionStorage.setItem('office.spotify.return',JSON.stringify({office,savedAt:Date.now()}));sessionStorage.setItem('office.spotify.openPanel','1')}catch{}
    const search=new URLSearchParams({client_id:CLIENT_ID,response_type:'code',redirect_uri:uri(),scope:SCOPES,code_challenge_method:'S256',code_challenge:challenge,state,show_dialog:'false'});
    window.location.assign('https://accounts.spotify.com/authorize?'+search);
   }catch(e){setError(e.message||'Unable to start Spotify sign-in')}
