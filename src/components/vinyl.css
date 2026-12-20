@@ -38,3 +38,5 @@ html:not([data-vinyl-playing=yes]) :is(.photo-record-spin,.adRecordSpin,.video-r
 .vinyl-panel button.vinyl-spotify-auth-btn:hover{background:#56ed82;outline:2px solid #f1dfbd}
 .vinyl-spotify-connect small[role=status]{color:#f5bc98}
 .vinyl-spotify-note a.vinyl-spotify-link{font-size:11px;font-weight:700;letter-spacing:1px}
+
+.vinyl-panel a.vinyl-spotify-auth-btn{display:block;background:#1ed760;color:#12331c;padding:12px;text-align:center;font-weight:800;font-size:12px;border-radius:5px;text-decoration:none}.vinyl-panel button.vinyl-spotify-refresh{padding:7px;text-decoration:underline;font-size:12px}.vinyl-spotify-connect{flex-shrink:0}
