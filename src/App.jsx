@@ -16,7 +16,8 @@ function Personal({type,onBack,onOpen}){return <div className="personal-page"><b
 export default function App(){return <VinylProvider><Portfolio/></VinylProvider>}
 function Portfolio(){
  const music=useMusic();
- const [page,setPage]=useState('hub'),[intro,setIntro]=useState(true),[introLift,setIntroLift]=useState(false),[directoryDrop,setDirectoryDrop]=useState(false),[room,setRoom]=useState(null),[focus,setFocus]=useState(null),[project,setProject]=useState(null),[projectOrigin,setProjectOrigin]=useState('quick'),[quickOrigin,setQuickOrigin]=useState('hub'),[quickFilter,setQuickFilter]=useState('all'),[person,setPerson]=useState(null),[personOrigin,setPersonOrigin]=useState('hub'),[musicTip,setMusicTip]=useState(false);
+ const [spotifyReturn]=useState(()=>{try{const raw=sessionStorage.getItem('office.spotify.return');sessionStorage.removeItem('office.spotify.return');const v=JSON.parse(raw);return v?.office&&Date.now()-v.savedAt<600000?v.office:null}catch{return null}});
+ const [page,setPage]=useState(spotifyReturn?.page||'hub'),[intro,setIntro]=useState(spotifyReturn?.intro??true),[introLift,setIntroLift]=useState(false),[directoryDrop,setDirectoryDrop]=useState(false),[room,setRoom]=useState(spotifyReturn?.room??null),[focus,setFocus]=useState(spotifyReturn?.focus??null),[project,setProject]=useState(spotifyReturn?.project??null),[projectOrigin,setProjectOrigin]=useState(spotifyReturn?.projectOrigin||'quick'),[quickOrigin,setQuickOrigin]=useState(spotifyReturn?.quickOrigin||'hub'),[quickFilter,setQuickFilter]=useState(spotifyReturn?.quickFilter||'all'),[person,setPerson]=useState(spotifyReturn?.person??null),[personOrigin,setPersonOrigin]=useState(spotifyReturn?.personOrigin||'hub'),[musicTip,setMusicTip]=useState(false);
  const scrollRef=useRef(0);
  const frameRef=useRef(null);
  useEffect(()=>{if(intro||page==='map')return;const el=frameRef.current;el?.focus({preventScroll:true})},[page,intro]);
@@ -24,7 +25,7 @@ function Portfolio(){
  const enter=()=>{if(introLift)return;setIntroLift(true);setPage('hub');setIntro(true);const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;liftTimer.current=window.setTimeout(()=>setIntro(false),reduced?0:850)};
  const indexMemory=useRef(null)
  const quick=(from='hub',filter='all',drop=false)=>{indexMemory.current=null;setDirectoryDrop(drop);setQuickOrigin(from);setQuickFilter(filter);setPage('quick');setIntro(false)};
- const [fromMap,setFromMap]=useState(false);
+ const [fromMap,setFromMap]=useState(Boolean(spotifyReturn?.fromMap));
  // Keep serializable navigation snapshots so browser Forward restores the original context.
  const restoring=useRef(false), lastRoute=useRef(null)
  React.useLayoutEffect(()=>{
