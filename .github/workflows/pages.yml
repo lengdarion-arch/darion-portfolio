@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -22,40 +23,58 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Fetch licensed Office Radio recordings
+      - name: Locate existing Office Radio assets
+        id: radio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts | map(select(.expired == false and (.name | startswith("office-radio-assets-")))) | first | if . then [.name, .workflow_run.id] | @tsv else "" end')
+          if [ -n "$previous" ]; then
+            IFS=$'\t' read -r name run_id <<< "$previous"
+          else
+            name=github-pages-52237157297-1
+            run_id=52237157297
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+      - name: Restore existing portfolio audio from repository artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.radio.outputs.name }}
+          run-id: ${{ steps.radio.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/office-radio-restore
+      - name: Prepare existing audio assets
         run: |
           python - <<'PY'
-          import pathlib, urllib.request, urllib.parse, concurrent.futures
-          titles = ["Apero Hour","Just As Soon","Backbay Lounge","Bossa Antigua","Bass Vibes","George Street Shuffle","Lobby Time","Vibing Over Venus","Shades of Spring","Crinoline Dreams","Sidewalk Shade","Intractable","I Knew a Guy","Jazz Brunch","Groove Grove","Smooth Lovin","Long Stroll","Night on the Docks - Trumpet","Modern Jazz Samba","Space Jazz"]
+          import json, os, pathlib, re, shutil, tarfile
+          src = pathlib.Path(os.environ['RUNNER_TEMP']) / 'office-radio-restore'
           dest = pathlib.Path('public/audio/office-radio')
           dest.mkdir(parents=True, exist_ok=True)
-          def fetch(pair):
-              i, title = pair
-              names = [title, title, title]
-              for name in names:
-                  url = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(name) + '.mp3'
-                  try:
-                      req = urllib.request.Request(url, headers={'User-Agent':'OfficeRadio/1.0'})
-                      with urllib.request.urlopen(req, timeout=60) as response:
-                          data = response.read()
-                      if len(data) < 100000 or not (data.startswith(b'ID3') or data[0] == 255):
-                          continue
-                      (dest / f'{i}.mp3').write_bytes(data)
-                      print('Downloaded:', title)
-                      return i
-                  except Exception as e:
-                      print('Attempt failed:', name, str(e))
-              print('::warning::Audio unavailable: '+title)
-              return None
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-              available = [i for i in pool.map(fetch, enumerate(titles)) if i is not None]
-          import json
-          if not available:
-              raise RuntimeError('No Office Radio recordings downloaded')
-          if len(available) != len(titles):
-              print('::warning::Some recordings unavailable; only validated recordings will be listed')
-          (dest / 'available.json').write_text(json.dumps(available))
+          allowed = re.compile(r'(?:[0-9]+\.mp3|available\.json)')
+          archive = src / 'artifact.tar'
+          if archive.exists():
+              with tarfile.open(archive) as tar:
+                  for item in tar:
+                      name = pathlib.PurePosixPath(item.name)
+                      if item.isfile() and name.parent.as_posix().endswith('audio/office-radio') and allowed.fullmatch(name.name):
+                          with tar.extractfile(item) as original, (dest / name.name).open('wb') as target:
+                              shutil.copyfileobj(original, target)
+          else:
+              for item in src.iterdir():
+                  if item.is_file() and allowed.fullmatch(item.name):
+                      shutil.copyfile(item, dest / item.name)
+          available = json.loads((dest / 'available.json').read_text())
+          if not available or any(not (dest / f'{i}.mp3').is_file() for i in available):
+              raise RuntimeError('Existing Office Radio assets are incomplete')
           PY
+      - name: Retain existing audio assets for future builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: office-radio-assets-${{ github.run_id }}-${{ github.run_attempt }}
+          path: public/audio/office-radio/
+          retention-days: 90
+          if-no-files-found: error
       - run: npm run build -- --base=/darion-portfolio/
         env:
           VITE_SPOTIFY_CLIENT_ID: ${{ vars.VITE_SPOTIFY_CLIENT_ID }}
