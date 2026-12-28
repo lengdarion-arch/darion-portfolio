@@ -8,7 +8,35 @@ const Directory=React.lazy(()=>import('./components/Directory'));
 const OfficeMap=React.lazy(()=>import('./components/OfficeMap'));
 import {FullScreen,TouchList,Camera} from './components/MobileControls';
 import './styles/mobile.css';
+import './styles/navigation.css';
 const objectMap={ux:'draft',photo:'camera',ad:'noticeboard',research:'filingcabinet',graphic:'sketchbook',video:'television',about:'portrait',resume:'resume',contact:'phone'};
+const officeTabs=[
+ ['graphic','Graphic Design'],['ad','Advertising'],['ux','UX Design'],
+ ['research','Research & Strategy'],['photo','Photography'],['video','Video & Content'],['about','About Me']
+];
+function OfficeNavigation({active,onNavigate}){
+ const [expanded,setExpanded]=useState(false);
+ const navRef=useRef(null),toggleRef=useRef(null);
+ useEffect(()=>{
+   if(!expanded)return;
+   const outside=e=>{if(!navRef.current?.contains(e.target))setExpanded(false)};
+   document.addEventListener('pointerdown',outside);
+   return ()=>document.removeEventListener('pointerdown',outside);
+ },[expanded]);
+ useEffect(()=>setExpanded(false),[active]);
+ const choose=id=>{setExpanded(false);onNavigate(id)};
+ const activeLabel=officeTabs.find(([id])=>id===active)?.[1]||'Office';
+ return <nav className="office-navigation" aria-label="Portfolio navigation" ref={navRef}
+   onKeyDown={e=>{if(e.key==='Escape'&&expanded){e.preventDefault();setExpanded(false);toggleRef.current?.focus()}}}>
+   <button className="office-home-tab" aria-current={active==='hub'?'page':undefined} onClick={()=>choose('hub')}>Office</button>
+   <button className="office-menu-toggle" ref={toggleRef} aria-expanded={expanded} aria-controls="office-room-tabs" onClick={()=>setExpanded(v=>!v)}>
+     <span>{active==='hub'?'Explore rooms':activeLabel+' · Explore'}</span>{expanded?<X size={18}/>:<Menu size={18}/>}
+   </button>
+   <div id="office-room-tabs" className={'office-room-tabs'+(expanded?' is-open':'')}>
+     {officeTabs.map(([id,label])=><button key={id} aria-current={active===id?'page':undefined} onClick={()=>choose(id)}>{label}</button>)}
+   </div>
+ </nav>
+}
 function Intro({onEnter,onSkip,exiting}){const [pulled,setPulled]=useState(false),[lit,setLit]=useState(false),[ready,setReady]=useState(false),[drag,setDrag]=useState(0);const start=useRef(null);const readyTimer=useRef(), skipTimer=useRef();useEffect(()=>()=>{clearTimeout(readyTimer.current);clearTimeout(skipTimer.current)},[]);const ignite=()=>{if(ready){onEnter();return}if(lit)return;setLit(true);readyTimer.current=window.setTimeout(()=>setReady(true),window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1400)};const pull=()=>{if(pulled||exiting)return;setPulled(true);setDrag(70);skipTimer.current=window.setTimeout(onSkip,window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:420)};return <div className={`intro-cover ${exiting?'exiting':''} ${pulled?'cord-pulled':''} ${lit?'cover-lit':''}`} aria-label="Portfolio introduction"><svg viewBox="0 0 1000 625" role="img" aria-label="Portfolio title revealing a sunset sky"><defs><linearGradient id="cover-sunset-gradient" x2="0" y2="1"><stop stopColor="#42385e"/><stop offset=".36" stopColor="#ad607b"/><stop offset=".53" stopColor="#f6ac75"/><stop offset="1" stopColor="#c45f55"/></linearGradient><clipPath id="letter-mask"><text x="500" y="325" fill="white" fontFamily="Arial,sans-serif" fontSize="140" fontWeight="900" textAnchor="middle" textLength="925" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text></clipPath></defs><g clipPath="url(#letter-mask)" className="cover-sunset"><rect width="1000" height="625" fill="url(#cover-sunset-gradient)"/><circle cx="760" cy="285" r="105" fill="#ffd29a"/><g className="cover-clouds far" fill="#ffe1c1">{[-300,0,300,600,900,1200].map((x,i)=><path key={x} transform={`translate(${x} ${225+i%2*24})`} d="M0 36Q18 12 65 18Q98-9 145 15Q195 3 222 27Q260 21 290 43Q150 56 0 36Z"/>)}</g><g className="cover-clouds near" fill="#634765" opacity=".94">{[-300,0,300,600,900,1200].map((x,i)=><path key={x} transform={`translate(${x} ${280+i%2*25})`} d="M0 36Q25 15 80 22Q110-7 165 12Q225 0 260 27Q270 15 300 43V62H0Z"/>)}</g></g><text className="bulb-letters" x="500" y="325" fill="none" stroke="#f3e3bf" strokeWidth="4.5" strokeDasharray="1 11" strokeLinecap="round" fontFamily="Arial,sans-serif" fontSize="140" fontWeight="900" textAnchor="middle" textLength="925" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text><text x="500" y="171" textAnchor="middle" fontSize="24" letterSpacing="9" fill="#bca07d">DARION LENG</text></svg><button className="rocker-switch" aria-label={ready?"Enter office":"Switch on the office lights"} disabled={exiting||(lit&&!ready)} onClick={ignite}>{ready?<span className="cover-play">▶</span>:<span className="switch-plate"><span className="switch-toggle"/></span>}</button><button className="pull-cord impatient-cord" aria-label="Express mode: skip to all projects" style={{'--cord-extension':drag+'px'}} onPointerDown={e=>{start.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(start.current!==null)setDrag(Math.max(0,Math.min(110,e.clientY-start.current)))}} onPointerUp={e=>{const distance=start.current===null?0:e.clientY-start.current;start.current=null;if(distance>24)pull();else setDrag(0)}} onPointerCancel={()=>{start.current=null;setDrag(0)}} onClick={pull} disabled={exiting||pulled}><span className="cord-line"/><span className="cord-grip"/><span className="impatient-label">EXPRESS MODE<small>Tap or pull for projects</small></span></button><p style={{position:'absolute',bottom:'5%',left:0,right:0,textAlign:'center',color:'#f3e3bf',letterSpacing:'.12em',fontSize:'clamp(10px,1.3vw,14px)',pointerEvents:'none'}}>{ready?"PRESS PLAY TO ENTER THE OFFICE":lit?"LIGHTING UP…":"SWITCH ON THE LIGHTS TO EXPLORE"}</p></div>}
 function OfficeCord({onPull,department=false}){const timer=useRef();useEffect(()=>()=>clearTimeout(timer.current),[]);const start=useRef(null),[drag,setDrag]=useState(0),[pulled,setPulled]=useState(false);const pull=()=>{if(pulled)return;setPulled(true);setDrag(70);timer.current=window.setTimeout(onPull,window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:420)};return <button className={department?"office-impatient-cord room-express-cord":"office-impatient-cord"} style={{pointerEvents:"auto",position:'absolute',top:0,right:'6%',zIndex:5,background:'transparent',border:0,color:'#f3e3bf',cursor:pulled?'default':'grab',touchAction:'none',userSelect:'none'}} aria-label={department?"Express Mode: skip to room projects":"Express Mode: skip to all projects"} disabled={pulled} onPointerDown={e=>{start.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(start.current!==null)setDrag(Math.max(0,Math.min(110,e.clientY-start.current)))}} onPointerUp={e=>{const d=start.current===null?0:e.clientY-start.current;start.current=null;if(d>24)pull();else setDrag(0)}} onPointerCancel={()=>{start.current=null;setDrag(0)}} onClick={pull}><span style={{display:'block',height:(department?12:65)+drag,width:2,background:'#bda16b',margin:'auto',transition:start.current===null?'height .2s ease':'none'}}/><span style={{width:25,height:department?70:112,borderRadius:8,background:'linear-gradient(90deg,#bda57c,#f0dfbd 45%,#c7ad85)',border:'1px solid #e0bc82',boxShadow:'2px 4px 7px #21180f88',margin:'auto',display:'grid',placeItems:'center',color:'#65452e',fontSize:department?8:10,fontWeight:700,letterSpacing:'.02em',whiteSpace:'nowrap',writingMode:'vertical-rl'}}>Express Mode</span><span className="impatient-label office-skip-label" style={department?{top:85}:undefined}>EXPRESS MODE<small>{department?"Tap or pull for projects":"Tap or pull for projects"}</small></span></button>}
 function Spotlight({focus,onBack,onExplore}){let d=focus.kind==='department'?getDepartment(focus.id):byId[focus.id];let artwork=focus.kind==='department'?<svg viewBox="-210 -190 420 380" preserveAspectRatio="xMidYMid meet" aria-label={`${d.name} object`}><Definitions/><use href={`#${objectMap[focus.id]}`} transform="scale(.92)"/></svg>:<Artwork id={focus.id}/>;return <div className="spotlight-page"><div className="spotlight-cone"/><button className="focus-back" onClick={onBack}><ArrowLeft size={16}/> Back</button><div className="spotlight-object" key={`${focus.kind}-${focus.id}`}>{artwork}</div><div className="focus-information"><h2>{d.name}</h2><p>{focus.kind==='department'?d.description:d.summary}</p><button className="solid-button" onClick={onExplore}>{focus.kind==='department'?'Explore department':'View project'} <ArrowRight size={16}/></button></div></div>}
@@ -67,7 +95,19 @@ function Portfolio(){
  useEffect(()=>{const fn=e=>{if(!document.querySelector('dialog[open]')&&!e.defaultPrevented&&e.key==='Escape'&&!document.fullscreenElement&&!document.webkitFullscreenElement){if(intro){enter();return}if(page!=='hub')back()}};window.addEventListener('keydown',fn);return()=>window.removeEventListener('keydown',fn)},[intro,page,focus,projectOrigin,quickOrigin,room,personOrigin,fromMap]);
  useEffect(()=>{if(page!=='project')window.scrollTo?.(0,0);setMusicTip(false)},[page]);
  const currentProject=project&&byId[project.id];
- return <div className="app-root" data-view={intro?"intro":page}><div className="portfolio-frame" ref={frameRef} tabIndex={-1} aria-label="Creative portfolio">
+ const activeSection=intro?'hub':page==='person'?'about':page==='project'?(project?.department||room):page==='focus'?(focus?.kind==='department'?focus.id:room):page==='room'?room:page==='quick'&&quickFilter!=='all'?quickFilter:'hub';
+ const navigateTop=id=>{
+   clearTimeout(liftTimer.current);setIntro(false);setIntroLift(false);setDirectoryDrop(false);
+   if(id==='about'){
+     if(!intro&&page==='person'&&person==='about')return;
+     openPersonal('about',intro?'hub':page==='person'?personOrigin:page);
+     return;
+   }
+   setFromMap(false);setFocus(null);setProject(null);setPerson(null);
+   if(id==='hub'){setRoom(null);setPage('hub');return}
+   if(getDepartment(id)){setRoom(id);setPage('room')}
+ };
+ return <div className="app-root" data-view={intro?"intro":page}><div className="office-shell"><OfficeNavigation active={activeSection} onNavigate={navigateTop}/><div className="portfolio-frame" ref={frameRef} tabIndex={-1} aria-label="Creative portfolio">
  <React.Suspense fallback={<div className="tuning" role="status">Tuning in…</div>}>
  {page==='hub'&&(!intro||introLift)&&<div className="scene-panel hub-panel" inert={intro?true:undefined}><Camera><OfficeWorld onObject={selectObject}/></Camera><OfficeCord onPull={()=>quick('hub','all',true)}/><nav className="hub-rail" aria-label="Office navigation"><button onClick={()=>setPage('map')}>Office directory</button><span className="scene-hint">Select an object to explore</span><button onClick={()=>quick('hub','all')}>All work</button><button aria-label="Replay intro" onClick={()=>{setIntroLift(false);setIntro(true)}}><RotateCcw size={16}/></button></nav><TouchList choose={selectObject}/></div>}
  {page==='room'&&<div className="scene-panel" key={room}><Camera room={room}><OfficeWorld department={room} onProject={selectProject} onObject={selectObject}/></Camera><div className="room-express-overlay" style={{position:"absolute",top:0,right:0,width:"min(130px,18%)",height:"42%",zIndex:40,pointerEvents:"none"}}><OfficeCord department onPull={()=>quick("room",room,true)}/></div><nav className="room-navbar od-room-nav" aria-label="Department navigation"><button onClick={()=>{setRoom(null);setFromMap(false);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>{setFromMap(true);showMap()}}>Office directory</button><button onClick={()=>quick('room',room)}><Menu size={15}/> Room projects</button></nav><TouchList room={room} choose={selectProject}/></div>}
@@ -81,5 +121,5 @@ function Portfolio(){
  
  {['hub','room','map'].includes(page)&&<FullScreen/>}
  {musicTip&&<div className="music-notice" role="status"><span>Music controls are ready for a licensed track. No audio file has been added yet.</span><button aria-label="Dismiss message" onClick={()=>setMusicTip(false)}><X size={15}/></button></div>}
- </div><div className="below-frame"><span>© Darion Leng · Creative portfolio</span><span>Immersive office <span className="tiny-divider">/</span> Quick navigation</span></div></div>;
+ </div><div className="below-frame"><span>© Darion Leng · Creative portfolio</span><span>Immersive office <span className="tiny-divider">/</span> Quick navigation</span></div></div></div>;
 }

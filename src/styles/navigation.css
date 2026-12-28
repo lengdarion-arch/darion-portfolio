@@ -1,0 +1,51 @@
+/* Walnut-and-brass wayfinding, deliberately outside the illustrated scene. */
+.office-shell{
+  width:min(calc(100vw - 12px),calc(160svh - 180px));
+  min-width:0;display:flex;flex-direction:column;position:relative;
+  container-type:inline-size;
+}
+.office-shell>.portfolio-frame{width:100%}
+.office-navigation{
+  position:relative;z-index:55;display:flex;align-items:stretch;
+  min-height:46px;margin:0 0 5px;gap:0;
+  background:linear-gradient(180deg,#63432d 0%,#422b1e 52%,#352317 100%);
+  border:1px solid #987044;border-radius:7px;
+  box-shadow:inset 0 1px #dab47a35,0 2px 5px #0005;
+  color:#f4d38f;font-family:'DM Sans',Arial,sans-serif;
+}
+.office-navigation button{
+  display:flex;align-items:center;justify-content:center;min-height:44px;
+  border:0;background:transparent;color:inherit;font-size:clamp(11px,1.05vw,14px);
+  line-height:1.2;letter-spacing:.005em;font-weight:650;padding:6px 11px;
+  text-align:center;cursor:pointer;touch-action:manipulation;
+}
+.office-navigation button:hover,.office-navigation button[aria-current=page]{
+  background:#edc47c1c;color:#ffe8b4;box-shadow:inset 0 -2px #e9bc72;
+}
+.office-navigation button:focus-visible{outline:2px solid #ffe0a0;outline-offset:-3px}
+.office-home-tab{flex:none;border-right:1px solid #ddb57342!important}
+.office-room-tabs{display:flex;flex:1;min-width:0;align-items:stretch}
+.office-room-tabs button{flex:1 0 auto}
+.office-room-tabs button:last-child{border-left:1px solid #ddb57342}
+.office-navigation .office-menu-toggle{display:none}
+@container (max-width: 830px){
+ .office-navigation .office-menu-toggle{display:flex;flex:1;justify-content:space-between;gap:12px}
+ .office-room-tabs{display:none}
+ .office-room-tabs.is-open{
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+   position:absolute;top:calc(100% + 5px);left:0;right:0;
+   padding:6px;gap:4px;background:#422c20;border:1px solid #a37a45;
+   border-radius:6px;box-shadow:0 10px 28px #0009;
+ }
+ .office-room-tabs button{justify-content:flex-start;font-size:14px;padding:8px 10px;min-width:0}
+ .office-room-tabs button:last-child{border-left:0}
+}
+@media(max-width:900px),(max-height:600px),(pointer:coarse){
+ .app-root .office-shell{width:100%;height:100%;min-height:0;display:flex;flex-direction:column}
+ .app-root .office-shell>.portfolio-frame{flex:1 1 0;height:0!important;min-height:0;width:100%;margin:0}
+ .office-navigation{flex:0 0 auto;border-radius:0;margin:0;min-height:46px}
+ .office-navigation button{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .office-room-tabs.is-open{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
