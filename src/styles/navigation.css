@@ -49,3 +49,18 @@
 @media(orientation:landscape) and (max-height:600px){
  .office-room-tabs.is-open{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Evenly distributed brass tabs with subtle separators. */
+.office-room-tabs button{flex:1 1 0;min-width:0;padding-inline:7px;white-space:normal}
+.office-room-tabs button+button{border-left:1px solid #ddb57355}
+.office-home-tab{padding-inline:15px!important}
+@container (max-width:830px){
+ .office-room-tabs.is-open{gap:0}
+ .office-room-tabs button{border-bottom:1px solid #ddb57340;justify-content:flex-start;text-align:left}
+ .office-room-tabs button+button{border-left:0}
+ .office-room-tabs button:nth-child(even){border-left:1px solid #ddb57355}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .office-room-tabs.is-open button:nth-child(even){border-left:0}
+ .office-room-tabs.is-open button:not(:nth-child(3n+1)){border-left:1px solid #ddb57355}
+}
