@@ -14,13 +14,13 @@ export default function ProjectPage({project,originDepartment,onBack,onOpenRelat
  const label=getDepartment(discipline)?.name||project.discipline;
  const dateLabel=project.status==='academic'?'Academic project / Concept work':'Student-led project';
  return <div className="project-page"><div className="project-chrome"><button className="back-link" onClick={onBack}><ArrowLeft size={17}/> Back</button><span className="eyebrow">DARION LENG / SELECTED WORK</span><button className="back-link" onClick={()=>onOpenRelated()}>All projects <ArrowUpRight size={15}/></button></div>
- <header className="case-header"><div className="eyebrow">{dateLabel}</div><h1>{project.name}</h1><p className="case-lead">{project.summary}</p><div className="skill-tags">{project.categories.map(id=><span key={id}>{getDepartment(id)?.name}</span>)}</div></header>
+ <header className="case-header"><div className="eyebrow">{dateLabel}</div><h1>{project.id==='moving-in-melaka'&&originDepartment==='video'?'Melaka Promo Videos':project.name}</h1><p className="case-lead">{project.summary}</p><div className="skill-tags">{project.categories.map(id=><span key={id}>{getDepartment(id)?.name}</span>)}</div></header>
  <div className="case-hero"><Artwork id={project.id}/><button className="case-hero-label" aria-label="Expand illustrative preview" onClick={()=>setView(true)}>Illustrative preview</button></div>
- {view&&<Viewer caption={project.name} close={()=>setView(false)}><Artwork id={project.id}/></Viewer>}
+ {view&&<Viewer caption={project.id==='moving-in-melaka'&&originDepartment==='video'?'Melaka Promo Videos':project.name} close={()=>setView(false)}><Artwork id={project.id}/></Viewer>}
  <div className="case-facts"><div><small>Project focus</small><strong>{project.discipline}</strong></div><div><small>My contribution</small><strong>{project.contribution}</strong></div></div>
  {project.categories.length>1&&<nav className="discipline-tabs" aria-label="Project disciplines">{project.categories.map(id=><button key={id} className={id===discipline?'selected':''} onClick={()=>setDiscipline(id)}>{getDepartment(id)?.short}</button>)}</nav>}
  <main className="case-content"><div className="section-intro"><h2>{label}</h2></div>
- {project.media?.length>0&&<MediaGallery media={project.media} title={project.name} discipline={discipline}/>} 
+ {project.media?.length>0&&<MediaGallery media={project.media} title={project.id==='moving-in-melaka'&&originDepartment==='video'?'Melaka Promo Videos':project.name} discipline={discipline}/>} 
  {project.id==='pokepals'&&<a className="solid-button prototype-link" href="https://www.figma.com/proto/mvIGoYGNQwmP02NclDqPwS?node-id=1-3" target="_blank" rel="noreferrer">Explore interactive prototype <ArrowUpRight size={16}/></a>}
  <section className="project-findings"><div className="eyebrow">PROJECT HIGHLIGHTS</div><h2>{headings[discipline]?.[0]||'Project overview'}</h2><div className="insight-grid">{bulletPoints.map(([heading,detail])=><article key={heading} className="insight"><h3>{heading}</h3><p>{detail}</p></article>)}</div></section>
  <section className="process-detail"><div><div className="eyebrow">PROCESS & CONTRIBUTION</div><h2>What I worked on</h2></div><div><p>{project.contribution}</p></div></section>
