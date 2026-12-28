@@ -1109,7 +1109,7 @@ function TV({ project, next, open, signal }) {
       <g pointerEvents="none" className="ph-night">
         <g opacity=".24">{e(1023, 509, 168, 128, '@light')}</g>
       </g>
-      <Control label={project ? 'Open ' + project.name : 'Tune in to Digital Experiences & Storytelling'} action={open}>
+      <Control label={project ? 'Open ' + project.name : 'Tune in to UX & Interactive Design'} action={open}>
         <Broadcast key={project?.id || 'idle'} project={project} />
         {p(glass, 'transparent', '#07121655', 7)}
       </Control>
