@@ -45,7 +45,7 @@ export function TouchList({room,choose}){
  return <section className="phone-list" aria-label={room?'Projects in this room':'Departments'}>
  <h2>{room?getDepartment(room).name:'Departments'}</h2>
  {items.map(({id,name},i)=><button key={id} onClick={()=>choose(id)}>
- <span>{String(i+1).padStart(2,'0')}</span>{name}<ChevronRight size={17}/>
+ <span>{String(i+1).padStart(2,'0')}</span>{room==='video'&&id==='moving-in-melaka'?'Melaka Promo Videos':name}<ChevronRight size={17}/>
  </button>)}
  {!room&&<div className="phone-personal">{['about','resume','contact'].map((id,i)=><button key={id} onClick={()=>choose(id)}>{['About me','Résumé','Contact'][i]}</button>)}</div>}
  </section>
