@@ -1021,19 +1021,19 @@ function Broadcast({ project }) {
           ))
         ) : (
           <g aria-label="SPotlight prototype illustrative preview">
-            {r(895, 411, 256, 151, '#24333a')}
-            {r(921, 431, 88, 89, '#f2e1b1', 3)}
-            {r(930, 442, 70, 44, '#b47738', 2)}
-            {r(930, 492, 70, 5, '#775d44')}
-            {r(1040, 429, 56, 94, '#f2e1b1', 5)}
-            {r(1045, 437, 46, 74, '#486464', 2)}
-            {l('M1009 475H1037M1027 465L1037 475L1027 485', '#ffce59', 3)}
-            {r(1053, 451, 30, 26, '#d5a159', 2)}
-            {r(1053, 484, 30, 7, '#eadbb5', 2)}
+            {r(895, 411, 256, 151, '#151515')}
+            {r(921, 431, 88, 89, '#f7f5ef', 3)}
+            {r(930, 442, 70, 44, '#c82432', 2)}
+            {r(930, 492, 70, 5, '#222222')}
+            {r(1040, 429, 56, 94, '#f7f5ef', 5)}
+            {r(1045, 437, 46, 74, '#202020', 2)}
+            {l('M1009 475H1037M1027 465L1037 475L1027 485', '#e32636', 3)}
+            {r(1053, 451, 30, 26, '#c82432', 2)}
+            {r(1053, 484, 30, 7, '#f7f5ef', 2)}
           </g>
         )}
-        {project && r(893, 544, 267, 65, '#122126')}
-        <g textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="bold" fill="#fff1bb">
+        {project && r(893, 544, 267, 65, project.id === 'spotlight' ? '#151515' : '#122126')}
+        <g textAnchor="middle" fontFamily="Arial,sans-serif" fontWeight="bold" fill={project?.id === 'spotlight' ? '#ffffff' : '#fff1bb'}>
           <text x="1023" y={project ? 568 : 554} fontSize={project ? 22 : 26}>
             {project?.name || 'PROJECTS'}
           </text>
