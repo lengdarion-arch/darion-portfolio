@@ -12,7 +12,7 @@ export default function ProjectPage({project,originDepartment,onBack,onOpenRelat
  useEffect(()=>{window.scrollTo?.({top:0,behavior:'instant'})},[project.id,discipline]);
  const bulletPoints=project.sections[discipline]||[];
  const label=getDepartment(discipline)?.name||project.discipline;
- const dateLabel=project.status==='academic'?'Academic project / Concept work':'Student-led project';
+ const dateLabel=project.status==='client'?'Client project':project.status==='academic'?'Academic project / Concept work':'Student-led project';
  return <div className="project-page"><div className="project-chrome"><button className="back-link" onClick={onBack}><ArrowLeft size={17}/> Back</button><span className="eyebrow">DARION LENG / SELECTED WORK</span><button className="back-link" onClick={()=>onOpenRelated()}>All projects <ArrowUpRight size={15}/></button></div>
  <header className="case-header"><div className="eyebrow">{dateLabel}</div><h1>{project.id==='moving-in-melaka'&&originDepartment==='video'?'Melaka Promo Videos':project.name}</h1><p className="case-lead">{project.summary}</p><div className="skill-tags">{project.categories.map(id=><span key={id}>{getDepartment(id)?.name}</span>)}</div></header>
  <div className="case-hero"><Artwork id={project.id}/><button className="case-hero-label" aria-label="Expand illustrative preview" onClick={()=>setView(true)}>Illustrative preview</button></div>
