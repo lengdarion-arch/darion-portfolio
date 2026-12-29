@@ -22,6 +22,7 @@ export default function ProjectPage({project,originDepartment,onBack,onOpenRelat
    <main className="detailed-case-grid">
     <div className="detailed-case-media">
       {study.prototypeUrl&&<section className="gallery" style={{marginBottom:'1.25rem'}}><div className="gallery-top" style={{flexWrap:'wrap',gap:'0.5rem'}}><h3>Interactive prototype</h3><a href={study.prototypeUrl} target="_blank" rel="noopener noreferrer" className="back-link">Open full prototype <ArrowUpRight size={16}/></a></div><iframe src={study.prototypeUrl} title={`${project.name} interactive prototype`} loading="lazy" style={{display:'block',width:'100%',height:'clamp(460px, 75vh, 820px)',border:0,background:'#fff'}} allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><div className="gallery-bottom"><p>Explore the prototype here or open it in a separate tab.</p></div></section>}
+      {study.prototypeLink&&<a className="solid-button prototype-link" style={{marginBottom:'1.25rem'}} href={study.prototypeLink} target="_blank" rel="noopener noreferrer">Explore interactive prototype <ArrowUpRight size={16}/></a>}
       <MediaGallery media={project.media} title={project.name} discipline={discipline}/></div>
     <div className="detailed-case-copy">
       <details open><summary>About</summary><p>{study.about}</p></details>

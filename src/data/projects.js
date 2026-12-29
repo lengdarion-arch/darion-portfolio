@@ -15,7 +15,35 @@ make('handle-with-care','Handle With Care',1,['ad'],'Integrated Campaign','A pro
 make('nintendo','Nintendo',1,['research'],'Consumer Research','Consumer research into gaming preferences, brand perceptions and buying decisions.','Survey and interview analysis, research synthesis and campaign ideation.',{research:[['Approach','Consumer surveys, interviews and secondary research.'],['Affordability','Perceived value influences purchase consideration.'],['Connectivity','Social play and shared experiences contribute to appeal.'],['Exclusivity','Familiar franchises and exclusive experiences differentiate the brand.']],ad:[['SwitchSafari','An interactive discovery and multiplayer campaign concept.'],['Switch Replay','A personalised year-end gaming recap concept.']]}),
 make('spotlight','SPotlight',1,['ux'],'OOH Concept & Digital Prototype',"SPotlight is a proposed interactive digital campus directory for Singapore Polytechnic, combining real-time event promotion, campus navigation and environmental awareness within an out-of-home advertising experience.",'Experience planning and interactive prototype development.',{"ux":[["Creative concept development","Transforming an OOH advertising medium into a multifunctional campus directory."],["Experience planning","Connecting event discovery, facility bookings and campus navigation."],["Interactive prototyping","Demonstrating how students could navigate and interact with the proposed interface."],["Environmental awareness","Incorporating route options based on shade, shelter and accessibility."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/overview.webp',caption:"SPotlight — proposal overview",alt:"SPotlight — proposal overview"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/location.webp',caption:"Proposed campus terminal locations",alt:"Proposed campus terminal locations"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/technology.webp',caption:"Proposed technology and environmental sensors",alt:"Proposed technology and environmental sensors"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/navigation.webp',caption:"3D directory, smart routes and environmental insights",alt:"3D directory, smart routes and environmental insights"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/event-marketing.webp',caption:"Event marketing and participation",alt:"Event marketing and participation"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/operation.webp',caption:"Interactive operation cycle",alt:"Interactive operation cycle"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/dmc-application.webp',caption:"Digital media and communications application",alt:"Digital media and communications application"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/sdg-alignment.webp',caption:"SDG 13 and 15 alignment",alt:"SDG 13 and 15 alignment"}]),
 make('xp-nails','XP Nails',2,['ad'],'Client Social Media Creative','Social media creative work for XP Nails.','Static social media posts.',{ad:[['Deliverable','Selected static social media posts.']]}),
-make('pokepals','PokéPals',1,['ux'],'UX & Interactive Design','An unofficial Pokémon-inspired interactive storefront designed around playful exploration.','Landing page design, interface interactions and prototyping.',{ux:[['Audience','Children aged 6–12.'],['Design goal','Make browsing inviting, discoverable and playful.'],['Experience','Interactive cards, lightweight animation and personalisation ideas.']]}),
+make('pokepals','PokéPals',1,['ux'],'Interactive E-Commerce Experience',"PokéPals is an unofficial Pokémon-themed e-commerce landing page concept designed for children aged 6–12. It encourages playful discovery of Pokémon plushies through character-led storytelling, interactive product showcases and a shopping experience centred on choosing a companion.",'Landing page design, copywriting, interaction design and Figma prototyping.',{"ux":[["Audience-centred design","Designing a playful browsing experience for children aged 6–12, while considering the role of parents in purchasing decisions."],["Visual storytelling","Using character-led compositions, colour, themed copy and recurring Poké Ball motifs to build a consistent identity."],["E-commerce experience","Presenting featured collections, personalisation, product prices, seasonal deals, benefits and mock reviews within a cohesive landing page."],["Interactive prototyping","Demonstrating animated reveals, carousel navigation, pop-ups and transitions in Figma."]]},[
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/04_Hero.webp',caption:"Hero — Choose Your PokéPal",alt:"Hero — Choose Your PokéPal"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/05_Starter_collection.webp',caption:"A Classic Collection — starter trio",alt:"A Classic Collection — starter trio"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/09_Snorlax.webp',caption:"A Gentle Giant — Snorlax",alt:"A Gentle Giant — Snorlax"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/10_Personalisation.webp',caption:"Your Own PikaPal — personalised name tag",alt:"Your Own PikaPal — personalised name tag"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/06_Product_gallery.webp',caption:"Other Products — plushie gallery and prices",alt:"Other Products — plushie gallery and prices"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/07_Seasonal_deals.webp',caption:"Christmas promotion — seasonal offer",alt:"Christmas promotion — seasonal offer"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/08_Product_benefits.webp',caption:"Why Plush? — interactive benefits",alt:"Why Plush? — interactive benefits"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/08_Customer_Reviews.webp',caption:"Customer review concept — parent reassurance",alt:"Customer review concept — parent reassurance"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/09_Final_Call_To_Action.webp',caption:"PokéPals Promise — final call to action and footer",alt:"PokéPals Promise — final call to action and footer"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/01_Hero_Reveal.webp',caption:"Hero reveal — prototype frame",alt:"Hero reveal — prototype frame"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/02_Starter_Collection.webp',caption:"Starter collection — prototype frame",alt:"Starter collection — prototype frame"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/03_Snorlax_Feature.webp',caption:"Snorlax feature — prototype frame",alt:"Snorlax feature — prototype frame"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/04_Pikachu_Personalisation.webp',caption:"Pikachu personalisation — prototype frame",alt:"Pikachu personalisation — prototype frame"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/05_Product_Carousel.webp',caption:"Product carousel — prototype frame",alt:"Product carousel — prototype frame"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/06_Seasonal_Offer.webp',caption:"Seasonal offer — prototype frame",alt:"Seasonal offer — prototype frame"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/07_Why_Plush_Popups.webp',caption:"Why Plush? — prototype frame",alt:"Why Plush? — prototype frame"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/02_Landing_page_layout.webp',caption:"Landing page layout — overview",alt:"Landing page layout — overview"},
+{type:'image',src:import.meta.env.BASE_URL+'media/pokepals/03_Wireframe.webp',caption:"Early wireframe — supplementary planning",alt:"Early wireframe — supplementary planning"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/01_Hero_Reveal.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/01_Hero_Reveal.webp',caption:"Hero reveal"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/02_Starter_Collection.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/02_Starter_Collection.webp',caption:"Starter collection"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/03_Snorlax_Feature.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/03_Snorlax_Feature.webp',caption:"Snorlax feature"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/04_Pikachu_Personalisation.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/04_Pikachu_Personalisation.webp',caption:"Pikachu personalisation"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/05_Product_Carousel.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/05_Product_Carousel.webp',caption:"Product carousel"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/06_Seasonal_Offer.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/06_Seasonal_Offer.webp',caption:"Seasonal offer"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/07_Why_Plush_Popups.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/07_Why_Plush_Popups.webp',caption:"Why Plush? — interactive pop-ups"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/08_Customer_Reviews.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/08_Customer_Reviews.webp',caption:"Customer review section"},
+{type:'video',src:import.meta.env.BASE_URL+'media/pokepals/09_Final_Call_To_Action.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/09_Final_Call_To_Action.webp',caption:"PokéPals Promise and final CTA"}
+]),
 make('moving-in-melaka','Moving in Melaka',1,['photo'],'Travel Photography','A photographic exploration of Melaka’s streets, places and everyday culture.','Travel photography and image selection.',{photo:[['Approach','Document streets, places, crafts and everyday culture.'],['Subject matter','Jonker Street Night Market, Gan Hong Hoe Market and traditional experiences.']]}),
 make('melaka-brochure','Moving in Melaka',1,['graphic'],'Travel Brochure & Editorial Design',"A travel brochure showcasing Melaka’s cultural heritage, architecture and local experiences through original photography, editorial design and written content.",'Editorial layout, travel photography and written content.',{graphic:[["Travel photography","Capturing Melaka’s local markets, heritage architecture and traditional craftsmanship."],["Editorial design","Creating a distinctive publication through composition, typography and graphic elements."],["Visual storytelling","Selecting and arranging original photographs to showcase different aspects of Melaka."],["Travel copywriting","Complementing the photographs with informative descriptions of locations and cultural experiences."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/cover.webp',caption:"Cover — Moving in Melaka",alt:"Cover — Moving in Melaka"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-04.webp',caption:"Page 4 — Jonker Street Night Market",alt:"Page 4 — Jonker Street Night Market"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-05.webp',caption:"Page 5 — A Street That Transforms After Sunset",alt:"Page 5 — A Street That Transforms After Sunset"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-06.webp',caption:"Page 6 — A Multicultural Feast on the Streets",alt:"Page 6 — A Multicultural Feast on the Streets"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-09.webp',caption:"Page 9 — Gan Hong Hoe Market",alt:"Page 9 — Gan Hong Hoe Market"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-10.webp',caption:"Page 10 — A Market Built on History and Daily Life",alt:"Page 10 — A Market Built on History and Daily Life"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-12.webp',caption:"Page 12 — A Community Rooted in Craft and Familiarity",alt:"Page 12 — A Community Rooted in Craft and Familiarity"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-13.webp',caption:"Page 13 — A Market Full of Senses",alt:"Page 13 — A Market Full of Senses"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-15.webp',caption:"Page 15 — Pottery Making",alt:"Page 15 — Pottery Making"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-17.webp',caption:"Page 17 — Patience and Precision",alt:"Page 17 — Patience and Precision"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-18.webp',caption:"Page 18 — Function Meets Creativity",alt:"Page 18 — Function Meets Creativity"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-20.webp',caption:"Page 20 — Peranakan Sandal Making",alt:"Page 20 — Peranakan Sandal Making"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-21.webp',caption:"Page 21 — A Living Symbol of Art and Elegance",alt:"Page 21 — A Living Symbol of Art and Elegance"}]),
 make('melaka-promo-videos','Melaka Promo Videos',1,['video'],'Travel Video Production','Two short promotional videos showcasing Melaka.','Travel video production and editing.',{video:[['Deliverables','Two short travel videos presented together.'],['Production focus','Shot selection, pacing and colour continuity.']]}),
@@ -34,6 +62,62 @@ make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Illustratio
 make('connections-that-care','Connections That Care',3,['graphic'],'Social Awareness Campaign & Poster Design',"A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",'Selected poster design contributions.',{"graphic":[["Human-centred messaging","Challenging stereotypes through relatable everyday experiences."],["Poster design","Combining imagery and copy to communicate social issues."],["Visual storytelling","Highlighting the personal lives of domestic workers beyond their work."],["Integrated communication","Connecting physical posters with digital storytelling through QR codes."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/window-cleaning.webp',caption:"Window cleaning — concept poster (placeholder QR/contact details)",alt:"Window cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/sunday-rest.webp',caption:"Sunday rest day — concept poster (placeholder QR/contact details)",alt:"Sunday rest day — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/breakfast.webp',caption:"Preparing breakfast — concept poster (placeholder QR/contact details)",alt:"Preparing breakfast — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/household-cleaning.webp',caption:"Household cleaning — concept poster (placeholder QR/contact details)",alt:"Household cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/social-media.webp',caption:"Instagram concept mockups — simulated engagement figures",alt:"Instagram concept mockups — simulated engagement figures"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/problem-statement.webp',caption:"Project statement",alt:"Project statement"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/research.webp',caption:"Research findings",alt:"Research findings"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona.webp',caption:"Research persona",alt:"Research persona"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona-challenges.webp',caption:"Persona challenges",alt:"Persona challenges"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/key-insight.webp',caption:"Key insight: greater understanding",alt:"Key insight: greater understanding"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/campaign-concept.webp',caption:"Campaign concept: Learn, Connect and Continue",alt:"Campaign concept: Learn, Connect and Continue"}]),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='pokepals').caseStudy={
+  "about": "PokéPals is an unofficial Pokémon-themed e-commerce landing page concept designed for children aged 6–12. It encourages playful discovery of Pokémon plushies through character-led storytelling, interactive product showcases and a shopping experience centred on choosing a companion.",
+  "process": [
+    {
+      "title": "Visual identity and hero reveal",
+      "paragraphs": [
+        "I used vibrant colours, playful copy and Poké Ball-inspired shapes throughout the interface to capture the spirit of Pokémon. The animated hero reveal opens a Poké Ball to reveal plushies, while the “Adopt Now” call to action frames shopping as finding a companion."
+      ]
+    },
+    {
+      "title": "Product discovery and personalisation",
+      "paragraphs": [
+        "The featured carousel introduces the original starter trio, a giant Snorlax plushie and a customisable Pikachu with a personalised name tag. Each feature has its own colour palette, composition and character-led copy. A horizontal product gallery presents additional plushies alongside their prices for easy browsing."
+      ]
+    },
+    {
+      "title": "Promotions, benefits and reassurance",
+      "paragraphs": [
+        "A Christmas-themed promotional section highlights a proposed 25% discount, while the “Why Plush?” section uses interactive pop-ups to introduce product benefits. A mock customer review section is designed to reassure parents, and the PokéPals Promise closes the experience with a final adoption call to action, newsletter sign-up and social links."
+      ]
+    },
+    {
+      "title": "Interaction and prototyping",
+      "paragraphs": [
+        "I used Figma to develop the landing page and demonstrate animated reveals, carousel navigation, pop-ups, section links and transitions, making exploration feel playful while keeping the shopping journey clear."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Audience-centred design",
+      "Designing a playful browsing experience for children aged 6–12, while considering the role of parents in purchasing decisions."
+    ],
+    [
+      "Visual storytelling",
+      "Using character-led compositions, colour, themed copy and recurring Poké Ball motifs to build a consistent identity."
+    ],
+    [
+      "E-commerce experience",
+      "Presenting featured collections, personalisation, product prices, seasonal deals, benefits and mock reviews within a cohesive landing page."
+    ],
+    [
+      "Interactive prototyping",
+      "Demonstrating animated reveals, carousel navigation, pop-ups and transitions in Figma."
+    ]
+  ],
+  "skills": [
+    "UX/UI Design",
+    "Web Design",
+    "Interaction Design",
+    "Visual Communication",
+    "Digital Prototyping",
+    "Copywriting"
+  ],
+  "prototypeLink": "https://www.figma.com/proto/mvIGoYGNQwmP02NclDqPwS?node-id=1-3"
+};
 projects.find(p=>p.id==='spotlight').caseStudy={
   "about": "SPotlight is a proposed interactive digital campus directory for Singapore Polytechnic, combining real-time event promotion, campus navigation and environmental awareness within an out-of-home advertising experience.",
   "process": [
