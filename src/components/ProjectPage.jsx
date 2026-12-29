@@ -24,7 +24,7 @@ export default function ProjectPage({project,originDepartment,onBack,onOpenRelat
     <div className="detailed-case-copy">
       <details open><summary>About</summary><p>{study.about}</p></details>
       <details open><summary>Creative Process</summary>{study.process.map(part=><div className="case-process-part" key={part.title}><h3>{part.title}</h3>{part.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>)}</details>
-      <details open><summary>Project Highlights</summary><ul>{study.highlights.map(([title,description])=><li key={title}><strong>{title}</strong> — {description}</li>)}</ul></details>
+      <details open><summary>Project Highlights</summary><ul>{study.highlights.map(([title,description])=><li key={title}><strong>{title}:</strong> {description}</li>)}</ul></details>
       <details open><summary>Skills</summary><div className="skill-tags">{study.skills.map(skill=><span key={skill}>{skill}</span>)}</div></details>
     </div>
    </main>
