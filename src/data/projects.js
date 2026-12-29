@@ -20,7 +20,7 @@ make('moving-in-melaka','Moving in Melaka',1,['photo'],'Travel Photography','A p
 make('melaka-brochure','Melaka Travel Brochure',1,['graphic'],'Editorial Design','A tourism-inspired brochure presenting Melaka through travel imagery and editorial layout.','Editorial layout and travel photography.',{graphic:[['Deliverable','Travel brochure.'],['Design focus','Editorial hierarchy, travel imagery and readable layouts.']]}),
 make('melaka-promo-videos','Melaka Promo Videos',1,['video'],'Travel Video Production','Two short promotional videos showcasing Melaka.','Travel video production and editing.',{video:[['Deliverables','Two short travel videos presented together.'],['Production focus','Shot selection, pacing and colour continuity.']]}),
 make('toastology','Toastology',1,['graphic'],'An Illustrated Guide to Kaya Toast',"An illustrated infographic exploring kaya toast as a familiar part of Singapore’s food culture, presenting information through playful visuals and an approachable layout.",'Infographic design, illustration, mascot development and visual storytelling.',{graphic:[["Toasty","A mascot designed to bring personality to the infographic."],["Local identity","A National Day inspired visual direction celebrating Singapore’s breakfast culture."],["Information design","Combining illustration, typography and layout to communicate information clearly."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/toastology/final.webp',caption:"Toastology — Final infographic",alt:"Toastology — Final infographic"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/background.webp',caption:"Creative process — Background pattern",alt:"Creative process — Background pattern"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/layout.webp',caption:"Creative process — Layout and colour palette",alt:"Creative process — Layout and colour palette"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/illustrations.webp',caption:"Creative process — Illustrated icons and ingredients",alt:"Creative process — Illustrated icons and ingredients"}]),
-make('wellplayed','WellPlayed',1,['graphic'],'Visual Identity / Card Design','Selected graphics and visual identity for a social card game.','Card graphics, visual identity and selected design elements.',{graphic:[['Purpose','Support a card game designed around face-to-face interaction.'],['Design focus','Readable card layouts and a consistent visual language.']]}),
+make('wellplayed','WellPlayed',1,['graphic'],'Card Game & Visual Identity',"WellPlayed is a multiplayer card game that combines wellness and play, encouraging healthier routines, face-to-face interaction and a better balance between digital and offline activities. Players use activity cards to build shared routines, complete challenges and earn points through activities such as badminton, painting and cardio boxing.",'Card graphics, visual identity and selected design elements.',{graphic:[["Wellness through play","Turning everyday activities into interactive challenges that encourage healthier habits."],["Card design","Combining recognisable illustrations, typography and colour to communicate activities clearly."],["Visual identity","Developing a cohesive and approachable appearance that reflects the game's focus on wellness."],["Physical prototyping","Bringing the concept to life through playable cards and a demonstration booth."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/game-box.webp',caption:"Finished game box — Physical prototype",alt:"Finished game box — Physical prototype"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/poster.webp',caption:"WellPlayed — Exhibition promotional poster",alt:"WellPlayed — Exhibition promotional poster"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/football.webp',caption:"Physical activity card — Football",alt:"Physical activity card — Football"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/painting.webp',caption:"Mental activity card — Painting illustration",alt:"Mental activity card — Painting illustration"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/wild-card.webp',caption:"Wild card — Design template",alt:"Wild card — Design template"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/card-backs.webp',caption:"WellPlayed branding — Card back print sheet",alt:"WellPlayed branding — Card back print sheet"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/participation-cards.webp',caption:"Illustrated participation cards — Print sheet",alt:"Illustrated participation cards — Print sheet"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/prototype-set.webp',caption:"Printed cards and packaging — Physical prototype",alt:"Printed cards and packaging — Physical prototype"}]),
 make('product-photography','Product Photography',1,['photo'],'Studio Photography','Selected studio product photographs with attention to lighting, composition and detail.','Product lighting, photography and image selection.',{photo:[['Focus','Shape, material, product detail and controlled highlights.']]}),
 make('portrait-photography','Portrait & Model Photography',1,['photo'],'Studio Photography','Selected formal and casual portrait photographs.','Studio portrait photography and direction.',{photo:[['Focus','Lighting, expression, posing and framing.']]}),
 make('delete-this-memory','Delete This Memory',2,['video'],'Student Content Production','A student-led social media channel built around relatable stories and media literacy.','Video editing, thumbnails, carousels, production support and performance analysis.',{video:[['Role','Editor & Analyst.'],['Production','Short-form video editing and supporting production work.'],['Analysis','Use post performance to inform later creative decisions.']],graphic:[['Deliverables','Selected thumbnails and carousel graphics.']]}),
@@ -34,6 +34,49 @@ make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Graphics','
 make('connections-that-care','Connections That Care',3,['graphic'],'Poster Design','Selected campaign posters from a proposed community initiative.','Selected poster design contributions.',{graphic:[['Focus','Human-centred messaging and visual clarity.']]}),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='wellplayed').caseStudy={
+  "about": "WellPlayed is a multiplayer card game that combines wellness and play, encouraging healthier routines, face-to-face interaction and a better balance between digital and offline activities. Players use activity cards to build shared routines, complete challenges and earn points through activities such as badminton, painting and cardio boxing.",
+  "process": [
+    {
+      "title": "Wellness through gamification",
+      "paragraphs": [
+        "The concept was developed in response to concerns surrounding excessive screen time and unhealthy daily habits among students. Rather than presenting wellness as an obligation, we explored how gamification could make healthier habits more enjoyable and socially engaging."
+      ]
+    },
+    {
+      "title": "Visual direction",
+      "paragraphs": [
+        "The visual direction focused on distinct illustrations, complementary colours and clear card layouts, allowing players to easily identify activities and understand the gameplay."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Wellness through play",
+      "Turning everyday activities into interactive challenges that encourage healthier habits."
+    ],
+    [
+      "Card design",
+      "Combining recognisable illustrations, typography and colour to communicate activities clearly."
+    ],
+    [
+      "Visual identity",
+      "Developing a cohesive and approachable appearance that reflects the game's focus on wellness."
+    ],
+    [
+      "Physical prototyping",
+      "Bringing the concept to life through playable cards and a demonstration booth."
+    ]
+  ],
+  "skills": [
+    "Graphic Design",
+    "Visual Communication",
+    "Game Design",
+    "Concept Development",
+    "Prototyping",
+    "Collaboration"
+  ]
+};
 projects.find(p=>p.id==='toastology').caseStudy={
   "about": "An illustrated infographic exploring kaya toast as a familiar part of Singapore’s food culture, presenting information through playful visuals and an approachable layout.",
   "process": [
