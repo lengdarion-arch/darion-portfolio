@@ -13,7 +13,7 @@ export const projects=[
 make('adidas','Adidas',1,['ad'],'Integrated Campaign','A proposed campaign celebrating the everyday choices that help people see themselves as athletes.','Campaign strategy, audience insight development and advertising ideas.',{ad:[['Challenge','Position Adidas as a brand for everyday athletes.'],['Audience','Young adults aged 18–30 balancing activity with busy routines.'],['Insight','Small achievements help develop confidence and an athletic identity.'],['Creative direction','Celebrate progress through ordinary moments of movement.']],research:[['Objective','Understand motivations and barriers to everyday exercise.'],['Focus','Confidence, resilience, consistent habits and time constraints.'],['Application','Connect audience insights with the campaign message.']]}),
 make('handle-with-care','Handle With Care',1,['ad'],'Integrated Campaign','A proposed retail kindness campaign encouraging considerate, respectful and mindful shopping.','Campaign strategy and selected visual and digital executions.',{ad:[['Objective','Encourage responsible conduct in retail spaces.'],['Campaign pillars','Shop Considerately, Shop Respectfully and Shop Mindfully.'],['Direction','Make small acts of retail responsibility easy to recognise and practise.']],research:[['Behavioural barriers','Convenience, complacency, learned habits and limited awareness.'],['Application','Use insights to shape campaign touchpoints.']],graphic:[['Visual approach','Friendly retail-focused visuals and an approachable campaign character.'],['Deliverables','Selected mock advertisements and digital touchpoints.']]}),
 make('nintendo','Nintendo',1,['research'],'Consumer Research','Consumer research into gaming preferences, brand perceptions and buying decisions.','Survey and interview analysis, research synthesis and campaign ideation.',{research:[['Approach','Consumer surveys, interviews and secondary research.'],['Affordability','Perceived value influences purchase consideration.'],['Connectivity','Social play and shared experiences contribute to appeal.'],['Exclusivity','Familiar franchises and exclusive experiences differentiate the brand.']],ad:[['SwitchSafari','An interactive discovery and multiplayer campaign concept.'],['Switch Replay','A personalised year-end gaming recap concept.']]}),
-make('spotlight','SPotlight',1,['ux'],'Interactive Experience Design','An out-of-home advertising experience concept, with a focus on planning the idea and interactive prototyping.','Experience planning and interactive prototype development.',{ux:[['Focus','Planning the interactive experience.'],['Deliverable','Interactive prototype.']]}),
+make('spotlight','SPotlight',1,['ux'],'OOH Concept & Digital Prototype',"SPotlight is a proposed interactive digital campus directory for Singapore Polytechnic, combining real-time event promotion, campus navigation and environmental awareness within an out-of-home advertising experience.",'Experience planning and interactive prototype development.',{"ux":[["Creative concept development","Transforming an OOH advertising medium into a multifunctional campus directory."],["Experience planning","Connecting event discovery, facility bookings and campus navigation."],["Interactive prototyping","Demonstrating how students could navigate and interact with the proposed interface."],["Environmental awareness","Incorporating route options based on shade, shelter and accessibility."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/overview.webp',caption:"SPotlight — proposal overview",alt:"SPotlight — proposal overview"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/location.webp',caption:"Proposed campus terminal locations",alt:"Proposed campus terminal locations"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/technology.webp',caption:"Proposed technology and environmental sensors",alt:"Proposed technology and environmental sensors"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/navigation.webp',caption:"3D directory, smart routes and environmental insights",alt:"3D directory, smart routes and environmental insights"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/event-marketing.webp',caption:"Event marketing and participation",alt:"Event marketing and participation"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/operation.webp',caption:"Interactive operation cycle",alt:"Interactive operation cycle"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/dmc-application.webp',caption:"Digital media and communications application",alt:"Digital media and communications application"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/sdg-alignment.webp',caption:"SDG 13 and 15 alignment",alt:"SDG 13 and 15 alignment"}]),
 make('xp-nails','XP Nails',2,['ad'],'Client Social Media Creative','Social media creative work for XP Nails.','Static social media posts.',{ad:[['Deliverable','Selected static social media posts.']]}),
 make('pokepals','PokéPals',1,['ux'],'UX & Interactive Design','An unofficial Pokémon-inspired interactive storefront designed around playful exploration.','Landing page design, interface interactions and prototyping.',{ux:[['Audience','Children aged 6–12.'],['Design goal','Make browsing inviting, discoverable and playful.'],['Experience','Interactive cards, lightweight animation and personalisation ideas.']]}),
 make('moving-in-melaka','Moving in Melaka',1,['photo'],'Travel Photography','A photographic exploration of Melaka’s streets, places and everyday culture.','Travel photography and image selection.',{photo:[['Approach','Document streets, places, crafts and everyday culture.'],['Subject matter','Jonker Street Night Market, Gan Hong Hoe Market and traditional experiences.']]}),
@@ -34,6 +34,56 @@ make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Illustratio
 make('connections-that-care','Connections That Care',3,['graphic'],'Social Awareness Campaign & Poster Design',"A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",'Selected poster design contributions.',{"graphic":[["Human-centred messaging","Challenging stereotypes through relatable everyday experiences."],["Poster design","Combining imagery and copy to communicate social issues."],["Visual storytelling","Highlighting the personal lives of domestic workers beyond their work."],["Integrated communication","Connecting physical posters with digital storytelling through QR codes."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/window-cleaning.webp',caption:"Window cleaning — concept poster (placeholder QR/contact details)",alt:"Window cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/sunday-rest.webp',caption:"Sunday rest day — concept poster (placeholder QR/contact details)",alt:"Sunday rest day — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/breakfast.webp',caption:"Preparing breakfast — concept poster (placeholder QR/contact details)",alt:"Preparing breakfast — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/household-cleaning.webp',caption:"Household cleaning — concept poster (placeholder QR/contact details)",alt:"Household cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/social-media.webp',caption:"Instagram concept mockups — simulated engagement figures",alt:"Instagram concept mockups — simulated engagement figures"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/problem-statement.webp',caption:"Project statement",alt:"Project statement"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/research.webp',caption:"Research findings",alt:"Research findings"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona.webp',caption:"Research persona",alt:"Research persona"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona-challenges.webp',caption:"Persona challenges",alt:"Persona challenges"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/key-insight.webp',caption:"Key insight: greater understanding",alt:"Key insight: greater understanding"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/campaign-concept.webp',caption:"Campaign concept: Learn, Connect and Continue",alt:"Campaign concept: Learn, Connect and Continue"}]),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='spotlight').caseStudy={
+  "about": "SPotlight is a proposed interactive digital campus directory for Singapore Polytechnic, combining real-time event promotion, campus navigation and environmental awareness within an out-of-home advertising experience.",
+  "process": [
+    {
+      "title": "Concept and campus experience",
+      "paragraphs": [
+        "The concept explored how overlooked spaces around campus could be turned into useful communication points, helping students discover upcoming events, locate facilities and navigate the campus."
+      ]
+    },
+    {
+      "title": "Interactive prototype",
+      "paragraphs": [
+        "I developed an interactive digital prototype where users could explore events, register for activities, book facilities and compare different routes based on speed, shade, shelter and accessibility."
+      ]
+    },
+    {
+      "title": "Interface and environmental awareness",
+      "paragraphs": [
+        "The interface was designed with convenience in mind, making information easy to access while encouraging students to consider more environmentally conscious ways of navigating the campus."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Creative concept development",
+      "Transforming an OOH advertising medium into a multifunctional campus directory."
+    ],
+    [
+      "Experience planning",
+      "Connecting event discovery, facility bookings and campus navigation."
+    ],
+    [
+      "Interactive prototyping",
+      "Demonstrating how students could navigate and interact with the proposed interface."
+    ],
+    [
+      "Environmental awareness",
+      "Incorporating route options based on shade, shelter and accessibility."
+    ]
+  ],
+  "skills": [
+    "UX/UI Design",
+    "Concept Development",
+    "Interaction Design",
+    "Experience Planning",
+    "Digital Prototyping",
+    "Visual Communication"
+  ],
+  "prototypeUrl": "https://spotlight-campus-prototype-lengdarion-1655.vercel.app/"
+};
 projects.find(p=>p.id==='kopi-kompanion').caseStudy={
   "about": "Your Kopi Kompanion is a coffee-themed guessing card game designed to encourage social interaction among seniors through familiar local kopitiam drinks, bringing people together through play, conversation and shared memories.",
   "process": [

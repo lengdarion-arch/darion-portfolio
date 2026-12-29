@@ -20,7 +20,9 @@ export default function ProjectPage({project,originDepartment,onBack,onOpenRelat
    <div className="project-chrome"><button className="back-link" onClick={onBack}><ArrowLeft size={17}/> Back</button><button className="case-theme-toggle" aria-pressed={dark} onClick={()=>setDark(d=>!d)}>{dark?'☀ Light mode':'☾ Dark mode'}</button></div>
    <header className="case-header"><div className="eyebrow">{dateLabel}</div><h1>{project.name}</h1><p className="case-lead">{project.discipline}</p></header>
    <main className="detailed-case-grid">
-    <div className="detailed-case-media"><MediaGallery media={project.media} title={project.name} discipline={discipline}/></div>
+    <div className="detailed-case-media">
+      {study.prototypeUrl&&<section className="gallery" style={{marginBottom:'1.25rem'}}><div className="gallery-top" style={{flexWrap:'wrap',gap:'0.5rem'}}><h3>Interactive prototype</h3><a href={study.prototypeUrl} target="_blank" rel="noopener noreferrer" className="back-link">Open full prototype <ArrowUpRight size={16}/></a></div><iframe src={study.prototypeUrl} title={`${project.name} interactive prototype`} loading="lazy" style={{display:'block',width:'100%',height:'clamp(460px, 75vh, 820px)',border:0,background:'#fff'}} allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><div className="gallery-bottom"><p>Explore the prototype here or open it in a separate tab.</p></div></section>}
+      <MediaGallery media={project.media} title={project.name} discipline={discipline}/></div>
     <div className="detailed-case-copy">
       <details open><summary>About</summary><p>{study.about}</p></details>
       <details open><summary>Creative Process</summary>{study.process.map(part=><div className="case-process-part" key={part.title}><h3>{part.title}</h3>{part.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>)}</details>
