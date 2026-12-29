@@ -19,7 +19,7 @@ make('pokepals','PokéPals',1,['ux'],'UX & Interactive Design','An unofficial Po
 make('moving-in-melaka','Moving in Melaka',1,['photo'],'Travel Photography','A photographic exploration of Melaka’s streets, places and everyday culture.','Travel photography and image selection.',{photo:[['Approach','Document streets, places, crafts and everyday culture.'],['Subject matter','Jonker Street Night Market, Gan Hong Hoe Market and traditional experiences.']]}),
 make('melaka-brochure','Melaka Travel Brochure',1,['graphic'],'Editorial Design','A tourism-inspired brochure presenting Melaka through travel imagery and editorial layout.','Editorial layout and travel photography.',{graphic:[['Deliverable','Travel brochure.'],['Design focus','Editorial hierarchy, travel imagery and readable layouts.']]}),
 make('melaka-promo-videos','Melaka Promo Videos',1,['video'],'Travel Video Production','Two short promotional videos showcasing Melaka.','Travel video production and editing.',{video:[['Deliverables','Two short travel videos presented together.'],['Production focus','Shot selection, pacing and colour continuity.']]}),
-make('toastology','Toastology',1,['graphic'],'Infographic Design','An infographic exploring how information can be communicated through illustration and layout.','Infographic design and visual storytelling.',{graphic:[['Design focus','Information hierarchy, typography, illustration and legibility.'],['Presentation','Show the full infographic first, then selected details.']]}),
+make('toastology','Toastology',1,['graphic'],'An Illustrated Guide to Kaya Toast',"An illustrated infographic exploring kaya toast as a familiar part of Singapore’s food culture, presenting information through playful visuals and an approachable layout.",'Infographic design, illustration, mascot development and visual storytelling.',{graphic:[["Toasty","A mascot designed to bring personality to the infographic."],["Local identity","A National Day inspired visual direction celebrating Singapore’s breakfast culture."],["Information design","Combining illustration, typography and layout to communicate information clearly."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/toastology/final.webp',caption:"Toastology — Final infographic",alt:"Toastology — Final infographic"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/background.webp',caption:"Creative process — Background pattern",alt:"Creative process — Background pattern"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/layout.webp',caption:"Creative process — Layout and colour palette",alt:"Creative process — Layout and colour palette"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/illustrations.webp',caption:"Creative process — Illustrated icons and ingredients",alt:"Creative process — Illustrated icons and ingredients"}]),
 make('wellplayed','WellPlayed',1,['graphic'],'Visual Identity / Card Design','Selected graphics and visual identity for a social card game.','Card graphics, visual identity and selected design elements.',{graphic:[['Purpose','Support a card game designed around face-to-face interaction.'],['Design focus','Readable card layouts and a consistent visual language.']]}),
 make('product-photography','Product Photography',1,['photo'],'Studio Photography','Selected studio product photographs with attention to lighting, composition and detail.','Product lighting, photography and image selection.',{photo:[['Focus','Shape, material, product detail and controlled highlights.']]}),
 make('portrait-photography','Portrait & Model Photography',1,['photo'],'Studio Photography','Selected formal and casual portrait photographs.','Studio portrait photography and direction.',{photo:[['Focus','Lighting, expression, posing and framing.']]}),
@@ -34,6 +34,45 @@ make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Graphics','
 make('connections-that-care','Connections That Care',3,['graphic'],'Poster Design','Selected campaign posters from a proposed community initiative.','Selected poster design contributions.',{graphic:[['Focus','Human-centred messaging and visual clarity.']]}),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='toastology').caseStudy={
+  "about": "An illustrated infographic exploring kaya toast as a familiar part of Singapore’s food culture, presenting information through playful visuals and an approachable layout.",
+  "process": [
+    {
+      "title": "National Day-inspired design",
+      "paragraphs": [
+        "The infographic draws inspiration from Singapore’s traditional breakfast culture, using a National Day theme to highlight the local identity of kaya toast."
+      ]
+    },
+    {
+      "title": "Toasty and visual storytelling",
+      "paragraphs": [
+        "A mascot named Toasty was developed to guide readers through the infographic, making the information more engaging and approachable. (and it looked cute.) A red and white colour palette reinforces the Singaporean identity, while illustrations and typography help organise the information into easily digestible sections."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Toasty",
+      "A mascot designed to bring personality to the infographic."
+    ],
+    [
+      "Local identity",
+      "A National Day inspired visual direction celebrating Singapore’s breakfast culture."
+    ],
+    [
+      "Information design",
+      "Combining illustration, typography and layout to communicate information clearly."
+    ]
+  ],
+  "skills": [
+    "Graphic Design",
+    "Visual Communication",
+    "Layout Design",
+    "Typography",
+    "Adobe Illustrator",
+    "Storytelling"
+  ]
+};
 projects.find(p=>p.id==='grabfood').caseStudy={
   "about": "Two conceptual advertisements for GrabFood that draw on trending events and familiar Singaporean experiences to promote the convenience of food delivery through humour and wordplay.",
   "process": [
