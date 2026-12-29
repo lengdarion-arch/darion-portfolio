@@ -31,9 +31,57 @@ make('sp-mad-video','SP MAD Promotional Video',2,['video'],'Promotional Video','
 make('business-as-usual','Coffee Run',2,['video'],'Microdrama Production','A four-episode Chinese New Year situational comedy following a daughter’s coffee run for her mother.','Story development and production support.',{video:[['Format','Four short vertical episodes.'],['Story','A seemingly simple coffee run becomes a series of everyday obstacles.'],['Role','Boom operator and camera operator.']]}),
 make('grabfood','GrabFood',2,['graphic'],'Trendjacking Advertisements','Two conceptual advertisements inspired by current affairs and online conversations.','Advertisement concept and creative execution.',{graphic:[['Deliverables','Two conceptual advertisements.'],['Focus','Visual communication and copywriting.']]},[{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/heritage.webp',caption:"Love Heritage, Hate Hassle? — Final advertisement",alt:"Love Heritage, Hate Hassle? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/match.webp',caption:"Match or Meal Time? — Final advertisement",alt:"Match or Meal Time? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hawker-research.webp',caption:"Research — Drama in the Heartlands",alt:"Research — Drama in the Heartlands"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/world-cup-research.webp',caption:"Research — Football Fever",alt:"Research — Football Fever"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hotel-research.webp',caption:"Research — Football fan culture",alt:"Research — Football fan culture"}]),
 make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Graphics','Illustration and packaging graphics for an inclusive kopi-themed card game.','Selected illustrations, typography and packaging graphics.',{graphic:[['Focus','Accessible communication and a recognisable visual system.']]}),
-make('connections-that-care','Connections That Care',3,['graphic'],'Poster Design','Selected campaign posters from a proposed community initiative.','Selected poster design contributions.',{graphic:[['Focus','Human-centred messaging and visual clarity.']]}),
+make('connections-that-care','Connections That Care',3,['graphic'],'Social Awareness Campaign & Poster Design',"A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",'Selected poster design contributions.',{"graphic":[["Human-centred messaging","Challenging stereotypes through relatable everyday experiences."],["Poster design","Combining imagery and copy to communicate social issues."],["Visual storytelling","Highlighting the personal lives of domestic workers beyond their work."],["Integrated communication","Connecting physical posters with digital storytelling through QR codes."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/window-cleaning.webp',caption:"Window cleaning — concept poster (placeholder QR/contact details)",alt:"Window cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/sunday-rest.webp',caption:"Sunday rest day — concept poster (placeholder QR/contact details)",alt:"Sunday rest day — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/breakfast.webp',caption:"Preparing breakfast — concept poster (placeholder QR/contact details)",alt:"Preparing breakfast — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/household-cleaning.webp',caption:"Household cleaning — concept poster (placeholder QR/contact details)",alt:"Household cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/social-media.webp',caption:"Instagram concept mockups — simulated engagement figures",alt:"Instagram concept mockups — simulated engagement figures"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/problem-statement.webp',caption:"Project statement",alt:"Project statement"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/research.webp',caption:"Research findings",alt:"Research findings"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona.webp',caption:"Research persona",alt:"Research persona"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona-challenges.webp',caption:"Persona challenges",alt:"Persona challenges"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/key-insight.webp',caption:"Key insight: greater understanding",alt:"Key insight: greater understanding"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/campaign-concept.webp',caption:"Campaign concept: Learn, Connect and Continue",alt:"Campaign concept: Learn, Connect and Continue"}]),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='connections-that-care').caseStudy={
+  "about": "A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",
+  "process": [
+    {
+      "title": "Campaign focus",
+      "paragraphs": [
+        "The campaign addresses misconceptions surrounding domestic workers’ Sunday gatherings, highlighting their importance as opportunities to rest, reconnect with friends and find a sense of belonging."
+      ]
+    },
+    {
+      "title": "Poster design and messaging",
+      "paragraphs": [
+        "The poster series depicts familiar activities such as preparing breakfast, cleaning windows and maintaining households, alongside how domestic workers spend their rest days. The aim was to encourage viewers to see domestic workers beyond their occupational roles, with QR codes directing them towards personal stories and documentary content."
+      ]
+    },
+    {
+      "title": "Learn, Connect and Continue",
+      "paragraphs": [
+        "The designs supported the campaign’s three stages: Learn, Connect and Continue, raising awareness through education, encouraging interactions through community activities and sustaining connections through ongoing programmes and social media."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Human-centred messaging",
+      "Challenging stereotypes through relatable everyday experiences."
+    ],
+    [
+      "Poster design",
+      "Combining imagery and copy to communicate social issues."
+    ],
+    [
+      "Visual storytelling",
+      "Highlighting the personal lives of domestic workers beyond their work."
+    ],
+    [
+      "Integrated communication",
+      "Connecting physical posters with digital storytelling through QR codes."
+    ]
+  ],
+  "skills": [
+    "Graphic Design",
+    "Visual Communication",
+    "Campaign Development",
+    "Copywriting",
+    "Visual Storytelling"
+  ]
+};
 projects.find(p=>p.id==='melaka-brochure').caseStudy={
   "about": "A travel brochure showcasing Melaka’s cultural heritage, architecture and local experiences through original photography, editorial design and written content.",
   "process": [
