@@ -29,11 +29,53 @@ make('mr-bean','Mr Bean',2,['research'],'Brand Strategy','An academic brand stra
 make('instant-noodles','Singapore Instant Noodle Market',2,['research'],'Market Research','Market analysis and concepts exploring opportunities in Singapore’s instant noodle category.','Secondary research, consumer trend interpretation and concept development.',{research:[['Trends','Healthier convenience, local identity and premium experiences.'],['Concepts','Simply S’pore and A Happy Mee.']]}),
 make('sp-mad-video','SP MAD Promotional Video',2,['video'],'Promotional Video','A student production introducing SP’s Media, Arts & Design experience.','Co-direction and camera work.',{video:[['Concept','A playful reverse-psychology approach to promoting the school.'],['Contribution','Co-director and cameraman.']]}),
 make('business-as-usual','Coffee Run',2,['video'],'Microdrama Production','A four-episode Chinese New Year situational comedy following a daughter’s coffee run for her mother.','Story development and production support.',{video:[['Format','Four short vertical episodes.'],['Story','A seemingly simple coffee run becomes a series of everyday obstacles.'],['Role','Boom operator and camera operator.']]}),
-make('grabfood','GrabFood Advert',2,['graphic'],'Advertising Design','A selected GrabFood advertisement, focused on the visual execution rather than the broader trendjacking campaign.','Advertisement concept and creative execution.',{graphic:[['Deliverable','Selected advertisement.'],['Focus','Visual communication and copywriting.']]}),
+make('grabfood','GrabFood',2,['graphic'],'Trendjacking Advertisements','Two conceptual advertisements inspired by current affairs and online conversations.','Advertisement concept and creative execution.',{graphic:[['Deliverables','Two conceptual advertisements.'],['Focus','Visual communication and copywriting.']]},[{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/heritage.webp',caption:"Love Heritage, Hate Hassle? — Final advertisement",alt:"Love Heritage, Hate Hassle? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/match.webp',caption:"Match or Meal Time? — Final advertisement",alt:"Match or Meal Time? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hawker-research.webp',caption:"Research — Drama in the Heartlands",alt:"Research — Drama in the Heartlands"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/world-cup-research.webp',caption:"Research — Football Fever",alt:"Research — Football Fever"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hotel-research.webp',caption:"Research — Football fan culture",alt:"Research — Football fan culture"}]),
 make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Graphics','Illustration and packaging graphics for an inclusive kopi-themed card game.','Selected illustrations, typography and packaging graphics.',{graphic:[['Focus','Accessible communication and a recognisable visual system.']]}),
 make('connections-that-care','Connections That Care',3,['graphic'],'Poster Design','Selected campaign posters from a proposed community initiative.','Selected poster design contributions.',{graphic:[['Focus','Human-centred messaging and visual clarity.']]}),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='grabfood').caseStudy={
+  "about": "Two conceptual advertisements for GrabFood based on current affairs and online conversations. Both try to incorporate humour, wordplay and familiar everyday situations which can be used to convey the desired message for audiences.",
+  "process": [
+    {
+      "title": "Drama in the Heartlands",
+      "paragraphs": [
+        "A series of disputes involving former actor Huang Yiliang at a local hawker centre became a talking point across social media. Much of the humour surrounding the incident came from the absurdity of so much drama unfolding in a place where people simply go to enjoy a meal.",
+        "This contrast inspired the initial tagline “No Frills. No Thrills. Just a Nice Meal.” The advertisement makes a light-hearted reference to the incident while presenting GrabFood as an alternative for those who prefer to enjoy their meals in peace."
+      ]
+    },
+    {
+      "title": "Football Fever",
+      "paragraphs": [
+        "The second advertisement draws inspiration from the 2026 FIFA World Cup, particularly a viral incident involving Mexican supporters gathering outside England's team hotel late at night.",
+        "The incident brought attention to the lengths football fans would go to support their teams. In Singapore, this enthusiasm often means staying up late to catch live matches with friends and family.",
+        "Leaving halfway through a match to buy supper could mean missing a goal. The initial tagline “Tap in. Tap out. Never miss a goal.” plays on football terminology and the ease of ordering through GrabFood, allowing fans to enjoy their food without missing the action."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Love Heritage, Hate Hassle?",
+      "A humorous take on local hawker centre drama and the simple pleasure of enjoying an uninterrupted meal."
+    ],
+    [
+      "Match or Meal Time?",
+      "Football-inspired wordplay connecting food delivery with late-night viewing habits."
+    ],
+    [
+      "Contextual advertising",
+      "Two approaches to trendjacking that connect current events with everyday consumer needs while keeping the brand relevant to the conversation."
+    ]
+  ],
+  "skills": [
+    "Copywriting",
+    "Advertising",
+    "Graphic Design",
+    "Concept Development",
+    "Visual Communication",
+    "Consumer Behaviour"
+  ]
+};
 projects.find(p=>p.id==='xp-nails').status='client';
 // Distinguish actually produced student work from proposed academic concepts.
 projects.filter(p=>['delete-this-memory','sp-mad-video'].includes(p.id)).forEach(p=>{p.status='student-led'});

@@ -7,12 +7,30 @@ import MediaGallery from './MediaGallery';
 const headings={ad:['Campaign objective','Audience and insight','Concept and executions'],research:['Research objective','Approach and evidence','Key findings and implications'],photo:['Creative direction','Selected imagery','Technical decisions'],graphic:['Design purpose','Visual decisions','Deliverables'],ux:['Problem and audience','Research and design','Interactive experience'],video:['Concept and story','Personal role','Production and output']};
 export default function ProjectPage({project,originDepartment,onBack,onOpenRelated}){
  const [view,setView]=useState(false)
+ const [dark,setDark]=useState(false)
  const [discipline,setDiscipline]=useState(originDepartment&&project.categories.includes(originDepartment)?originDepartment:project.categories[0]);
  useEffect(()=>setDiscipline(originDepartment&&project.categories.includes(originDepartment)?originDepartment:project.categories[0]),[project.id,originDepartment]);
  useEffect(()=>{window.scrollTo?.({top:0,behavior:'instant'})},[project.id,discipline]);
  const bulletPoints=project.sections[discipline]||[];
  const label=getDepartment(discipline)?.name||project.discipline;
  const dateLabel=project.status==='client'?'Client project':project.status==='academic'?'Academic project / Concept work':'Student-led project';
+ if(project.caseStudy){
+  const study=project.caseStudy;
+  return <div className={`project-page detailed-case ${dark?'case-dark':''}`}>
+   <div className="project-chrome"><button className="back-link" onClick={onBack}><ArrowLeft size={17}/> Back</button><button className="case-theme-toggle" aria-pressed={dark} onClick={()=>setDark(d=>!d)}>{dark?'☀ Light mode':'☾ Dark mode'}</button></div>
+   <header className="case-header"><div className="eyebrow">{dateLabel}</div><h1>{project.name}</h1><p className="case-lead">{project.discipline}</p></header>
+   <main className="detailed-case-grid">
+    <div className="detailed-case-media"><MediaGallery media={project.media} title={project.name} discipline={discipline}/></div>
+    <div className="detailed-case-copy">
+      <details open><summary>About</summary><p>{study.about}</p></details>
+      <details open><summary>Creative Process</summary>{study.process.map(part=><div className="case-process-part" key={part.title}><h3>{part.title}</h3>{part.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>)}</details>
+      <details open><summary>Project Highlights</summary><ul>{study.highlights.map(([title,description])=><li key={title}><strong>{title}</strong> — {description}</li>)}</ul></details>
+      <details open><summary>Skills</summary><div className="skill-tags">{study.skills.map(skill=><span key={skill}>{skill}</span>)}</div></details>
+    </div>
+   </main>
+   <footer className="case-footer"><button onClick={onBack}><ArrowLeft size={16}/> Return to {originDepartment?getDepartment(originDepartment)?.short:'Selected Work'}</button><button onClick={()=>onOpenRelated()}>More work <ArrowRight size={16}/></button></footer>
+  </div>;
+ }
  return <div className="project-page"><div className="project-chrome"><button className="back-link" onClick={onBack}><ArrowLeft size={17}/> Back</button><span className="eyebrow">DARION LENG / SELECTED WORK</span><button className="back-link" onClick={()=>onOpenRelated()}>All projects <ArrowUpRight size={15}/></button></div>
  <header className="case-header"><div className="eyebrow">{dateLabel}</div><h1>{project.id==='moving-in-melaka'&&originDepartment==='video'?'Melaka Promo Videos':project.name}</h1><p className="case-lead">{project.summary}</p><div className="skill-tags">{project.categories.map(id=><span key={id}>{getDepartment(id)?.name}</span>)}</div></header>
  <div className="case-hero"><Artwork id={project.id}/><button className="case-hero-label" aria-label="Expand illustrative preview" onClick={()=>setView(true)}>Illustrative preview</button></div>
