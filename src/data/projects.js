@@ -17,7 +17,7 @@ make('spotlight','SPotlight',1,['ux'],'Interactive Experience Design','An out-of
 make('xp-nails','XP Nails',2,['ad'],'Client Social Media Creative','Social media creative work for XP Nails.','Static social media posts.',{ad:[['Deliverable','Selected static social media posts.']]}),
 make('pokepals','PokéPals',1,['ux'],'UX & Interactive Design','An unofficial Pokémon-inspired interactive storefront designed around playful exploration.','Landing page design, interface interactions and prototyping.',{ux:[['Audience','Children aged 6–12.'],['Design goal','Make browsing inviting, discoverable and playful.'],['Experience','Interactive cards, lightweight animation and personalisation ideas.']]}),
 make('moving-in-melaka','Moving in Melaka',1,['photo'],'Travel Photography','A photographic exploration of Melaka’s streets, places and everyday culture.','Travel photography and image selection.',{photo:[['Approach','Document streets, places, crafts and everyday culture.'],['Subject matter','Jonker Street Night Market, Gan Hong Hoe Market and traditional experiences.']]}),
-make('melaka-brochure','Melaka Travel Brochure',1,['graphic'],'Editorial Design','A tourism-inspired brochure presenting Melaka through travel imagery and editorial layout.','Editorial layout and travel photography.',{graphic:[['Deliverable','Travel brochure.'],['Design focus','Editorial hierarchy, travel imagery and readable layouts.']]}),
+make('melaka-brochure','Moving in Melaka',1,['graphic'],'Travel Brochure & Editorial Design',"A travel brochure showcasing Melaka’s cultural heritage, architecture and local experiences through original photography, editorial design and written content.",'Editorial layout, travel photography and written content.',{graphic:[["Travel photography","Capturing Melaka’s local markets, heritage architecture and traditional craftsmanship."],["Editorial design","Creating a distinctive publication through composition, typography and graphic elements."],["Visual storytelling","Selecting and arranging original photographs to showcase different aspects of Melaka."],["Travel copywriting","Complementing the photographs with informative descriptions of locations and cultural experiences."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/cover.webp',caption:"Cover — Moving in Melaka",alt:"Cover — Moving in Melaka"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-04.webp',caption:"Page 4 — Jonker Street Night Market",alt:"Page 4 — Jonker Street Night Market"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-05.webp',caption:"Page 5 — A Street That Transforms After Sunset",alt:"Page 5 — A Street That Transforms After Sunset"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-06.webp',caption:"Page 6 — A Multicultural Feast on the Streets",alt:"Page 6 — A Multicultural Feast on the Streets"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-09.webp',caption:"Page 9 — Gan Hong Hoe Market",alt:"Page 9 — Gan Hong Hoe Market"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-10.webp',caption:"Page 10 — A Market Built on History and Daily Life",alt:"Page 10 — A Market Built on History and Daily Life"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-12.webp',caption:"Page 12 — A Community Rooted in Craft and Familiarity",alt:"Page 12 — A Community Rooted in Craft and Familiarity"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-13.webp',caption:"Page 13 — A Market Full of Senses",alt:"Page 13 — A Market Full of Senses"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-15.webp',caption:"Page 15 — Pottery Making",alt:"Page 15 — Pottery Making"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-17.webp',caption:"Page 17 — Patience and Precision",alt:"Page 17 — Patience and Precision"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-18.webp',caption:"Page 18 — Function Meets Creativity",alt:"Page 18 — Function Meets Creativity"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-20.webp',caption:"Page 20 — Peranakan Sandal Making",alt:"Page 20 — Peranakan Sandal Making"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-21.webp',caption:"Page 21 — A Living Symbol of Art and Elegance",alt:"Page 21 — A Living Symbol of Art and Elegance"}]),
 make('melaka-promo-videos','Melaka Promo Videos',1,['video'],'Travel Video Production','Two short promotional videos showcasing Melaka.','Travel video production and editing.',{video:[['Deliverables','Two short travel videos presented together.'],['Production focus','Shot selection, pacing and colour continuity.']]}),
 make('toastology','Toastology',1,['graphic'],'An Illustrated Guide to Kaya Toast',"An illustrated infographic exploring kaya toast as a familiar part of Singapore’s food culture, presenting information through playful visuals and an approachable layout.",'Infographic design, illustration, mascot development and visual storytelling.',{graphic:[["Toasty","A mascot designed to bring personality to the infographic."],["Local identity","A National Day inspired visual direction celebrating Singapore’s breakfast culture."],["Information design","Combining illustration, typography and layout to communicate information clearly."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/toastology/final.webp',caption:"Toastology — Final infographic",alt:"Toastology — Final infographic"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/background.webp',caption:"Creative process — Background pattern",alt:"Creative process — Background pattern"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/layout.webp',caption:"Creative process — Layout and colour palette",alt:"Creative process — Layout and colour palette"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/illustrations.webp',caption:"Creative process — Illustrated icons and ingredients",alt:"Creative process — Illustrated icons and ingredients"}]),
 make('wellplayed','WellPlayed',1,['graphic'],'Card Game & Visual Identity',"WellPlayed is a multiplayer card game that combines wellness and play, encouraging healthier routines, face-to-face interaction and a better balance between digital and offline activities. Players use activity cards to build shared routines, complete challenges and earn points through activities such as badminton, painting and cardio boxing.",'Card graphics, visual identity and selected design elements.',{graphic:[["Wellness through play","Turning everyday activities into interactive challenges that encourage healthier habits."],["Card design","Combining recognisable illustrations, typography and colour to communicate activities clearly."],["Visual identity","Developing a cohesive and approachable appearance that reflects the game's focus on wellness."],["Physical prototyping","Bringing the concept to life through playable cards and a demonstration booth."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/game-box.webp',caption:"Finished game box — Physical prototype",alt:"Finished game box — Physical prototype"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/poster.webp',caption:"WellPlayed — Exhibition promotional poster",alt:"WellPlayed — Exhibition promotional poster"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/football.webp',caption:"Physical activity card — Football",alt:"Physical activity card — Football"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/painting.webp',caption:"Mental activity card — Painting illustration",alt:"Mental activity card — Painting illustration"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/wild-card.webp',caption:"Wild card — Design template",alt:"Wild card — Design template"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/card-backs.webp',caption:"WellPlayed branding — Card back print sheet",alt:"WellPlayed branding — Card back print sheet"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/participation-cards.webp',caption:"Illustrated participation cards — Print sheet",alt:"Illustrated participation cards — Print sheet"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/prototype-set.webp',caption:"Printed cards and packaging — Physical prototype",alt:"Printed cards and packaging — Physical prototype"}]),
@@ -34,6 +34,50 @@ make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Graphics','
 make('connections-that-care','Connections That Care',3,['graphic'],'Poster Design','Selected campaign posters from a proposed community initiative.','Selected poster design contributions.',{graphic:[['Focus','Human-centred messaging and visual clarity.']]}),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='melaka-brochure').caseStudy={
+  "about": "A travel brochure showcasing Melaka’s cultural heritage, architecture and local experiences through original photography, editorial design and written content.",
+  "process": [
+    {
+      "title": "The study trip",
+      "paragraphs": [
+        "During a study trip to Melaka, I photographed various locations and cultural experiences, including the bustling Jonker Street Night Market, the daily activities at Gan Hong Hoe Market, traditional pottery-making and handmade Peranakan sandals."
+      ]
+    },
+    {
+      "title": "Editorial layout and visual identity",
+      "paragraphs": [
+        "When putting together the brochure, I selected photographs that best represented each experience and arranged them alongside short descriptions. I wanted each section to have its own character while maintaining a consistent visual identity throughout the brochure.",
+        "I paid particular attention to the sizing and placement of photographs, typography and graphic elements, giving the brochure a distinctive look while ensuring the content remained easy to follow. I used zebra-crossing stripes as a recurring graphic motif to represent the journey through Melaka."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Travel photography",
+      "Capturing Melaka’s local markets, heritage architecture and traditional craftsmanship."
+    ],
+    [
+      "Editorial design",
+      "Creating a distinctive publication through composition, typography and graphic elements."
+    ],
+    [
+      "Visual storytelling",
+      "Selecting and arranging original photographs to showcase different aspects of Melaka."
+    ],
+    [
+      "Travel copywriting",
+      "Complementing the photographs with informative descriptions of locations and cultural experiences."
+    ]
+  ],
+  "skills": [
+    "Editorial Design",
+    "Layout Design",
+    "Typography",
+    "Travel Photography",
+    "Visual Storytelling",
+    "Copywriting"
+  ]
+};
 projects.find(p=>p.id==='wellplayed').caseStudy={
   "about": "WellPlayed is a multiplayer card game that combines wellness and play, encouraging healthier routines, face-to-face interaction and a better balance between digital and offline activities. Players use activity cards to build shared routines, complete challenges and earn points through activities such as badminton, painting and cardio boxing.",
   "process": [
