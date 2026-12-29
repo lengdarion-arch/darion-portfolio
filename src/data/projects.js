@@ -30,10 +30,59 @@ make('instant-noodles','Singapore Instant Noodle Market',2,['research'],'Market 
 make('sp-mad-video','SP MAD Promotional Video',2,['video'],'Promotional Video','A student production introducing SP’s Media, Arts & Design experience.','Co-direction and camera work.',{video:[['Concept','A playful reverse-psychology approach to promoting the school.'],['Contribution','Co-director and cameraman.']]}),
 make('business-as-usual','Coffee Run',2,['video'],'Microdrama Production','A four-episode Chinese New Year situational comedy following a daughter’s coffee run for her mother.','Story development and production support.',{video:[['Format','Four short vertical episodes.'],['Story','A seemingly simple coffee run becomes a series of everyday obstacles.'],['Role','Boom operator and camera operator.']]}),
 make('grabfood','GrabFood',2,['graphic'],'Trendjacking Advertisements','Two conceptual advertisements inspired by current affairs and online conversations.','Advertisement concept and creative execution.',{graphic:[['Deliverables','Two conceptual advertisements.'],['Focus','Visual communication and copywriting.']]},[{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/heritage.webp',caption:"Love Heritage, Hate Hassle? — Final advertisement",alt:"Love Heritage, Hate Hassle? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/match.webp',caption:"Match or Meal Time? — Final advertisement",alt:"Match or Meal Time? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hawker-research.webp',caption:"Research — Drama in the Heartlands",alt:"Research — Drama in the Heartlands"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/world-cup-research.webp',caption:"Research — Football Fever",alt:"Research — Football Fever"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hotel-research.webp',caption:"Research — Football fan culture",alt:"Research — Football fan culture"}]),
-make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Graphics','Illustration and packaging graphics for an inclusive kopi-themed card game.','Selected illustrations, typography and packaging graphics.',{graphic:[['Focus','Accessible communication and a recognisable visual system.']]}),
+make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Illustration & Packaging Design',"Your Kopi Kompanion is a coffee-themed guessing card game designed to encourage social interaction among seniors through familiar local kopitiam drinks, bringing people together through play, conversation and shared memories.",'Selected illustrations, typography and packaging graphics.',{"graphic":[["Card illustration","Creating recognisable visuals representing familiar kopitiam drinks."],["Accessible design","Using clear layouts and multilingual content to accommodate different players."],["Packaging design","Developing a cohesive visual identity inspired by local coffee culture."],["Physical prototyping","Bringing the card designs and packaging together into a physical product."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/packaging-artwork.webp',caption:"Final packaging artwork — kopi mascot",alt:"Final packaging artwork — kopi mascot"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/multilingual-cards.webp',caption:"Drink illustrations and multilingual answer cards",alt:"Drink illustrations and multilingual answer cards"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/concept.webp',caption:"Initial card game concept",alt:"Initial card game concept"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/first-prototype.webp',caption:"First physical prototype",alt:"First physical prototype"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/revised-cards.webp',caption:"Revised prototype with cards",alt:"Revised prototype with cards"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/revised-box.webp',caption:"Revised packaging prototype",alt:"Revised packaging prototype"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/design-development.webp',caption:"Design process, gameplay and feedback",alt:"Design process, gameplay and feedback"}]),
 make('connections-that-care','Connections That Care',3,['graphic'],'Social Awareness Campaign & Poster Design',"A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",'Selected poster design contributions.',{"graphic":[["Human-centred messaging","Challenging stereotypes through relatable everyday experiences."],["Poster design","Combining imagery and copy to communicate social issues."],["Visual storytelling","Highlighting the personal lives of domestic workers beyond their work."],["Integrated communication","Connecting physical posters with digital storytelling through QR codes."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/window-cleaning.webp',caption:"Window cleaning — concept poster (placeholder QR/contact details)",alt:"Window cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/sunday-rest.webp',caption:"Sunday rest day — concept poster (placeholder QR/contact details)",alt:"Sunday rest day — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/breakfast.webp',caption:"Preparing breakfast — concept poster (placeholder QR/contact details)",alt:"Preparing breakfast — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/household-cleaning.webp',caption:"Household cleaning — concept poster (placeholder QR/contact details)",alt:"Household cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/social-media.webp',caption:"Instagram concept mockups — simulated engagement figures",alt:"Instagram concept mockups — simulated engagement figures"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/problem-statement.webp',caption:"Project statement",alt:"Project statement"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/research.webp',caption:"Research findings",alt:"Research findings"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona.webp',caption:"Research persona",alt:"Research persona"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona-challenges.webp',caption:"Persona challenges",alt:"Persona challenges"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/key-insight.webp',caption:"Key insight: greater understanding",alt:"Key insight: greater understanding"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/campaign-concept.webp',caption:"Campaign concept: Learn, Connect and Continue",alt:"Campaign concept: Learn, Connect and Continue"}]),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='kopi-kompanion').caseStudy={
+  "about": "Your Kopi Kompanion is a coffee-themed guessing card game designed to encourage social interaction among seniors through familiar local kopitiam drinks, bringing people together through play, conversation and shared memories.",
+  "process": [
+    {
+      "title": "Gameplay and accessibility",
+      "paragraphs": [
+        "Inspired by familiar card games such as Snap and UNO, the game uses illustrated clues to help players identify different kopitiam drinks. Multilingual answers and customisable wild cards were incorporated to make the game more accessible."
+      ]
+    },
+    {
+      "title": "Visual direction",
+      "paragraphs": [
+        "The visual direction centred on recognisable drink illustrations, clear typography and a warm beige-and-brown colour palette inspired by local coffee culture."
+      ]
+    },
+    {
+      "title": "Packaging refinement",
+      "paragraphs": [
+        "Following feedback, the packaging was refined into a sturdier box featuring a playful kopi mascot, giving the game a more distinctive and approachable identity."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Card illustration",
+      "Creating recognisable visuals representing familiar kopitiam drinks."
+    ],
+    [
+      "Accessible design",
+      "Using clear layouts and multilingual content to accommodate different players."
+    ],
+    [
+      "Packaging design",
+      "Developing a cohesive visual identity inspired by local coffee culture."
+    ],
+    [
+      "Physical prototyping",
+      "Bringing the card designs and packaging together into a physical product."
+    ]
+  ],
+  "skills": [
+    "Graphic Design",
+    "Illustration",
+    "Packaging Design",
+    "Typography",
+    "Visual Communication",
+    "Inclusive Design"
+  ]
+};
 projects.find(p=>p.id==='connections-that-care').caseStudy={
   "about": "A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",
   "process": [
