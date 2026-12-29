@@ -35,21 +35,20 @@ make('connections-that-care','Connections That Care',3,['graphic'],'Poster Desig
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
 projects.find(p=>p.id==='grabfood').caseStudy={
-  "about": "Two conceptual advertisements for GrabFood based on current affairs and online conversations. Both try to incorporate humour, wordplay and familiar everyday situations which can be used to convey the desired message for audiences.",
+  "about": "Two conceptual advertisements for GrabFood that draw on trending events and familiar Singaporean experiences to promote the convenience of food delivery through humour and wordplay.",
   "process": [
     {
       "title": "Drama in the Heartlands",
       "paragraphs": [
-        "A series of disputes involving former actor Huang Yiliang at a local hawker centre became a talking point across social media. Much of the humour surrounding the incident came from the absurdity of so much drama unfolding in a place where people simply go to enjoy a meal.",
-        "This contrast inspired the initial tagline “No Frills. No Thrills. Just a Nice Meal.” The advertisement makes a light-hearted reference to the incident while presenting GrabFood as an alternative for those who prefer to enjoy their meals in peace."
+        "The disputes involving former actor Huang Yiliang at a local hawker centre sparked widespread discussion and humour online. The incident presented an opportunity to highlight how GrabFood allows consumers to enjoy their favourite hawker meals without the inconveniences of dining out.",
+        "The headline “Love Heritage, Hate Hassle?” plays on Singaporeans’ appreciation for hawker culture while promoting the convenience of GrabFood’s Hawker Centre 2.0 initiative."
       ]
     },
     {
       "title": "Football Fever",
       "paragraphs": [
-        "The second advertisement draws inspiration from the 2026 FIFA World Cup, particularly a viral incident involving Mexican supporters gathering outside England's team hotel late at night.",
-        "The incident brought attention to the lengths football fans would go to support their teams. In Singapore, this enthusiasm often means staying up late to catch live matches with friends and family.",
-        "Leaving halfway through a match to buy supper could mean missing a goal. The initial tagline “Tap in. Tap out. Never miss a goal.” plays on football terminology and the ease of ordering through GrabFood, allowing fans to enjoy their food without missing the action."
+        "Inspired by a viral incident involving Mexican supporters disturbing the England team outside their hotel, the second advertisement draws on the excitement surrounding the 2026 FIFA World Cup.",
+        "With Singaporean football fans staying up late to catch live matches, leaving to purchase supper could mean missing important moments. The headline “Match or Meal Time?” highlights this familiar dilemma, positioning GrabFood as a convenient way to enjoy both without interruption."
       ]
     }
   ],
@@ -60,7 +59,7 @@ projects.find(p=>p.id==='grabfood').caseStudy={
     ],
     [
       "Match or Meal Time?",
-      "Football-inspired wordplay connecting food delivery with late-night viewing habits."
+      "Wordplay inspired by football, connecting food delivery with late night viewing habits."
     ],
     [
       "Contextual advertising",
