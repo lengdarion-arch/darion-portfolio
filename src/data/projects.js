@@ -47,7 +47,23 @@ make('product-photography','Product Photography',1,['photo'],'Studio Photography
 make('portrait-photography','Portrait & Model Photography',1,['photo'],'Studio Photography','Selected formal and casual portrait photographs.','Studio portrait photography and direction.',{photo:[['Focus','Lighting, expression, posing and framing.']]}),
 make('delete-this-memory','Delete This Memory',2,['video'],'Student Content Production','A student-led social media channel built around relatable stories and media literacy.','Video editing, thumbnails, carousels, production support and performance analysis.',{video:[['Role','Editor & Analyst.'],['Production','Short-form video editing and supporting production work.'],['Analysis','Use post performance to inform later creative decisions.']],graphic:[['Deliverables','Selected thumbnails and carousel graphics.']]}),
 make('home-at-hokkien','Home@Hokkien',2,['research'],'Primary Research','Research into Hokkien heritage and food to inform an interactive cultural experience.','Primary research and research synthesis.',{research:[['Focus','Understand Hokkien heritage through food and cultural storytelling.'],['Application','Use research findings to inform the experience.']]}),
-make('mr-bean','Mr Bean',2,['research'],'Brand Strategy','An academic brand strategy exercise exploring a proposed expansion into Bangkok.','Brand analysis, competitor consideration and market assessment.',{research:[['Objective','Explore positioning opportunities in a new market.'],['Approach','Brand and competitor analysis with market considerations.']]}),
+make('mr-bean','Mr Bean',2,['research'],'Brand Analysis & International Expansion',"An unofficial study of how Mr Bean built its brand identity in Singapore and how its existing strengths could be applied to a new market in Bangkok, Thailand.",'Brand analysis, consumer research and proposed market expansion strategy.',{"research":[["Brand analysis","Understanding Mr Bean’s identity, evolution and marketing approach."],["Consumer research","Exploring brand perceptions through surveys and perceptual mapping."],["Market expansion","Identifying opportunities for Mr Bean in Bangkok."],["Campaign localisation","Adapting the brand experience to Thai culture through creative marketing initiatives."]]},[
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/01-cover.webp',caption:"Brand analysis — proposal cover",alt:"Brand analysis — proposal cover"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/03-origins.webp',caption:"Mr Bean’s beginnings",alt:"Mr Bean’s beginnings"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/04-growth.webp',caption:"Brand growth and product offerings",alt:"Brand growth and product offerings"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/06-products.webp',caption:"Product presentation",alt:"Product presentation"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/07-identity.webp',caption:"Visual identity and product innovation",alt:"Visual identity and product innovation"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/08-personality.webp',caption:"Brand personality",alt:"Brand personality"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/10-campaign.webp',caption:"Bean It & Sure-Win It campaign",alt:"Bean It & Sure-Win It campaign"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/12-local-marketing.webp',caption:"Health and local culture in marketing",alt:"Health and local culture in marketing"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/15-survey.webp',caption:"Consumer survey findings",alt:"Consumer survey findings"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/16-perceptual-map.webp',caption:"Competitive perceptual map",alt:"Competitive perceptual map"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/19-bangkok.webp',caption:"Bangkok market selection",alt:"Bangkok market selection"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/20-demographics.webp',caption:"Target market demographics",alt:"Target market demographics"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/21-songkran.webp',caption:"Songkran launch concept",alt:"Songkran launch concept"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/23-social-media.webp',caption:"Social media campaign mock-up",alt:"Social media campaign mock-up"},
+{type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/24-tuk-tuk.webp',caption:"Promotional tuk-tuk concept",alt:"Promotional tuk-tuk concept"}
+]),
 make('instant-noodles','Singapore Instant Noodle Market',2,['research'],'Market Research','Market analysis and concepts exploring opportunities in Singapore’s instant noodle category.','Secondary research, consumer trend interpretation and concept development.',{research:[['Trends','Healthier convenience, local identity and premium experiences.'],['Concepts','Simply S’pore and A Happy Mee.']]}),
 make('sp-mad-video','SP MAD Promotional Video',2,['video'],'Promotional Video','A student production introducing SP’s Media, Arts & Design experience.','Co-direction and camera work.',{video:[['Concept','A playful reverse-psychology approach to promoting the school.'],['Contribution','Co-director and cameraman.']]}),
 make('business-as-usual','Coffee Run',2,['video'],'Microdrama Production','A four-episode Chinese New Year situational comedy following a daughter’s coffee run for her mother.','Story development and production support.',{video:[['Format','Four short vertical episodes.'],['Story','A seemingly simple coffee run becomes a series of everyday obstacles.'],['Role','Boom operator and camera operator.']]}),
@@ -56,6 +72,56 @@ make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Illustratio
 make('connections-that-care','Connections That Care',3,['graphic'],'Social Awareness Campaign & Poster Design',"A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",'Selected poster design contributions.',{"graphic":[["Human-centred messaging","Challenging stereotypes through relatable everyday experiences."],["Poster design","Combining imagery and copy to communicate social issues."],["Visual storytelling","Highlighting the personal lives of domestic workers beyond their work."],["Integrated communication","Connecting physical posters with digital storytelling through QR codes."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/window-cleaning.webp',caption:"Window cleaning — concept poster (placeholder QR/contact details)",alt:"Window cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/sunday-rest.webp',caption:"Sunday rest day — concept poster (placeholder QR/contact details)",alt:"Sunday rest day — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/breakfast.webp',caption:"Preparing breakfast — concept poster (placeholder QR/contact details)",alt:"Preparing breakfast — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/household-cleaning.webp',caption:"Household cleaning — concept poster (placeholder QR/contact details)",alt:"Household cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/social-media.webp',caption:"Instagram concept mockups — simulated engagement figures",alt:"Instagram concept mockups — simulated engagement figures"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/problem-statement.webp',caption:"Project statement",alt:"Project statement"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/research.webp',caption:"Research findings",alt:"Research findings"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona.webp',caption:"Research persona",alt:"Research persona"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona-challenges.webp',caption:"Persona challenges",alt:"Persona challenges"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/key-insight.webp',caption:"Key insight: greater understanding",alt:"Key insight: greater understanding"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/campaign-concept.webp',caption:"Campaign concept: Learn, Connect and Continue",alt:"Campaign concept: Learn, Connect and Continue"}]),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='mr-bean').caseStudy={
+  "about": "An unofficial study of how Mr Bean built its brand identity in Singapore and how its existing strengths could be applied to a new market in Bangkok, Thailand.",
+  "processLabel": "Research & Strategy Process",
+  "process": [
+    {
+      "title": "Brand identity and positioning",
+      "paragraphs": [
+        "I explored how Mr Bean grew from a local soya bean stall into an international brand, looking at how its playful mascot, healthier product offerings and locally inspired campaigns reflect its friendly personality and Singaporean roots. A consumer survey and perceptual map were also developed to assess its competitive positioning."
+      ]
+    },
+    {
+      "title": "Market selection",
+      "paragraphs": [
+        "Bangkok was selected for its vibrant food culture, tourism appeal and growing interest in healthier food options."
+      ]
+    },
+    {
+      "title": "Songkran launch strategy",
+      "paragraphs": [
+        "To introduce Mr Bean to the Thai market, I proposed a Songkran-themed launch featuring social media promotions, locally inspired flavours and repurposed tuk-tuks distributing complimentary refreshments during the festival."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Brand analysis",
+      "Understanding Mr Bean’s identity, evolution and marketing approach."
+    ],
+    [
+      "Consumer research",
+      "Exploring brand perceptions through surveys and perceptual mapping."
+    ],
+    [
+      "Market expansion",
+      "Identifying opportunities for Mr Bean in Bangkok."
+    ],
+    [
+      "Campaign localisation",
+      "Adapting the brand experience to Thai culture through creative marketing initiatives."
+    ]
+  ],
+  "skills": [
+    "Brand Strategy",
+    "Market Research",
+    "Consumer Insights",
+    "Strategic Planning",
+    "Campaign Development",
+    "Copywriting"
+  ]
+};
 projects.find(p=>p.id==='pokepals').caseStudy={
   "about": "PokéPals is an unofficial Pokémon-themed e-commerce landing page concept designed for children aged 6–12. It encourages playful discovery of Pokémon plushies through character-led storytelling, interactive product showcases and a shopping experience centred on choosing a companion.",
   "process": [
