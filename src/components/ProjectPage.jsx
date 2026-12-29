@@ -7,7 +7,7 @@ import MediaGallery from './MediaGallery';
 const headings={ad:['Campaign objective','Audience and insight','Concept and executions'],research:['Research objective','Approach and evidence','Key findings and implications'],photo:['Creative direction','Selected imagery','Technical decisions'],graphic:['Design purpose','Visual decisions','Deliverables'],ux:['Problem and audience','Research and design','Interactive experience'],video:['Concept and story','Personal role','Production and output']};
 export default function ProjectPage({project,originDepartment,onBack,onOpenRelated}){
  const [view,setView]=useState(false)
- const [dark,setDark]=useState(false)
+ const [dark,setDark]=useState(true)
  const [discipline,setDiscipline]=useState(originDepartment&&project.categories.includes(originDepartment)?originDepartment:project.categories[0]);
  useEffect(()=>setDiscipline(originDepartment&&project.categories.includes(originDepartment)?originDepartment:project.categories[0]),[project.id,originDepartment]);
  useEffect(()=>{window.scrollTo?.({top:0,behavior:'instant'})},[project.id,discipline]);
