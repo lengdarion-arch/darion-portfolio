@@ -31,7 +31,6 @@ export default function ProjectPage({project,originDepartment,onBack,onOpenRelat
       <details open><summary>Skills</summary><div className="skill-tags">{study.skills.map(skill=><span key={skill}>{skill}</span>)}</div></details>
     </div>
    </main>
-   {study.prototypeLink&&<section className="case-bottom-prototype" aria-label="Interactive prototype"><div className="gallery-top"><h3>Interactive prototype</h3><a href={study.prototypeLink} target="_blank" rel="noopener noreferrer" className="back-link">Open in Figma <ArrowUpRight size={16}/></a></div><iframe title={`${project.name} interactive Figma prototype`} src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(study.prototypeLink)}`} loading="lazy" allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><p>Explore the original prototype or open it in Figma if the embedded preview is unavailable.</p></section>}
    <footer className="case-footer"><button onClick={onBack}><ArrowLeft size={16}/> Return to {originDepartment?getDepartment(originDepartment)?.short:'Selected Work'}</button><button onClick={()=>onOpenRelated()}>More work <ArrowRight size={16}/></button></footer>
   </div>;
  }
