@@ -12,7 +12,21 @@ const make=(id,name,tier,categories,discipline,summary,contribution,sections={},
 export const projects=[
 make('adidas','Adidas',1,['ad'],'Integrated Campaign','A proposed campaign celebrating the everyday choices that help people see themselves as athletes.','Campaign strategy, audience insight development and advertising ideas.',{ad:[['Challenge','Position Adidas as a brand for everyday athletes.'],['Audience','Young adults aged 18–30 balancing activity with busy routines.'],['Insight','Small achievements help develop confidence and an athletic identity.'],['Creative direction','Celebrate progress through ordinary moments of movement.']],research:[['Objective','Understand motivations and barriers to everyday exercise.'],['Focus','Confidence, resilience, consistent habits and time constraints.'],['Application','Connect audience insights with the campaign message.']]}),
 make('handle-with-care','Handle With Care',1,['ad'],'Integrated Campaign','A proposed retail kindness campaign encouraging considerate, respectful and mindful shopping.','Campaign strategy and selected visual and digital executions.',{ad:[['Objective','Encourage responsible conduct in retail spaces.'],['Campaign pillars','Shop Considerately, Shop Respectfully and Shop Mindfully.'],['Direction','Make small acts of retail responsibility easy to recognise and practise.']],research:[['Behavioural barriers','Convenience, complacency, learned habits and limited awareness.'],['Application','Use insights to shape campaign touchpoints.']],graphic:[['Visual approach','Friendly retail-focused visuals and an approachable campaign character.'],['Deliverables','Selected mock advertisements and digital touchpoints.']]}),
-make('nintendo','Nintendo',1,['research'],'Consumer Research','Consumer research into gaming preferences, brand perceptions and buying decisions.','Survey and interview analysis, research synthesis and campaign ideation.',{research:[['Approach','Consumer surveys, interviews and secondary research.'],['Affordability','Perceived value influences purchase consideration.'],['Connectivity','Social play and shared experiences contribute to appeal.'],['Exclusivity','Familiar franchises and exclusive experiences differentiate the brand.']],ad:[['SwitchSafari','An interactive discovery and multiplayer campaign concept.'],['Switch Replay','A personalised year-end gaming recap concept.']]}),
+make("nintendo","Nintendo",1,["research"],"Consumer Research & Campaign Strategy","An unofficial research project examining Nintendo’s position in the gaming industry, consumer purchasing behaviour and opportunities to strengthen brand engagement and loyalty.","Survey and interview analysis, research synthesis and campaign ideation.",{"research":[["Consumer research","Understanding gaming habits, spending preferences and purchasing motivations."],["Brand analysis","Identifying Nintendo’s competitive strengths and opportunities for growth."],["Strategic planning","Connecting consumer needs with relevant marketing opportunities."],["Campaign development","Creating interactive experiences informed by research findings."]]},[
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/01-cover.webp',caption:"Nintendo consumer research",alt:"Nintendo consumer research"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/02-perceptual-map.webp',caption:"Competitive positioning",alt:"Competitive positioning"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/03-value.webp',caption:"Value-conscious spending",alt:"Value-conscious spending"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/04-social-gaming.webp',caption:"Social gaming and community engagement",alt:"Social gaming and community engagement"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/05-exclusive-games.webp',caption:"Exclusive franchises and personalised experiences",alt:"Exclusive franchises and personalised experiences"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/06-survey-methods.webp',caption:"Survey methodology",alt:"Survey methodology"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/07-word-cloud.webp',caption:"Nintendo brand associations",alt:"Nintendo brand associations"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/08-media-channels.webp',caption:"Preferred channels for Nintendo updates",alt:"Preferred channels for Nintendo updates"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/09-differentiation.webp',caption:"Nintendo’s perceived differentiation",alt:"Nintendo’s perceived differentiation"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/10-competitor-comparison.webp',caption:"Comparison with PlayStation and Xbox",alt:"Comparison with PlayStation and Xbox"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/11-switchsafari-stages.webp',caption:"SwitchSafari campaign stages",alt:"SwitchSafari campaign stages"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/12-switchsafari.webp',caption:"SwitchSafari campaign mockup",alt:"SwitchSafari campaign mockup"},
+{type:'image',src:import.meta.env.BASE_URL+'media/nintendo/13-switch-replay.webp',caption:"Switch Replay campaign mockup",alt:"Switch Replay campaign mockup"}
+]),
 make('spotlight','SPotlight',1,['ux'],'OOH Concept & Digital Prototype',"SPotlight is a proposed interactive digital campus directory for Singapore Polytechnic, combining real-time event promotion, campus navigation and environmental awareness within an out-of-home advertising experience.",'Experience planning and interactive prototype development.',{"ux":[["Creative concept development","Transforming an OOH advertising medium into a multifunctional campus directory."],["Experience planning","Connecting event discovery, facility bookings and campus navigation."],["Interactive prototyping","Demonstrating how students could navigate and interact with the proposed interface."],["Environmental awareness","Incorporating route options based on shade, shelter and accessibility."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/overview.webp',caption:"SPotlight — proposal overview",alt:"SPotlight — proposal overview"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/location.webp',caption:"Proposed campus terminal locations",alt:"Proposed campus terminal locations"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/technology.webp',caption:"Proposed technology and environmental sensors",alt:"Proposed technology and environmental sensors"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/navigation.webp',caption:"3D directory, smart routes and environmental insights",alt:"3D directory, smart routes and environmental insights"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/event-marketing.webp',caption:"Event marketing and participation",alt:"Event marketing and participation"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/operation.webp',caption:"Interactive operation cycle",alt:"Interactive operation cycle"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/dmc-application.webp',caption:"Digital media and communications application",alt:"Digital media and communications application"},{type:'image',src:import.meta.env.BASE_URL+'media/spotlight/sdg-alignment.webp',caption:"SDG 13 and 15 alignment",alt:"SDG 13 and 15 alignment"}]),
 make('xp-nails','XP Nails',2,['ad'],'Client Social Media Creative','Social media creative work for XP Nails.','Static social media posts.',{ad:[['Deliverable','Selected static social media posts.']]}),
 make('pokepals','PokéPals',1,['ux'],'Interactive E-Commerce Experience',"PokéPals is an unofficial Pokémon-themed e-commerce landing page concept designed for children aged 6–12. It encourages playful discovery of Pokémon plushies through character-led storytelling, interactive product showcases and a shopping experience centred on choosing a companion.",'Landing page design, copywriting, interaction design and Figma prototyping.',{"ux":[["Audience-centred design","Designing a playful browsing experience for children aged 6–12, while considering the role of parents in purchasing decisions."],["Visual storytelling","Using character-led compositions, colour, themed copy and recurring Poké Ball motifs to build a consistent identity."],["E-commerce experience","Presenting featured collections, personalisation, product prices, seasonal deals, benefits and mock reviews within a cohesive landing page."],["Interactive prototyping","Demonstrating animated reveals, carousel navigation, pop-ups and transitions in Figma."]]},[
@@ -46,7 +60,17 @@ make('wellplayed','WellPlayed',1,['graphic'],'Card Game & Visual Identity',"Well
 make('product-photography','Product Photography',1,['photo'],'Studio Photography','Selected studio product photographs with attention to lighting, composition and detail.','Product lighting, photography and image selection.',{photo:[['Focus','Shape, material, product detail and controlled highlights.']]}),
 make('portrait-photography','Portrait & Model Photography',1,['photo'],'Studio Photography','Selected formal and casual portrait photographs.','Studio portrait photography and direction.',{photo:[['Focus','Lighting, expression, posing and framing.']]}),
 make('delete-this-memory','Delete This Memory',2,['video'],'Student Content Production','A student-led social media channel built around relatable stories and media literacy.','Video editing, thumbnails, carousels, production support and performance analysis.',{video:[['Role','Editor & Analyst.'],['Production','Short-form video editing and supporting production work.'],['Analysis','Use post performance to inform later creative decisions.']],graphic:[['Deliverables','Selected thumbnails and carousel graphics.']]}),
-make('home-at-hokkien','Home@Hokkien',2,['research'],'Primary Research','Research into Hokkien heritage and food to inform an interactive cultural experience.','Primary research and research synthesis.',{research:[['Focus','Understand Hokkien heritage through food and cultural storytelling.'],['Application','Use research findings to inform the experience.']]}),
+make("home-at-hokkien","Home@Hokkien",2,["research"],"Primary Research & Cultural Insights","Home@Hokkien is a research project looking at how younger Singaporeans connect with Hokkien culture and how familiar local dishes can encourage greater interest in their heritage.","Primary and secondary research, interview analysis, affinity mapping and concept development.",{"research":[["Primary research","Gathering perspectives through interviews across generations."],["Secondary research","Studying the history and evolution of Hokkien culture."],["Research synthesis","Grouping interview responses to identify recurring themes and insights."],["Concept development","Turning research findings into a cultural initiative centred on food and family."]]},[
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/01-bak-kut-teh.webp',caption:"Bak Kut Teh: dish of focus",alt:"Bak Kut Teh: dish of focus"},
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/02-hokkien-culture.webp',caption:"Why Hokkien culture?",alt:"Why Hokkien culture?"},
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/03-qualities.webp',caption:"Cultural qualities",alt:"Cultural qualities"},
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/04-research-question.webp',caption:"Research question",alt:"Research question"},
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/05-interviews.webp',caption:"Interview participant profiles",alt:"Interview participant profiles"},
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/06-methodology.webp',caption:"Primary research rationale",alt:"Primary research rationale"},
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/07-affinity-map.webp',caption:"Affinity mapping",alt:"Affinity mapping"},
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/08-insight.webp',caption:"Key cultural insight",alt:"Key cultural insight"},
+{type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/09-home-hokkien.webp',caption:"Home@Hokkien workshop concept",alt:"Home@Hokkien workshop concept"}
+]),
 make('mr-bean','Mr Bean',2,['research'],'Brand Analysis & International Expansion',"An unofficial study of how Mr Bean built its brand identity in Singapore and how its existing strengths could be applied to a new market in Bangkok, Thailand.",'Brand analysis, consumer research and proposed market expansion strategy.',{"research":[["Brand analysis","Understanding Mr Bean’s identity, evolution and marketing approach."],["Consumer research","Exploring brand perceptions through surveys and perceptual mapping."],["Market expansion","Identifying opportunities for Mr Bean in Bangkok."],["Campaign localisation","Adapting the brand experience to Thai culture through creative marketing initiatives."]]},[
 {type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/01-cover.webp',caption:"Brand analysis — proposal cover",alt:"Brand analysis — proposal cover"},
 {type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/03-origins.webp',caption:"Mr Bean’s beginnings",alt:"Mr Bean’s beginnings"},
@@ -64,7 +88,15 @@ make('mr-bean','Mr Bean',2,['research'],'Brand Analysis & International Expansio
 {type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/23-social-media.webp',caption:"Social media campaign mock-up",alt:"Social media campaign mock-up"},
 {type:'image',src:import.meta.env.BASE_URL+'media/mr-bean/24-tuk-tuk.webp',caption:"Promotional tuk-tuk concept",alt:"Promotional tuk-tuk concept"}
 ]),
-make('instant-noodles','Singapore Instant Noodle Market',2,['research'],'Market Research','Market analysis and concepts exploring opportunities in Singapore’s instant noodle category.','Secondary research, consumer trend interpretation and concept development.',{research:[['Trends','Healthier convenience, local identity and premium experiences.'],['Concepts','Simply S’pore and A Happy Mee.']]}),
+make("instant-noodles","Singapore Instant Noodle Market",2,["research"],"Market Research & Product Strategy","A research project examining Singapore’s instant noodle market, changing consumer preferences and opportunities for new brands entering the industry.","Secondary research, consumer trend interpretation and concept development.",{"research":[["Market analysis","Assessing industry trends and regional market demand."],["Competitor research","Evaluating established brands and their competitive strengths."],["Consumer insights","Identifying changing preferences and potential market gaps."],["Communication strategy","Translating research findings into brand concepts and targeted marketing initiatives."]]},[
+{type:'image',src:import.meta.env.BASE_URL+'media/instant-noodles/01-cover.webp',caption:"Secondary research: instant noodle market",alt:"Secondary research: instant noodle market"},
+{type:'image',src:import.meta.env.BASE_URL+'media/instant-noodles/02-market.webp',caption:"Singapore market demand",alt:"Singapore market demand"},
+{type:'image',src:import.meta.env.BASE_URL+'media/instant-noodles/03-healthier.webp',caption:"Healthier convenience foods",alt:"Healthier convenience foods"},
+{type:'image',src:import.meta.env.BASE_URL+'media/instant-noodles/04-local-flavours.webp',caption:"Flavour innovation and local identity",alt:"Flavour innovation and local identity"},
+{type:'image',src:import.meta.env.BASE_URL+'media/instant-noodles/05-premium.webp',caption:"Premium noodle experiences",alt:"Premium noodle experiences"},
+{type:'image',src:import.meta.env.BASE_URL+'media/instant-noodles/06-simply-spore.webp',caption:"Simply S’pore communication strategy",alt:"Simply S’pore communication strategy"},
+{type:'image',src:import.meta.env.BASE_URL+'media/instant-noodles/07-happy-mee.webp',caption:"A Happy Mee communication strategy",alt:"A Happy Mee communication strategy"}
+]),
 make('sp-mad-video','SP MAD Promotional Video',2,['video'],'Promotional Video','A student production introducing SP’s Media, Arts & Design experience.','Co-direction and camera work.',{video:[['Concept','A playful reverse-psychology approach to promoting the school.'],['Contribution','Co-director and cameraman.']]}),
 make('business-as-usual','Coffee Run',2,['video'],'Microdrama Production','A four-episode Chinese New Year situational comedy following a daughter’s coffee run for her mother.','Story development and production support.',{video:[['Format','Four short vertical episodes.'],['Story','A seemingly simple coffee run becomes a series of everyday obstacles.'],['Role','Boom operator and camera operator.']]}),
 make('grabfood','GrabFood',2,['graphic'],'Trendjacking Advertisements','Two conceptual advertisements inspired by current affairs and online conversations.','Advertisement concept and creative execution.',{graphic:[['Deliverables','Two conceptual advertisements.'],['Focus','Visual communication and copywriting.']]},[{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/heritage.webp',caption:"Love Heritage, Hate Hassle? — Final advertisement",alt:"Love Heritage, Hate Hassle? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/match.webp',caption:"Match or Meal Time? — Final advertisement",alt:"Match or Meal Time? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hawker-research.webp',caption:"Research — Drama in the Heartlands",alt:"Research — Drama in the Heartlands"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/world-cup-research.webp',caption:"Research — Football Fever",alt:"Research — Football Fever"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hotel-research.webp',caption:"Research — Football fan culture",alt:"Research — Football fan culture"}]),
@@ -72,6 +104,162 @@ make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Illustratio
 make('connections-that-care','Connections That Care',3,['graphic'],'Social Awareness Campaign & Poster Design',"A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",'Selected poster design contributions.',{"graphic":[["Human-centred messaging","Challenging stereotypes through relatable everyday experiences."],["Poster design","Combining imagery and copy to communicate social issues."],["Visual storytelling","Highlighting the personal lives of domestic workers beyond their work."],["Integrated communication","Connecting physical posters with digital storytelling through QR codes."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/window-cleaning.webp',caption:"Window cleaning — concept poster (placeholder QR/contact details)",alt:"Window cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/sunday-rest.webp',caption:"Sunday rest day — concept poster (placeholder QR/contact details)",alt:"Sunday rest day — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/breakfast.webp',caption:"Preparing breakfast — concept poster (placeholder QR/contact details)",alt:"Preparing breakfast — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/household-cleaning.webp',caption:"Household cleaning — concept poster (placeholder QR/contact details)",alt:"Household cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/social-media.webp',caption:"Instagram concept mockups — simulated engagement figures",alt:"Instagram concept mockups — simulated engagement figures"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/problem-statement.webp',caption:"Project statement",alt:"Project statement"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/research.webp',caption:"Research findings",alt:"Research findings"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona.webp',caption:"Research persona",alt:"Research persona"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona-challenges.webp',caption:"Persona challenges",alt:"Persona challenges"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/key-insight.webp',caption:"Key insight: greater understanding",alt:"Key insight: greater understanding"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/campaign-concept.webp',caption:"Campaign concept: Learn, Connect and Continue",alt:"Campaign concept: Learn, Connect and Continue"}]),
 make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
 ];
+projects.find(p=>p.id==='instant-noodles').caseStudy={
+  "about": "A research project examining Singapore’s instant noodle market, changing consumer preferences and opportunities for new brands entering the industry.",
+  "processLabel": "Research & Strategy Process",
+  "process": [
+    {
+      "title": "Market research",
+      "paragraphs": [
+        "I studied the instant noodle industry across Singapore and Asia, focusing on market demand, consumption patterns and the competitive strengths of established brands such as Maggi, Nissin, Indomie and Nongshim.",
+        "The research identified opportunities in healthier convenience foods, locally inspired flavours and premium noodle experiences.",
+        "These findings informed two proposed brand concepts and their communication strategies:"
+      ]
+    },
+    {
+      "title": "Simply S’pore: Tasting Tradition with Every Slurp",
+      "paragraphs": [
+        "Connecting younger consumers with Singapore’s food heritage through familiar hawker flavours, digital storytelling and interactive packaging."
+      ]
+    },
+    {
+      "title": "A Happy Mee: Meal Prep Made Easy",
+      "paragraphs": [
+        "Positioning healthier instant noodles as a convenient meal option for consumers with busy, active lifestyles.",
+        "Both concepts combined audience targeting, brand messaging and digital engagement to address different consumer needs."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Market analysis",
+      "Assessing industry trends and regional market demand."
+    ],
+    [
+      "Competitor research",
+      "Evaluating established brands and their competitive strengths."
+    ],
+    [
+      "Consumer insights",
+      "Identifying changing preferences and potential market gaps."
+    ],
+    [
+      "Communication strategy",
+      "Translating research findings into brand concepts and targeted marketing initiatives."
+    ]
+  ],
+  "skills": [
+    "Market Research",
+    "Competitor Analysis",
+    "Consumer Insights",
+    "Strategic Planning",
+    "Communication Strategy",
+    "Data Interpretation"
+  ]
+};
+projects.find(p=>p.id==='home-at-hokkien').caseStudy={
+  "about": "Home@Hokkien is a research project looking at how younger Singaporeans connect with Hokkien culture and how familiar local dishes can encourage greater interest in their heritage.",
+  "processLabel": "Research & Strategy Process",
+  "process": [
+    {
+      "title": "Primary and secondary research",
+      "paragraphs": [
+        "Through primary and secondary research, I examined the history of Bak Kut Teh, the evolution of Hokkien cuisine and how traditional customs are practised today.",
+        "Interviews with youths, home cooks and a former Bak Kut Teh stall owner provided different perspectives on cultural practices across generations."
+      ]
+    },
+    {
+      "title": "Research synthesis",
+      "paragraphs": [
+        "Using affinity mapping, interview responses were grouped into common themes. This revealed that while younger Singaporeans had less exposure to Hokkien dialect and customs, they remained familiar with its cuisine."
+      ]
+    },
+    {
+      "title": "Home@Hokkien",
+      "paragraphs": [
+        "These findings informed Home@Hokkien, a proposed virtual cooking workshop where families learn to prepare Bak Kut Teh with guidance from hawkers while discovering Hokkien phrases, traditions and stories.",
+        "Proposed partnerships with MCCY and MOE would encourage participation through cultural incentives and school programmes."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Primary research",
+      "Gathering perspectives through interviews across generations."
+    ],
+    [
+      "Secondary research",
+      "Studying the history and evolution of Hokkien culture."
+    ],
+    [
+      "Research synthesis",
+      "Grouping interview responses to identify recurring themes and insights."
+    ],
+    [
+      "Concept development",
+      "Turning research findings into a cultural initiative centred on food and family."
+    ]
+  ],
+  "skills": [
+    "Primary Research",
+    "Secondary Research",
+    "User Interviews",
+    "Affinity Mapping",
+    "Critical Thinking",
+    "Concept Development"
+  ]
+};
+projects.find(p=>p.id==='nintendo').caseStudy={
+  "about": "An unofficial research project examining Nintendo’s position in the gaming industry, consumer purchasing behaviour and opportunities to strengthen brand engagement and loyalty.",
+  "processLabel": "Research & Strategy Process",
+  "process": [
+    {
+      "title": "Consumer research and positioning",
+      "paragraphs": [
+        "I analysed consumer surveys, interviews and secondary research to understand gaming habits, spending preferences, brand perceptions and the factors influencing console and game purchases.",
+        "The findings highlighted the importance of affordable gaming experiences, opportunities for social interaction and exclusive franchises that distinguish Nintendo from its competitors. These insights informed two proposed marketing campaigns."
+      ]
+    },
+    {
+      "title": "SwitchSafari",
+      "paragraphs": [
+        "An interactive Pokémon themed adventure across Singapore featuring hidden plushies, QR clues and multiplayer challenges at different locations. Participants could earn game discounts and exclusive rewards, encouraging both physical exploration and social engagement."
+      ]
+    },
+    {
+      "title": "Switch Replay",
+      "paragraphs": [
+        "A personalised annual gaming recap inspired by Spotify Wrapped, showcasing players’ gaming habits, favourite genres and achievements. Interactive pop-ups, personalised game recommendations and discounts were incorporated to encourage community participation, repeat purchases and social sharing."
+      ]
+    }
+  ],
+  "highlights": [
+    [
+      "Consumer research",
+      "Understanding gaming habits, spending preferences and purchasing motivations."
+    ],
+    [
+      "Brand analysis",
+      "Identifying Nintendo’s competitive strengths and opportunities for growth."
+    ],
+    [
+      "Strategic planning",
+      "Connecting consumer needs with relevant marketing opportunities."
+    ],
+    [
+      "Campaign development",
+      "Creating interactive experiences informed by research findings."
+    ]
+  ],
+  "skills": [
+    "Consumer Research",
+    "Competitor Analysis",
+    "Data Interpretation",
+    "Strategic Planning",
+    "Campaign Development",
+    "Creative Ideation"
+  ]
+};
 projects.find(p=>p.id==='mr-bean').caseStudy={
   "about": "An unofficial study of how Mr Bean built its brand identity in Singapore and how its existing strengths could be applied to a new market in Bangkok, Thailand.",
   "processLabel": "Research & Strategy Process",
