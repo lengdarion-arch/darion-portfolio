@@ -1213,6 +1213,345 @@ Object.assign(projects.find(p=>p.id==="melaka-promo-videos"),{
     "highlights": []
   }
 });
+Object.assign(projects.find(p=>p.id==="handle-with-care"),{
+  "name": "Handle With Care",
+  "discipline": "Integrated Digital Marketing & Social Awareness Campaign",
+  "summary": "A proposed campaign for the Singapore Kindness Movement, encouraging young adults aged 18–35 to understand the challenges faced by apparel retail workers and adopt more considerate shopping habits.",
+  "media": [
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/proposal-cover.webp",
+      "caption": "Singapore Kindness Movement proposal",
+      "alt": "Singapore Kindness Movement proposal"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/influence-map.webp",
+      "caption": "Campaign influence map and budget priorities",
+      "alt": "Campaign influence map and budget priorities"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/october-schedule.webp",
+      "caption": "Proposed October tactic schedule",
+      "alt": "Proposed October tactic schedule"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/awareness-kpis.webp",
+      "caption": "Proposed awareness KPIs and targets",
+      "alt": "Proposed awareness KPIs and targets"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/kindness-clash.webp",
+      "caption": "Kindness Clash livestream concept",
+      "alt": "Kindness Clash livestream concept"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/heatmap-website.webp",
+      "caption": "Kindness Heatmap website mockup",
+      "alt": "Kindness Heatmap website mockup"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/retail-stories.webp",
+      "caption": "Retail worker stories page mockup with illustrative content",
+      "alt": "Retail worker stories page mockup with illustrative content"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/app-dashboard.webp",
+      "caption": "Care Points app dashboard mockup",
+      "alt": "Care Points app dashboard mockup"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/app-rewards.webp",
+      "caption": "Care Points rewards mockup",
+      "alt": "Care Points rewards mockup"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/weekly-email.webp",
+      "caption": "Personalised weekly email mockup",
+      "alt": "Personalised weekly email mockup"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/find-the-pins.webp",
+      "caption": "Outdoor advertising teaser",
+      "alt": "Outdoor advertising teaser"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/pledge-display-portrait.webp",
+      "caption": "Portrait outdoor pledge display mockup",
+      "alt": "Portrait outdoor pledge display mockup"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/handle-with-care/pledge-display-landscape.webp",
+      "caption": "Landscape outdoor pledge display mockup",
+      "alt": "Landscape outdoor pledge display mockup"
+    }
+  ],
+  "caseStudy": {
+    "about": "A proposed campaign for the Singapore Kindness Movement, encouraging young adults aged 18–35 to understand the challenges faced by apparel retail workers and adopt more considerate shopping habits.",
+    "processLabel": "Creative Process",
+    "highlightsLabel": "Key Highlights",
+    "imageHeading": "Campaign strategy & mockups",
+    "process": [
+      {
+        "title": "Campaign Concept",
+        "paragraphs": [
+          "The campaign encourages kindness through experiences that allow shoppers to understand the pressures of working in apparel retail and recognise how small acts of consideration can make a difference."
+        ]
+      },
+      {
+        "title": "Digital Marketing",
+        "paragraphs": [],
+        "items": [
+          [
+            "Social Media Marketing",
+            "First person videos showcasing everyday retail challenges, alongside Kindness Clash, a livestream event where content creators compete in retail challenges and audiences participate through interactive activities."
+          ],
+          [
+            "SEO & SEM",
+            "Search marketing and website optimisation to direct audiences towards retail worker stories, campaign activities, kindness pledges and the interactive Kindness Heatmap."
+          ],
+          [
+            "Mobile Marketing",
+            "A gamified campaign app where participants earn Care Points by completing activities and practising kindness, track regional rankings and redeem rewards."
+          ],
+          [
+            "Email Marketing",
+            "Personalised weekly updates featuring Care Point summaries, community achievements, rewards and upcoming events."
+          ]
+        ]
+      },
+      {
+        "title": "Offline & Interactive Marketing",
+        "paragraphs": [],
+        "items": [
+          [
+            "Digital Outdoor Advertising",
+            "Teaser advertisements highlighting participating locations, followed by dynamic displays visualising collective kindness pledges."
+          ],
+          [
+            "Retail Escape Room",
+            "Timed challenges involving clothing organisation, misplaced items and customer requests, simulating the pressures of retail work."
+          ],
+          [
+            "Reflection Installation",
+            "An interactive mirror presenting everyday scenarios from a retail worker’s perspective."
+          ],
+          [
+            "Letters Behind the Counter",
+            "An interactive installation allowing shoppers to submit appreciation messages for retail staff through physical and digital displays."
+          ]
+        ]
+      }
+    ],
+    "highlights": [
+      [
+        "Integrated Marketing Strategy",
+        "Connected online and offline experiences to guide audiences from awareness to active participation."
+      ],
+      [
+        "Campaign Scheduling",
+        "Planned a three month campaign around major shopping periods using continuity, flighting and pulsing strategies."
+      ],
+      [
+        "Media Planning & Evaluation",
+        "Developed an influence map to prioritise audience consideration, supported by budget allocation and measurable KPIs for each marketing tactic."
+      ]
+    ],
+    "skills": [
+      "Integrated Campaign Planning",
+      "Digital Marketing",
+      "Experiential Marketing",
+      "Copywriting",
+      "Advertising Design",
+      "Media Planning"
+    ]
+  }
+});
+Object.assign(projects.find(p=>p.id==="xp-nails"),{
+  "name": "XP Nail",
+  "discipline": "Digital Marketing & Social Media Content Strategy",
+  "summary": "A digital marketing proposal developed for XP Nail, a beauty technology brand offering instant nail polish as an alternative to traditional gel manicures and press-on nails. The project aims to strengthen brand awareness, address product misconceptions and increase audience engagement.",
+  "media": [
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/proposal-cover.webp",
+      "caption": "XP Nail digital marketing proposal",
+      "alt": "XP Nail digital marketing proposal"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/brand-dna.webp",
+      "caption": "Brand positioning and identity",
+      "alt": "Brand positioning and identity"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/brand-personality.webp",
+      "caption": "Chic, creative and confident brand personality",
+      "alt": "Chic, creative and confident brand personality"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/tiktok-audit.webp",
+      "caption": "TikTok social media audit",
+      "alt": "TikTok social media audit"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/industry-trends.webp",
+      "caption": "Beauty industry trends and research",
+      "alt": "Beauty industry trends and research"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/transformation-trends.webp",
+      "caption": "Beauty transformation content trends",
+      "alt": "Beauty transformation content trends"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/target-audience.webp",
+      "caption": "Target audience and platform selection",
+      "alt": "Target audience and platform selection"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/tiktok-strategy.webp",
+      "caption": "TikTok discovery and reach strategy",
+      "alt": "TikTok discovery and reach strategy"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/instagram-strategy.webp",
+      "caption": "Instagram trust and community strategy",
+      "alt": "Instagram trust and community strategy"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/content-ratio.webp",
+      "caption": "Proposed 80:20 content allocation",
+      "alt": "Proposed 80:20 content allocation"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/art-direction.webp",
+      "caption": "Art direction and visual identity",
+      "alt": "Art direction and visual identity"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/your-xperience.webp",
+      "caption": "Your Xperience community content concept",
+      "alt": "Your Xperience community content concept"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/beauty-without-pain.webp",
+      "caption": "Product comparison content mockup",
+      "alt": "Product comparison content mockup"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/xp-nails/gel-nails-education.webp",
+      "caption": "Nail care educational content mockup",
+      "alt": "Nail care educational content mockup"
+    }
+  ],
+  "caseStudy": {
+    "about": "A digital marketing proposal developed for XP Nail, a beauty technology brand offering instant nail polish as an alternative to traditional gel manicures and press-on nails. The project aims to strengthen brand awareness, address product misconceptions and increase audience engagement.",
+    "processLabel": "Creative Process",
+    "highlightsLabel": "Key Highlights",
+    "imageHeading": "Marketing proposal & content designs",
+    "process": [
+      {
+        "title": "Social Media Audit",
+        "paragraphs": [
+          "An analysis of the brand’s existing social media presence identified inconsistent posting, limited community interaction and an overreliance on promotional content."
+        ]
+      },
+      {
+        "title": "Audience & Industry Research",
+        "paragraphs": [
+          "Research focused on consumers aged 16–30, particularly students and young working adults, alongside emerging beauty trends, consumer preferences and social media behaviours."
+        ]
+      },
+      {
+        "title": "Content Strategy",
+        "paragraphs": [
+          "Five content pillars were developed to address different audience needs:"
+        ],
+        "items": [
+          [
+            "Education",
+            "Product tutorials and clarification of common misconceptions."
+          ],
+          [
+            "Health",
+            "Nail care awareness and product differentiation."
+          ],
+          [
+            "Community",
+            "Customer participation and user generated content."
+          ],
+          [
+            "Trends",
+            "Popular beauty trends and relatable lifestyle content."
+          ],
+          [
+            "Convenience",
+            "Showcasing how the product fits into everyday routines."
+          ]
+        ]
+      },
+      {
+        "title": "Platform Strategy",
+        "paragraphs": [
+          "TikTok was prioritised for discovery and reach through short form videos and product demonstrations, while Instagram focused on building trust and community through visual content, testimonials and audience interactions."
+        ]
+      },
+      {
+        "title": "Art Direction & Content Design",
+        "paragraphs": [
+          "Social media mockups incorporated pink, black and white, bold typography and contemporary beauty imagery, reflecting XP Nail’s chic, creative and confident brand personality."
+        ]
+      }
+    ],
+    "highlights": [
+      [
+        "Strategic Content Allocation",
+        "An 80:20 content ratio prioritising informative and engaging content over direct promotion, with education receiving the largest allocation."
+      ],
+      [
+        "Community Engagement",
+        "The Your Ideas. Your Style. Your Xperience concept encourages customers to share their nail designs and express their individuality."
+      ],
+      [
+        "Research Informed Marketing",
+        "Applied social media audit findings and industry trends to develop relevant content recommendations."
+      ]
+    ],
+    "skills": [
+      "Digital Marketing",
+      "Social Media Auditing",
+      "Content Strategy",
+      "Copywriting",
+      "Art Direction",
+      "Graphic Design",
+      "Audience Research"
+    ]
+  }
+});
 export const byId=Object.fromEntries(projects.map(p=>[p.id,p]));
 export const getDepartment=id=>departments.find(d=>d.id===id);
 export const tierOne=projects.filter(p=>p.tier===1);
