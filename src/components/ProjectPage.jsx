@@ -23,10 +23,10 @@ export default function ProjectPage({project,originDepartment,onBack,onOpenRelat
    <main className="detailed-case-grid">
     <div className="detailed-case-media">
       {study.prototypeUrl&&<section className="gallery" style={{marginBottom:'1.25rem'}}><div className="gallery-top" style={{flexWrap:'wrap',gap:'0.5rem'}}><h3>Interactive prototype</h3><a href={study.prototypeUrl} target="_blank" rel="noopener noreferrer" className="back-link">Open full prototype <ArrowUpRight size={16}/></a></div><iframe src={study.prototypeUrl} title={`${project.name} interactive prototype`} loading="lazy" style={{display:'block',width:'100%',height:'clamp(460px, 75vh, 820px)',border:0,background:'#fff'}} allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><div className="gallery-bottom"><p>Explore the prototype here or open it in a separate tab.</p></div></section>}
-      {project.id==='pokepals'?<CompactMediaGallery key={project.id} media={project.media} title={project.name}/>:<MediaGallery media={project.media} title={project.name} discipline={discipline}/>}</div>
+      {project.id==='pokepals'?<CompactMediaGallery key={project.id} media={project.media} title={project.name}/>:<MediaGallery media={project.media} title={project.name} discipline={discipline} imageHeading={study.imageHeading}/>}</div>
     <div className="detailed-case-copy">
       <details open><summary>About</summary><p>{study.about}</p></details>
-      <details open><summary>{study.processLabel||'Creative Process'}</summary>{study.process.map(part=><div className="case-process-part" key={part.title}>{part.title&&<h3>{part.title}</h3>}{part.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>)}</details>
+      {study.sectioned?study.process.map(part=><details open key={part.title}><summary>{part.title}</summary>{part.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</details>):<details open><summary>{study.processLabel||'Creative Process'}</summary>{study.process.map(part=><div className="case-process-part" key={part.title}>{part.title&&<h3>{part.title}</h3>}{part.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>)}</details>}
       {study.highlights?.length>0&&<details open><summary>Project Highlights</summary><ul>{study.highlights.map(([title,description])=><li key={title}><strong>{title}:</strong> {description}</li>)}</ul></details>}
       <details open><summary>Skills</summary><div className="skill-tags">{study.skills.map(skill=><span key={skill}>{skill}</span>)}</div></details>
     </div>

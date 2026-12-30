@@ -865,8 +865,351 @@ projects.find(p=>p.id==="photography-behind-the-scenes").caseStudy={
     "Collaboration"
   ]
 };
-// Room frames and directory previews use a representative original photograph.
-for (const [id,index] of Object.entries({'product-photography':0,'portrait-photography':2,'architecture-photography':3,'photography-behind-the-scenes':4})) {const project=projects.find(p=>p.id===id);project.cover=project.media[index].src;}
+Object.assign(projects.find(p=>p.id==="business-as-usual"),{
+  "name": "Coffee Run",
+  "discipline": "Branded Microdrama & Visual Storytelling",
+  "summary": "A four episode microdrama developed in response to an academic brief for Ya Kun Kaya Toast, highlighting family relationships and everyday acts of care during Chinese New Year through situational comedy.",
+  "media": [
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/01-concept-pitch.webp",
+      "caption": "Concept pitch deck",
+      "alt": "Concept pitch deck"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/02-the-brand.webp",
+      "caption": "The Brand",
+      "alt": "The Brand"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/03-genre.webp",
+      "caption": "Genre",
+      "alt": "Genre"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/04-the-object.webp",
+      "caption": "The Object",
+      "alt": "The Object"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/05-the-brand-message.webp",
+      "caption": "The Brand Message",
+      "alt": "The Brand Message"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/06-the-audience.webp",
+      "caption": "The Audience",
+      "alt": "The Audience"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/07-the-premise.webp",
+      "caption": "The Premise",
+      "alt": "The Premise"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/08-the-characters.webp",
+      "caption": "The Characters",
+      "alt": "The Characters"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/09-episode-beats.webp",
+      "caption": "Episode Beats",
+      "alt": "Episode Beats"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/10-wardrobe-and-styling.webp",
+      "caption": "Wardrobe & Styling",
+      "alt": "Wardrobe & Styling"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/11-locations.webp",
+      "caption": "Locations",
+      "alt": "Locations"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/12-feasibility-and-budget.webp",
+      "caption": "Feasibility & Budget",
+      "alt": "Feasibility & Budget"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/coffee-run/14-the-ask.webp",
+      "caption": "The Ask",
+      "alt": "The Ask"
+    }
+  ],
+  "caseStudy": {
+    "about": "A four episode microdrama developed in response to an academic brief for Ya Kun Kaya Toast, highlighting family relationships and everyday acts of care during Chinese New Year through situational comedy.",
+    "sectioned": true,
+    "process": [
+      {
+        "title": "Creative Concept",
+        "paragraphs": [
+          "The story follows Jess, a daughter who volunteers to collect a cup of kopi for her mother. What begins as a simple errand turns into a series of unexpected obstacles and comedic encounters.",
+          "The narrative reflects Ya Kun's values of kinship, friendship and partnership through familiar situations rather than direct product promotion."
+        ]
+      },
+      {
+        "title": "Production Process",
+        "paragraphs": [
+          "Designed for vertical viewing, the series uses recurring visual elements, comedic timing and cliffhangers to connect each episode. Production involves concept development, scriptwriting, storyboarding, camera operation and audio recording."
+        ]
+      }
+    ],
+    "skills": [
+      "Creative Writing",
+      "Storyboarding",
+      "Branded Storytelling",
+      "Camera Operation",
+      "Audio Recording"
+    ],
+    "highlights": [],
+    "imageHeading": "Concept pitch deck"
+  }
+});
+Object.assign(projects.find(p=>p.id==="sp-mad-video"),{
+  "name": "SP MAD Promotional Video",
+  "discipline": "Promotional Video Production & Creative Direction",
+  "summary": "A promotional video introducing Singapore Polytechnic's Media, Arts & Design School through an unconventional and humorous approach.",
+  "media": [
+    {
+      "type": "video",
+      "src": import.meta.env.BASE_URL+"media/sp-mad-video/mad.mp4",
+      "poster": import.meta.env.BASE_URL+"media/sp-mad-video/mad.webp",
+      "caption": "SP MAD Promotional Video"
+    }
+  ],
+  "caseStudy": {
+    "about": "A promotional video introducing Singapore Polytechnic's Media, Arts & Design School through an unconventional and humorous approach.",
+    "sectioned": true,
+    "process": [
+      {
+        "title": "Creative Concept",
+        "paragraphs": [
+          "The video uses reverse psychology to challenge the conventional school promotional format, presenting the MAD experience in a playful and memorable way."
+        ]
+      },
+      {
+        "title": "Production Process",
+        "paragraphs": [
+          "Creative direction, camera angles, framing and comedic timing complement the humorous delivery while showcasing the school's creative learning environment."
+        ]
+      }
+    ],
+    "skills": [
+      "Creative Direction",
+      "Videography",
+      "Promotional Storytelling",
+      "Shot Composition",
+      "Collaborative Production"
+    ],
+    "highlights": []
+  }
+});
+Object.assign(projects.find(p=>p.id==="delete-this-memory"),{
+  "name": "Delete This Memory",
+  "discipline": "Digital Content Creation & Audience Analytics",
+  "summary": "A student managed social media channel covering relatable experiences and media literacy through entertaining and informative content.",
+  "media": [
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/creator-profile-results.webp",
+      "caption": "Creator profile and four week results",
+      "alt": "Creator profile and four week results"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/organic-reach.webp",
+      "caption": "Algorithmic logic and organic reach",
+      "alt": "Algorithmic logic and organic reach"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/data-driven-pivot.webp",
+      "caption": "Data driven content strategy",
+      "alt": "Data driven content strategy"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/visual-production.webp",
+      "caption": "Visual production and editing techniques",
+      "alt": "Visual production and editing techniques"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/budget-next-steps.webp",
+      "caption": "Budget and proposed next steps",
+      "alt": "Budget and proposed next steps"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/jianhao-thumbnail.webp",
+      "caption": "Jianhao Tan interview thumbnail",
+      "alt": "Jianhao Tan interview thumbnail"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/steven-lim-thumbnail.webp",
+      "caption": "Steven Lim interview thumbnail",
+      "alt": "Steven Lim interview thumbnail"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/national-day-thumbnail.webp",
+      "caption": "National Day interview thumbnail",
+      "alt": "National Day interview thumbnail"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/marvel-carousel.webp",
+      "caption": "Entertainment carousel",
+      "alt": "Entertainment carousel"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/paiseh-carousel.webp",
+      "caption": "Relatable Singaporean experiences",
+      "alt": "Relatable Singaporean experiences"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/kiasu-carousel.webp",
+      "caption": "Kiasu mindset carousel",
+      "alt": "Kiasu mindset carousel"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/embarrassment-carousel.webp",
+      "caption": "Embarrassing moments carousel",
+      "alt": "Embarrassing moments carousel"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/ndp-post.webp",
+      "caption": "National Day social post",
+      "alt": "National Day social post"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/escape-route-carousel.webp",
+      "caption": "The escape route carousel panel",
+      "alt": "The escape route carousel panel"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/motivational-cta.webp",
+      "caption": "Motivational carousel call to action",
+      "alt": "Motivational carousel call to action"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/regret-carousel.webp",
+      "caption": "Motivational carousel",
+      "alt": "Motivational carousel"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/delete-this-memory/mrt-carousel.webp",
+      "caption": "Relatable MRT experience",
+      "alt": "Relatable MRT experience"
+    }
+  ],
+  "caseStudy": {
+    "about": "A student managed social media channel covering relatable experiences and media literacy through entertaining and informative content.",
+    "sectioned": true,
+    "process": [
+      {
+        "title": "Content Development",
+        "paragraphs": [
+          "Short videos, interviews and carousel posts present relevant topics in an accessible and engaging manner. Video editing, thumbnail design and carousel layouts establish a consistent visual identity across different content formats."
+        ]
+      },
+      {
+        "title": "Content Analysis",
+        "paragraphs": [
+          "Audience engagement and content performance are analysed to identify which topics and formats resonate with viewers, informing recommendations for future content."
+        ]
+      }
+    ],
+    "skills": [
+      "Video Editing",
+      "Digital Content Creation",
+      "Social Media Analytics",
+      "Visual Design",
+      "Content Planning"
+    ],
+    "highlights": [],
+    "imageHeading": "Selected content & analytics"
+  }
+});
+Object.assign(projects.find(p=>p.id==="melaka-promo-videos"),{
+  "name": "Moving in Melaka",
+  "discipline": "Travel Videography & Visual Storytelling",
+  "summary": "A collection of two short travel videos capturing different sides of Melaka, Malaysia, from the everyday routines of a local wet market to the lively atmosphere of Jonker Street at night.",
+  "media": [
+    {
+      "type": "video",
+      "src": import.meta.env.BASE_URL+"media/melaka-promo-videos/wet-market.mp4",
+      "poster": import.meta.env.BASE_URL+"media/melaka-promo-videos/wet-market.webp",
+      "caption": "Gan Hong Hoe Wet Market"
+    },
+    {
+      "type": "video",
+      "src": import.meta.env.BASE_URL+"media/melaka-promo-videos/jonker-street.mp4",
+      "poster": import.meta.env.BASE_URL+"media/melaka-promo-videos/jonker-street.webp",
+      "caption": "Jonker Street Night Market"
+    }
+  ],
+  "caseStudy": {
+    "about": "A collection of two short travel videos capturing different sides of Melaka, Malaysia, from the everyday routines of a local wet market to the lively atmosphere of Jonker Street at night.",
+    "sectioned": true,
+    "process": [
+      {
+        "title": "Creative Direction",
+        "paragraphs": [
+          "Both videos feature black and white visuals accompanied by jazz music, creating a nostalgic atmosphere. The monochrome treatment emphasises textures, lighting and movement, while the jazz accompaniment complements the pacing of the footage."
+        ]
+      },
+      {
+        "title": "Wet Market",
+        "paragraphs": [
+          "Capturing local vendors, fresh produce, customer interactions and the everyday routines of the local community."
+        ]
+      },
+      {
+        "title": "Jonker Street Night Market",
+        "paragraphs": [
+          "Capturing the bustling crowds, street vendors, food stalls and illuminated surroundings of Melaka's nightlife."
+        ]
+      },
+      {
+        "title": "Editing & Visual Consistency",
+        "paragraphs": [
+          "Consistent colour grading, musical style, framing and editing maintain uniformity across both videos, bringing two contrasting environments together as a cohesive travel series."
+        ]
+      }
+    ],
+    "skills": [
+      "Travel Videography",
+      "Video Editing",
+      "Colour Grading",
+      "Visual Composition",
+      "Visual Storytelling"
+    ],
+    "highlights": []
+  }
+});
 export const byId=Object.fromEntries(projects.map(p=>[p.id,p]));
 export const getDepartment=id=>departments.find(d=>d.id===id);
 export const tierOne=projects.filter(p=>p.tier===1);
