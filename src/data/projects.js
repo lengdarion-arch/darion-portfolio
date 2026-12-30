@@ -2,7 +2,7 @@
 // Add original images/videos to public/media/<slug> and reference their paths in media arrays.
 export const departments=[
 {id:'ux',name:'UX & Interactive Design',short:'UX & Interactive Design',object:'draft',description:'Digital experiences, interactive design and research-led storytelling.'},
-{id:'photo',name:'Photography',short:'Photography',object:'camera',description:'Product, portrait, documentary and travel photography.'},
+{id:'photo',name:'Photography',short:'Photography',object:'camera',description:'Product, studio, architecture and behind the scenes photography.'},
 {id:'ad',name:'Advertising & Campaigns',short:'Advertising',object:'noticeboard',description:'Campaign ideas, copywriting and creative execution.'},
 {id:'research',name:'Research & Strategy',short:'Research',object:'filingcabinet',description:'Consumer insights, analysis and strategic direction.'},
 {id:'graphic',name:'Graphic Design',short:'Graphic Design',object:'sketchbook',description:'Visual identity, illustration, information and layout design.'},
@@ -52,13 +52,13 @@ make('pokepals','PokéPals',1,['ux'],'Interactive E-Commerce Experience',"PokéP
 {type:'video',src:import.meta.env.BASE_URL+'media/pokepals/08_Customer_Reviews.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/08_Customer_Reviews.webp',caption:"Customer review section"},
 {type:'video',src:import.meta.env.BASE_URL+'media/pokepals/09_Final_Call_To_Action.mp4',poster:import.meta.env.BASE_URL+'media/pokepals/09_Final_Call_To_Action.webp',caption:"PokéPals Promise and final CTA"}
 ]),
-make('moving-in-melaka','Moving in Melaka',1,['photo'],'Travel Photography','A photographic exploration of Melaka’s streets, places and everyday culture.','Travel photography and image selection.',{photo:[['Approach','Document streets, places, crafts and everyday culture.'],['Subject matter','Jonker Street Night Market, Gan Hong Hoe Market and traditional experiences.']]}),
+make("photography-behind-the-scenes","Behind the Scenes",3,['photo'],"Studio Setups & Photography Process","A look at the studio setups and practical lighting arrangements behind the portrait and product photography exercises.",'',{},[{type:'image',src:import.meta.env.BASE_URL+"media/photography-behind-the-scenes/portrait-lighting-studio.webp",caption:"Studio portrait lighting setup",alt:"Studio portrait lighting setup"},{type:'image',src:import.meta.env.BASE_URL+"media/photography-behind-the-scenes/key-light-diagram.webp",caption:"Key light placement diagram",alt:"Key light placement diagram"},{type:'image',src:import.meta.env.BASE_URL+"media/photography-behind-the-scenes/product-shoot.webp",caption:"Positioning the coffee machine for a product shoot",alt:"Positioning the coffee machine for a product shoot"},{type:'image',src:import.meta.env.BASE_URL+"media/photography-behind-the-scenes/white-backdrop.webp",caption:"White backdrop, reflectors and softboxes",alt:"White backdrop, reflectors and softboxes"},{type:'image',src:import.meta.env.BASE_URL+"media/photography-behind-the-scenes/green-background.webp",caption:"Product lighting setup with green background",alt:"Product lighting setup with green background"},{type:'image',src:import.meta.env.BASE_URL+"media/photography-behind-the-scenes/coloured-lighting.webp",caption:"Experimenting with coloured lighting and reflectors",alt:"Experimenting with coloured lighting and reflectors"}]),
 make('melaka-brochure','Moving in Melaka',1,['graphic'],'Travel Brochure & Editorial Design',"A travel brochure showcasing Melaka’s cultural heritage, architecture and local experiences through original photography, editorial design and written content.",'Editorial layout, travel photography and written content.',{graphic:[["Travel photography","Capturing Melaka’s local markets, heritage architecture and traditional craftsmanship."],["Editorial design","Creating a distinctive publication through composition, typography and graphic elements."],["Visual storytelling","Selecting and arranging original photographs to showcase different aspects of Melaka."],["Travel copywriting","Complementing the photographs with informative descriptions of locations and cultural experiences."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/cover.webp',caption:"Cover — Moving in Melaka",alt:"Cover — Moving in Melaka"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-04.webp',caption:"Page 4 — Jonker Street Night Market",alt:"Page 4 — Jonker Street Night Market"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-05.webp',caption:"Page 5 — A Street That Transforms After Sunset",alt:"Page 5 — A Street That Transforms After Sunset"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-06.webp',caption:"Page 6 — A Multicultural Feast on the Streets",alt:"Page 6 — A Multicultural Feast on the Streets"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-09.webp',caption:"Page 9 — Gan Hong Hoe Market",alt:"Page 9 — Gan Hong Hoe Market"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-10.webp',caption:"Page 10 — A Market Built on History and Daily Life",alt:"Page 10 — A Market Built on History and Daily Life"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-12.webp',caption:"Page 12 — A Community Rooted in Craft and Familiarity",alt:"Page 12 — A Community Rooted in Craft and Familiarity"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-13.webp',caption:"Page 13 — A Market Full of Senses",alt:"Page 13 — A Market Full of Senses"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-15.webp',caption:"Page 15 — Pottery Making",alt:"Page 15 — Pottery Making"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-17.webp',caption:"Page 17 — Patience and Precision",alt:"Page 17 — Patience and Precision"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-18.webp',caption:"Page 18 — Function Meets Creativity",alt:"Page 18 — Function Meets Creativity"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-20.webp',caption:"Page 20 — Peranakan Sandal Making",alt:"Page 20 — Peranakan Sandal Making"},{type:'image',src:import.meta.env.BASE_URL+'media/melaka-brochure/page-21.webp',caption:"Page 21 — A Living Symbol of Art and Elegance",alt:"Page 21 — A Living Symbol of Art and Elegance"}]),
 make('melaka-promo-videos','Melaka Promo Videos',1,['video'],'Travel Video Production','Two short promotional videos showcasing Melaka.','Travel video production and editing.',{video:[['Deliverables','Two short travel videos presented together.'],['Production focus','Shot selection, pacing and colour continuity.']]}),
 make('toastology','Toastology',1,['graphic'],'An Illustrated Guide to Kaya Toast',"An illustrated infographic exploring kaya toast as a familiar part of Singapore’s food culture, presenting information through playful visuals and an approachable layout.",'Infographic design, illustration, mascot development and visual storytelling.',{graphic:[["Toasty","A mascot designed to bring personality to the infographic."],["Local identity","A National Day inspired visual direction celebrating Singapore’s breakfast culture."],["Information design","Combining illustration, typography and layout to communicate information clearly."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/toastology/final.webp',caption:"Toastology — Final infographic",alt:"Toastology — Final infographic"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/background.webp',caption:"Creative process — Background pattern",alt:"Creative process — Background pattern"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/layout.webp',caption:"Creative process — Layout and colour palette",alt:"Creative process — Layout and colour palette"},{type:'image',src:import.meta.env.BASE_URL+'media/toastology/illustrations.webp',caption:"Creative process — Illustrated icons and ingredients",alt:"Creative process — Illustrated icons and ingredients"}]),
 make('wellplayed','WellPlayed',1,['graphic'],'Card Game & Visual Identity',"WellPlayed is a multiplayer card game that combines wellness and play, encouraging healthier routines, face-to-face interaction and a better balance between digital and offline activities. Players use activity cards to build shared routines, complete challenges and earn points through activities such as badminton, painting and cardio boxing.",'Card graphics, visual identity and selected design elements.',{graphic:[["Wellness through play","Turning everyday activities into interactive challenges that encourage healthier habits."],["Card design","Combining recognisable illustrations, typography and colour to communicate activities clearly."],["Visual identity","Developing a cohesive and approachable appearance that reflects the game's focus on wellness."],["Physical prototyping","Bringing the concept to life through playable cards and a demonstration booth."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/game-box.webp',caption:"Finished game box — Physical prototype",alt:"Finished game box — Physical prototype"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/poster.webp',caption:"WellPlayed — Exhibition promotional poster",alt:"WellPlayed — Exhibition promotional poster"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/football.webp',caption:"Physical activity card — Football",alt:"Physical activity card — Football"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/painting.webp',caption:"Mental activity card — Painting illustration",alt:"Mental activity card — Painting illustration"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/wild-card.webp',caption:"Wild card — Design template",alt:"Wild card — Design template"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/card-backs.webp',caption:"WellPlayed branding — Card back print sheet",alt:"WellPlayed branding — Card back print sheet"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/participation-cards.webp',caption:"Illustrated participation cards — Print sheet",alt:"Illustrated participation cards — Print sheet"},{type:'image',src:import.meta.env.BASE_URL+'media/wellplayed/prototype-set.webp',caption:"Printed cards and packaging — Physical prototype",alt:"Printed cards and packaging — Physical prototype"}]),
-make('product-photography','Product Photography',1,['photo'],'Studio Photography','Selected studio product photographs with attention to lighting, composition and detail.','Product lighting, photography and image selection.',{photo:[['Focus','Shape, material, product detail and controlled highlights.']]}),
-make('portrait-photography','Portrait & Model Photography',1,['photo'],'Studio Photography','Selected formal and casual portrait photographs.','Studio portrait photography and direction.',{photo:[['Focus','Lighting, expression, posing and framing.']]}),
+make("product-photography","Product Photography",1,['photo'],"Commercial Photography & Product Styling","A commercial photography project featuring JBL headphones, exploring how different visual styles can communicate product versatility, complement different lifestyles and appeal to consumers.",'',{},[{type:'image',src:import.meta.env.BASE_URL+"media/product-photography/formal-lifestyle-coffee.webp",caption:"Formal lifestyle — headphones with coffee and formal attire",alt:"Formal lifestyle — headphones with coffee and formal attire"},{type:'image',src:import.meta.env.BASE_URL+"media/product-photography/formal-lifestyle-flatlay.webp",caption:"Formal lifestyle — headphones and suit styling",alt:"Formal lifestyle — headphones and suit styling"},{type:'image',src:import.meta.env.BASE_URL+"media/product-photography/dramatic-portrait-01.webp",caption:"Dramatic black and white — model portrait",alt:"Dramatic black and white — model portrait"},{type:'image',src:import.meta.env.BASE_URL+"media/product-photography/dramatic-portrait-02.webp",caption:"Dramatic black and white — side lighting and profile",alt:"Dramatic black and white — side lighting and profile"},{type:'image',src:import.meta.env.BASE_URL+"media/product-photography/dramatic-headphones.webp",caption:"Dramatic black and white — controlled highlights",alt:"Dramatic black and white — controlled highlights"},{type:'image',src:import.meta.env.BASE_URL+"media/product-photography/dramatic-smoke.webp",caption:"Dramatic black and white — smoke and product detail",alt:"Dramatic black and white — smoke and product detail"},{type:'image',src:import.meta.env.BASE_URL+"media/product-photography/outdoor-mockup.webp",caption:"Conceptual outdoor advertising mockup",alt:"Conceptual outdoor advertising mockup"},{type:'image',src:import.meta.env.BASE_URL+"media/product-photography/social-mockup.webp",caption:"Conceptual Instagram mockup (illustrative engagement figures)",alt:"Conceptual Instagram mockup (illustrative engagement figures)"}]),
+make("portrait-photography","Studio Photography",1,['photo'],"Portraiture, Product Photography & Lighting Techniques","A collection of studio photography exercises exploring how lighting, subject positioning, composition and image editing can influence the visual presentation of people and products.",'',{},[{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/formal-attire-detail.webp",caption:"Elegant and sophisticated — formal attire detail",alt:"Elegant and sophisticated — formal attire detail"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/nature-portrait.webp",caption:"Nature inspired — low key portrait with floral prop",alt:"Nature inspired — low key portrait with floral prop"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/yellow-green-portrait.webp",caption:"Duotone portrait — yellow and green lighting",alt:"Duotone portrait — yellow and green lighting"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/purple-blue-portrait.webp",caption:"Duotone portrait — blue and purple lighting",alt:"Duotone portrait — blue and purple lighting"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/chair-portrait.webp",caption:"Coloured lighting — seated portrait",alt:"Coloured lighting — seated portrait"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/teal-portrait.webp",caption:"Coloured lighting — seated model",alt:"Coloured lighting — seated model"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/jbl-red-blue.webp",caption:"JBL speaker — red and blue lighting",alt:"JBL speaker — red and blue lighting"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/jbl-red.webp",caption:"JBL speaker — low key product photograph",alt:"JBL speaker — low key product photograph"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/jbl-camouflage.webp",caption:"JBL speaker — green highlights and reflection",alt:"JBL speaker — green highlights and reflection"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/flyco-blue.webp",caption:"Flyco shaver — blue lighting",alt:"Flyco shaver — blue lighting"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/flyco-warm-cool.webp",caption:"Flyco shaver — warm and cool reflections",alt:"Flyco shaver — warm and cool reflections"},{type:'image',src:import.meta.env.BASE_URL+"media/portrait-photography/nescafe-coffee-machine.webp",caption:"Nescafé Dolce Gusto — red and blue product lighting",alt:"Nescafé Dolce Gusto — red and blue product lighting"}]),
 make('delete-this-memory','Delete This Memory',2,['video'],'Student Content Production','A student-led social media channel built around relatable stories and media literacy.','Video editing, thumbnails, carousels, production support and performance analysis.',{video:[['Role','Editor & Analyst.'],['Production','Short-form video editing and supporting production work.'],['Analysis','Use post performance to inform later creative decisions.']],graphic:[['Deliverables','Selected thumbnails and carousel graphics.']]}),
 make("home-at-hokkien","Home@Hokkien",2,["research"],"Primary Research & Cultural Insights","Home@Hokkien is a research project looking at how younger Singaporeans connect with Hokkien culture and how familiar local dishes can encourage greater interest in their heritage.","Primary and secondary research, interview analysis, affinity mapping and concept development.",{"research":[["Primary research","Gathering perspectives through interviews across generations."],["Secondary research","Studying the history and evolution of Hokkien culture."],["Research synthesis","Grouping interview responses to identify recurring themes and insights."],["Concept development","Turning research findings into a cultural initiative centred on food and family."]]},[
 {type:'image',src:import.meta.env.BASE_URL+'media/home-at-hokkien/01-bak-kut-teh.webp',caption:"Bak Kut Teh: dish of focus",alt:"Bak Kut Teh: dish of focus"},
@@ -102,7 +102,7 @@ make('business-as-usual','Coffee Run',2,['video'],'Microdrama Production','A fou
 make('grabfood','GrabFood',2,['graphic'],'Trendjacking Advertisements','Two conceptual advertisements inspired by current affairs and online conversations.','Advertisement concept and creative execution.',{graphic:[['Deliverables','Two conceptual advertisements.'],['Focus','Visual communication and copywriting.']]},[{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/heritage.webp',caption:"Love Heritage, Hate Hassle? — Final advertisement",alt:"Love Heritage, Hate Hassle? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/match.webp',caption:"Match or Meal Time? — Final advertisement",alt:"Match or Meal Time? — Final advertisement"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hawker-research.webp',caption:"Research — Drama in the Heartlands",alt:"Research — Drama in the Heartlands"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/world-cup-research.webp',caption:"Research — Football Fever",alt:"Research — Football Fever"},{type:'image',src:import.meta.env.BASE_URL+'media/grabfood/hotel-research.webp',caption:"Research — Football fan culture",alt:"Research — Football fan culture"}]),
 make('kopi-kompanion','Your Kopi Kompanion',3,['graphic'],'Card Game Illustration & Packaging Design',"Your Kopi Kompanion is a coffee-themed guessing card game designed to encourage social interaction among seniors through familiar local kopitiam drinks, bringing people together through play, conversation and shared memories.",'Selected illustrations, typography and packaging graphics.',{"graphic":[["Card illustration","Creating recognisable visuals representing familiar kopitiam drinks."],["Accessible design","Using clear layouts and multilingual content to accommodate different players."],["Packaging design","Developing a cohesive visual identity inspired by local coffee culture."],["Physical prototyping","Bringing the card designs and packaging together into a physical product."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/packaging-artwork.webp',caption:"Final packaging artwork — kopi mascot",alt:"Final packaging artwork — kopi mascot"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/multilingual-cards.webp',caption:"Drink illustrations and multilingual answer cards",alt:"Drink illustrations and multilingual answer cards"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/concept.webp',caption:"Initial card game concept",alt:"Initial card game concept"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/first-prototype.webp',caption:"First physical prototype",alt:"First physical prototype"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/revised-cards.webp',caption:"Revised prototype with cards",alt:"Revised prototype with cards"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/revised-box.webp',caption:"Revised packaging prototype",alt:"Revised packaging prototype"},{type:'image',src:import.meta.env.BASE_URL+'media/kopi-kompanion/design-development.webp',caption:"Design process, gameplay and feedback",alt:"Design process, gameplay and feedback"}]),
 make('connections-that-care','Connections That Care',3,['graphic'],'Social Awareness Campaign & Poster Design',"A proposed social awareness campaign aimed at fostering greater acceptance of foreign domestic workers (FDWs) in Singapore, challenging stereotypes and encouraging more inclusive shared public spaces, particularly among youths aged 13–25.",'Selected poster design contributions.',{"graphic":[["Human-centred messaging","Challenging stereotypes through relatable everyday experiences."],["Poster design","Combining imagery and copy to communicate social issues."],["Visual storytelling","Highlighting the personal lives of domestic workers beyond their work."],["Integrated communication","Connecting physical posters with digital storytelling through QR codes."]]},[{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/window-cleaning.webp',caption:"Window cleaning — concept poster (placeholder QR/contact details)",alt:"Window cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/sunday-rest.webp',caption:"Sunday rest day — concept poster (placeholder QR/contact details)",alt:"Sunday rest day — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/breakfast.webp',caption:"Preparing breakfast — concept poster (placeholder QR/contact details)",alt:"Preparing breakfast — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/household-cleaning.webp',caption:"Household cleaning — concept poster (placeholder QR/contact details)",alt:"Household cleaning — concept poster (placeholder QR/contact details)"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/social-media.webp',caption:"Instagram concept mockups — simulated engagement figures",alt:"Instagram concept mockups — simulated engagement figures"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/problem-statement.webp',caption:"Project statement",alt:"Project statement"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/research.webp',caption:"Research findings",alt:"Research findings"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona.webp',caption:"Research persona",alt:"Research persona"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/persona-challenges.webp',caption:"Persona challenges",alt:"Persona challenges"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/key-insight.webp',caption:"Key insight: greater understanding",alt:"Key insight: greater understanding"},{type:'image',src:import.meta.env.BASE_URL+'media/connections-that-care/campaign-concept.webp',caption:"Campaign concept: Learn, Connect and Continue",alt:"Campaign concept: Learn, Connect and Continue"}]),
-make('architecture-photography','Architectural & Documentary Photography',3,['photo'],'Photography Essay','An architectural and documentary photographic exploration of Singaporean spaces and identity.','Photography, composition and image selection.',{photo:[['Subject matter','Architecture, landmarks and public spaces.']]}),
+make("architecture-photography","Architecture & Urban Photography",1,['photo'],"Architectural Photography & Visual Storytelling","A photographic essay titled Identity, exploring Singapore's collective national identity through familiar architecture, public infrastructure and iconic landmarks that shape our everyday experiences and shared sense of belonging.",'',{},[{type:'image',src:import.meta.env.BASE_URL+"media/architecture-photography/clementi.webp",caption:"Clementi HDB flats — rhythm and repetition",alt:"Clementi HDB flats — rhythm and repetition"},{type:'image',src:import.meta.env.BASE_URL+"media/architecture-photography/woodlands-north.webp",caption:"Woodlands North MRT station — symmetry and balance",alt:"Woodlands North MRT station — symmetry and balance"},{type:'image',src:import.meta.env.BASE_URL+"media/architecture-photography/little-india.webp",caption:"Little India — unity and urban layers",alt:"Little India — unity and urban layers"},{type:'image',src:import.meta.env.BASE_URL+"media/architecture-photography/esplanade.webp",caption:"Esplanade — architectural patterns",alt:"Esplanade — architectural patterns"},{type:'image',src:import.meta.env.BASE_URL+"media/architecture-photography/national-gallery.webp",caption:"National Gallery Singapore — rule of thirds",alt:"National Gallery Singapore — rule of thirds"},{type:'image',src:import.meta.env.BASE_URL+"media/architecture-photography/merlion.webp",caption:"Merlion — contrast and scale",alt:"Merlion — contrast and scale"},{type:'image',src:import.meta.env.BASE_URL+"media/architecture-photography/rain-vortex.webp",caption:"Jewel Changi Airport — leading lines",alt:"Jewel Changi Airport — leading lines"},{type:'image',src:import.meta.env.BASE_URL+"media/architecture-photography/identity-collage.webp",caption:"Identity — final photographic essay collage",alt:"Identity — final photographic essay collage"}]),
 ];
 projects.find(p=>p.id==='instant-noodles').caseStudy={
   "about": "A research project examining Singapore’s instant noodle market, changing consumer preferences and opportunities for new brands entering the industry.",
@@ -683,6 +683,190 @@ projects.find(p=>p.id==='grabfood').caseStudy={
 projects.find(p=>p.id==='xp-nails').status='client';
 // Distinguish actually produced student work from proposed academic concepts.
 projects.filter(p=>['delete-this-memory','sp-mad-video'].includes(p.id)).forEach(p=>{p.status='student-led'});
+projects.find(p=>p.id==="product-photography").caseStudy={
+  "about": "A commercial photography project featuring JBL headphones, exploring how different visual styles can communicate product versatility, complement different lifestyles and appeal to consumers.",
+  "processLabel": "Creative Process",
+  "process": [
+    {
+      "title": "",
+      "paragraphs": [
+        "I developed three distinct photographic styles, each featuring two model photographs and two standalone product photographs."
+      ]
+    },
+    {
+      "title": "Formal Lifestyle",
+      "paragraphs": [
+        "Pairing the headphones with formal attire and props such as a suit jacket, handkerchief and cup of coffee to present them as a sophisticated accessory for formal occasions."
+      ]
+    },
+    {
+      "title": "Casual Lifestyle",
+      "paragraphs": [
+        "Using casual student attire, relaxed poses and everyday objects such as a laptop to showcase the headphones as a versatile accessory for work, study and leisure."
+      ]
+    },
+    {
+      "title": "Dramatic Black and White",
+      "paragraphs": [
+        "Using controlled side lighting, strong contrasts, reflections and subtle smoke effects to emphasise the headphones' design, branding and functional features while reflecting JBL's bold and modern aesthetic."
+      ]
+    },
+    {
+      "title": "Commercial Application",
+      "paragraphs": [
+        "Selected photographs were incorporated into digital advertising displays and social media mockups to demonstrate their potential use in commercial campaigns."
+      ]
+    }
+  ],
+  "highlights": [],
+  "skills": [
+    "Commercial Photography",
+    "Product Styling",
+    "Art Direction",
+    "Studio Lighting",
+    "Photo Editing"
+  ]
+};
+projects.find(p=>p.id==="portrait-photography").caseStudy={
+  "about": "A collection of studio photography exercises exploring how lighting, subject positioning, composition and image editing can influence the visual presentation of people and products.",
+  "processLabel": "Creative Process",
+  "process": [
+    {
+      "title": "High Key Portraiture",
+      "paragraphs": [
+        "Inspired by UNIQLO's visual aesthetic, I experimented with hard and soft lighting, alongside broad and short lighting patterns, to explore four distinct themes: Denim Style, Hope & Optimism, Pure & Innocent and Elegant & Sophisticated."
+      ]
+    },
+    {
+      "title": "Low Key Portraiture",
+      "paragraphs": [
+        "Inspired by GAP's visual aesthetic, I used Rembrandt lighting, butterfly lighting and three point lighting to create expressive portraits across three themes: Nature Inspired, Vintage and Duotone."
+      ]
+    },
+    {
+      "title": "High Key Product Photography",
+      "paragraphs": [
+        "Featuring a Nescafé coffee machine, JBL speaker and Flyco shaver, light cones and controlled lighting created bright, clean product photographs suitable for ecommerce and promotional materials."
+      ]
+    },
+    {
+      "title": "Low Key Product Photography",
+      "paragraphs": [
+        "Using the same products, I explored darker backgrounds, controlled highlights and shadows to emphasise product details, textures and physical forms."
+      ]
+    },
+    {
+      "title": "Post Production",
+      "paragraphs": [
+        "I refined selected photographs using Adobe Camera Raw and Photoshop, applying exposure adjustments, colour correction, layer masking, retouching and creative image manipulation."
+      ]
+    }
+  ],
+  "highlights": [],
+  "skills": [
+    "Studio Photography",
+    "Portrait Photography",
+    "Product Photography",
+    "Lighting Techniques",
+    "Adobe Camera Raw",
+    "Adobe Photoshop"
+  ]
+};
+projects.find(p=>p.id==="architecture-photography").caseStudy={
+  "about": "A photographic essay titled Identity, exploring Singapore's collective national identity through familiar architecture, public infrastructure and iconic landmarks that shape our everyday experiences and shared sense of belonging.",
+  "processLabel": "Creative Process",
+  "process": [
+    {
+      "title": "",
+      "paragraphs": [
+        "I photographed seven locations across Singapore, applying different principles of visual composition to capture the country's residential, cultural, historical and contemporary architectural landscape."
+      ]
+    },
+    {
+      "title": "Clementi HDB Flats",
+      "paragraphs": [
+        "Using rhythm through repeated windows and balconies to capture the uniformity of Singapore's residential architecture."
+      ]
+    },
+    {
+      "title": "Woodlands North MRT Station",
+      "paragraphs": [
+        "Exploring visual balance through the symmetry of seating, escalators and signage within Singapore's public transport infrastructure."
+      ]
+    },
+    {
+      "title": "Little India",
+      "paragraphs": [
+        "Using unity through repeated horizontal and vertical lines to capture the coexistence of traditional shophouses, residential buildings and commercial activity."
+      ]
+    },
+    {
+      "title": "Esplanade",
+      "paragraphs": [
+        "Highlighting patterns through its repeated triangular sunshades and curved glass panels, capturing its distinctive architectural character."
+      ]
+    },
+    {
+      "title": "National Gallery Singapore",
+      "paragraphs": [
+        "Applying the rule of thirds to emphasise the historic dome, reflecting Singapore's architectural and cultural heritage."
+      ]
+    },
+    {
+      "title": "Merlion",
+      "paragraphs": [
+        "Using contrast in scale and lighting to distinguish the iconic monument from its surrounding crowd."
+      ]
+    },
+    {
+      "title": "Jewel Changi Airport",
+      "paragraphs": [
+        "Using leading lines formed by the cascading water and ceiling beams to direct attention towards the Rain Vortex, showcasing Singapore's architectural innovation."
+      ]
+    },
+    {
+      "title": "Visual Storytelling",
+      "paragraphs": [
+        "Together, the photographs take viewers through familiar everyday spaces and internationally recognised landmarks, exploring how Singapore's built environment contributes to our collective identity and national pride."
+      ]
+    }
+  ],
+  "highlights": [],
+  "skills": [
+    "Architectural Photography",
+    "Urban Photography",
+    "Visual Composition",
+    "Photographic Storytelling",
+    "Photo Editing"
+  ]
+};
+projects.find(p=>p.id==="photography-behind-the-scenes").caseStudy={
+  "about": "A look at the studio setups and practical lighting arrangements behind the portrait and product photography exercises.",
+  "processLabel": "Creative Process",
+  "process": [
+    {
+      "title": "Portrait Lighting",
+      "paragraphs": [
+        "A studio setup and key light diagram show how the placement and direction of lighting help shape a portrait."
+      ]
+    },
+    {
+      "title": "Product Photography",
+      "paragraphs": [
+        "Behind the scenes photographs document the use of backgrounds, softboxes, reflectors and coloured lights to shape the visual presentation of products."
+      ]
+    }
+  ],
+  "highlights": [],
+  "skills": [
+    "Studio Lighting",
+    "Set Styling",
+    "Photography Production",
+    "Collaboration"
+  ]
+};
+// Room frames and directory previews use a representative original photograph.
+for (const [id,index] of Object.entries({'product-photography':0,'portrait-photography':2,'architecture-photography':3,'photography-behind-the-scenes':4})) {const project=projects.find(p=>p.id===id);project.cover=project.media[index].src;}
 export const byId=Object.fromEntries(projects.map(p=>[p.id,p]));
 export const getDepartment=id=>departments.find(d=>d.id===id);
 export const tierOne=projects.filter(p=>p.tier===1);
