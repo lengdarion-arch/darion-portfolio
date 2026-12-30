@@ -986,6 +986,7 @@ Object.assign(projects.find(p=>p.id==="sp-mad-video"),{
     {
       "type": "video",
       "src": import.meta.env.BASE_URL+"media/sp-mad-video/mad.mp4",
+      "portrait": true,
       "poster": import.meta.env.BASE_URL+"media/sp-mad-video/mad.webp",
       "caption": "SP MAD Promotional Video"
     }
@@ -1161,12 +1162,14 @@ Object.assign(projects.find(p=>p.id==="melaka-promo-videos"),{
     {
       "type": "video",
       "src": import.meta.env.BASE_URL+"media/melaka-promo-videos/wet-market.mp4",
+      "portrait": true,
       "poster": import.meta.env.BASE_URL+"media/melaka-promo-videos/wet-market.webp",
       "caption": "Gan Hong Hoe Wet Market"
     },
     {
       "type": "video",
       "src": import.meta.env.BASE_URL+"media/melaka-promo-videos/jonker-street.mp4",
+      "portrait": true,
       "poster": import.meta.env.BASE_URL+"media/melaka-promo-videos/jonker-street.webp",
       "caption": "Jonker Street Night Market"
     }

@@ -340,3 +340,6 @@ svg [role="button"]:focus,svg [role="slider"]:focus,.redrawn-target:focus{outlin
 .case-bottom-prototype iframe{display:block;width:100%;height:clamp(400px,65vh,760px);border:0;background:#fff}
 .case-bottom-prototype p{font-size:12px;line-height:1.5;color:var(--case-muted);margin:10px 0 0}
 @media(max-width:760px){.case-bottom-prototype{padding:9px}.case-bottom-prototype iframe{height:clamp(420px,75vh,680px)}}
+
+/* Preserve the vertical compositions of the Video & Content work. */
+.video-gallery video.portrait-video{width:min(100%,360px,40vh);height:auto;aspect-ratio:9/16;object-fit:contain;margin:0 auto;background:#101415;border-radius:4px}.detailed-case .video-select{flex-wrap:wrap}.detailed-case .video-select button{color:inherit}.detailed-case .video-select .current,.detailed-case .video-select button:hover{color:#241b11;background:#c9b18b;border-color:#c9b18b}
