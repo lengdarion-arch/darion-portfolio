@@ -111,3 +111,19 @@
 .contact-link{margin-top:12px;max-width:420px;overflow-wrap:anywhere}
 .contact-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;color:#fff;background:#6f513a;border-radius:4px}
 .contact-link .contact-icon svg{margin:0}
+
+/* Portfolio guide: a compact, keyboard-accessible help dialog. */
+.portfolio-frame .hub-rail button{gap:5px}
+.portfolio-guide{position:fixed;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:25px 28px;border:1px solid #97764d;border-radius:8px;background:#f4ecdd;color:#362b23;box-shadow:0 18px 60px #0008;font-family:'DM Sans',Arial,sans-serif}
+.portfolio-guide::backdrop{background:#1c1814b5}
+.portfolio-guide header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #cbb89d;margin-bottom:17px;padding-bottom:12px}
+.portfolio-guide h2{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0}
+.portfolio-guide h3{font-size:16px;margin:0 0 5px;color:#694c34}
+.portfolio-guide p{font-size:14px;line-height:1.55;margin:0 0 14px}
+.portfolio-guide section{margin:14px 0}
+.portfolio-guide .guide-close{background:transparent;color:#362b23;border:0;display:grid;place-items:center;flex:0 0 40px;height:40px;cursor:pointer}
+.portfolio-guide .guide-note{font-size:13px;color:#65584b}
+.portfolio-guide .guide-done{display:flex;align-items:center;justify-content:center;gap:8px;background:#453023;color:#fff2db;border:1px solid #a58354;border-radius:4px;min-height:44px;padding:8px 14px;cursor:pointer}
+.portfolio-guide button:focus-visible{outline:2px solid #78573c;outline-offset:3px}
+@container (max-width:650px){.portfolio-frame .hub-rail .scene-hint{display:none}.portfolio-frame .hub-rail button{min-width:0;flex:1 1 auto;white-space:normal;text-align:center;line-height:1.15}.portfolio-frame .hub-rail button svg{display:none}}
+@media(max-width:480px){.portfolio-guide{padding:18px 20px}.portfolio-frame .hub-rail button{font-size:10px;padding-inline:4px}}

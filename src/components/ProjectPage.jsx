@@ -28,7 +28,7 @@ export default function ProjectPage({project,originDepartment,onBack,onOpenRelat
       <details open><summary>About</summary><p>{study.about}</p></details>
       {study.sectioned?study.process.map(part=><details key={part.title}><summary>{part.title}</summary>{part.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</details>):<details><summary>{study.processLabel||'Creative Process'}</summary>{study.process.map(part=><div className="case-process-part" key={part.title}>{part.title&&<h3>{part.title}</h3>}{part.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}{part.items?.length>0&&<ul>{part.items.map(([title,description])=><li key={title}><strong>{title}:</strong> {description}</li>)}</ul>}</div>)}</details>}
       {study.highlights?.length>0&&<details open><summary>{study.highlightsLabel||'Key Highlights'}</summary><ul>{study.highlights.map(([title,description])=><li key={title}><strong>{title}:</strong> {description}</li>)}</ul></details>}
-      <details><summary>Skills</summary><div className="skill-tags">{study.skills.map(skill=><span key={skill}>{skill}</span>)}</div></details>
+      <details open><summary>Skills</summary><div className="skill-tags">{study.skills.map(skill=><span key={skill}>{skill}</span>)}</div></details>
     </div>
    </main>
    <footer className="case-footer"><button onClick={onBack}><ArrowLeft size={16}/> Return to {originDepartment?getDepartment(originDepartment)?.short:'Selected Work'}</button><button onClick={()=>onOpenRelated()}>More work <ArrowRight size={16}/></button></footer>

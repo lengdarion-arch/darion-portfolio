@@ -1,6 +1,6 @@
 import {VinylProvider,useMusic} from './components/Vinyl';
 import React,{useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,ArrowUpRight,BriefcaseBusiness,RotateCcw,VolumeX,X,Menu,Play,Mail,Phone,Download} from 'lucide-react';
+import {ArrowLeft,ArrowRight,ArrowUpRight,BriefcaseBusiness,RotateCcw,VolumeX,X,Menu,Play,Mail,Phone,Download,Info} from 'lucide-react';
 import OfficeWorld,{Definitions,Artwork} from './rooms/OfficeWorld';
 import {byId,departments,getDepartment} from './data/projects';
 const ProjectPage=React.lazy(()=>import('./components/ProjectPage'));
@@ -61,6 +61,7 @@ function Personal({type,onBack,onOpen}){
 export default function App(){return <VinylProvider><Portfolio/></VinylProvider>}
 function Portfolio(){
  const music=useMusic();
+ const guideRef=useRef(null);
  const [spotifyReturn]=useState(()=>{try{const raw=sessionStorage.getItem('office.spotify.return');sessionStorage.removeItem('office.spotify.return');const v=JSON.parse(raw);return v?.office&&Date.now()-v.savedAt<600000?v.office:null}catch{return null}});
  const [page,setPage]=useState(spotifyReturn?.page||'hub'),[intro,setIntro]=useState(spotifyReturn?.intro??true),[introLift,setIntroLift]=useState(false),[directoryDrop,setDirectoryDrop]=useState(false),[room,setRoom]=useState(spotifyReturn?.room??null),[focus,setFocus]=useState(spotifyReturn?.focus??null),[project,setProject]=useState(spotifyReturn?.project??null),[projectOrigin,setProjectOrigin]=useState(spotifyReturn?.projectOrigin||'quick'),[quickOrigin,setQuickOrigin]=useState(spotifyReturn?.quickOrigin||'hub'),[quickFilter,setQuickFilter]=useState(spotifyReturn?.quickFilter||'all'),[person,setPerson]=useState(spotifyReturn?.person??null),[personOrigin,setPersonOrigin]=useState(spotifyReturn?.personOrigin||'hub'),[musicTip,setMusicTip]=useState(false);
  const scrollRef=useRef(0);
@@ -126,7 +127,7 @@ function Portfolio(){
  };
  return <div className="app-root" data-view={intro?"intro":page}><div className="office-shell">{!intro&&<OfficeNavigation active={activeSection} onNavigate={navigateTop}/>}<div className="portfolio-frame" ref={frameRef} tabIndex={-1} aria-label="Creative portfolio">
  <React.Suspense fallback={<div className="tuning" role="status">Tuning in…</div>}>
- {page==='hub'&&(!intro||introLift)&&<div className="scene-panel hub-panel" inert={intro?true:undefined}><Camera><OfficeWorld onObject={selectObject}/></Camera><OfficeCord onPull={()=>quick('hub','all',true)}/><nav className="hub-rail" aria-label="Office navigation"><button onClick={()=>setPage('map')}>Office directory</button><span className="scene-hint">Select an object to explore</span><button onClick={()=>quick('hub','all')}>All work</button><button aria-label="Replay intro" onClick={()=>{setIntroLift(false);setIntro(true)}}><RotateCcw size={16}/></button></nav><TouchList choose={selectObject}/></div>}
+ {page==='hub'&&(!intro||introLift)&&<div className="scene-panel hub-panel" inert={intro?true:undefined}><Camera><OfficeWorld onObject={selectObject}/></Camera><OfficeCord onPull={()=>quick('hub','all',true)}/><nav className="hub-rail" aria-label="Office navigation"><button onClick={()=>setPage('map')}>Office directory</button><span className="scene-hint">Select an object to explore</span><button onClick={()=>quick('hub','all')}>All work</button><button className="portfolio-guide-button" onClick={()=>guideRef.current?.showModal()}><Info size={15}/> Portfolio guide</button><button className="cover-return-button" aria-label="Back to cover" onClick={()=>{setIntroLift(false);setIntro(true)}}><RotateCcw size={15}/> Back to cover</button></nav><TouchList choose={selectObject}/></div>}
  {page==='room'&&<div className="scene-panel" key={room}><Camera room={room}><OfficeWorld department={room} onProject={selectProject} onObject={selectObject}/></Camera><div className="room-express-overlay" style={{position:"absolute",top:0,right:0,width:"min(130px,18%)",height:"42%",zIndex:40,pointerEvents:"none"}}><OfficeCord department onPull={()=>quick("room",room,true)}/></div><nav className="room-navbar od-room-nav" aria-label="Department navigation"><button onClick={()=>{setRoom(null);setFromMap(false);setPage('hub')}}><ArrowLeft size={15}/> Main office</button><button onClick={()=>{setFromMap(true);showMap()}}>Office directory</button><button onClick={()=>quick('room',room)}><Menu size={15}/> Room projects</button></nav><TouchList room={room} choose={selectProject}/></div>}
  {page==='map'&&<OfficeMap lastRoom={fromMap?room:null} onClose={()=>{setRoom(null);setFromMap(false);setPage('hub')}} onChoose={id=>{setFromMap(true);setRoom(id);setFocus({kind:'department',id});setPage('focus')}} onQuick={()=>quick('map','all')}/>}
  {page==='focus'&&<Spotlight focus={focus} onBack={back} onExplore={explore}/>}
@@ -134,6 +135,15 @@ function Portfolio(){
  {page==='project'&&currentProject&&<ProjectPage key={currentProject.id} project={currentProject} originDepartment={project.department} onBack={back} onOpenRelated={()=>quick('project','all')}/>}
  {page==='person'&&<Personal type={person} onBack={back} onOpen={id=>openPersonal(id,personOrigin)}/>}
  </React.Suspense>
+ <dialog ref={guideRef} className="portfolio-guide" aria-labelledby="portfolio-guide-title" onClick={event=>{if(event.target===event.currentTarget)guideRef.current?.close()}}>
+ <header><h2 id="portfolio-guide-title">About this portfolio</h2><button className="guide-close" aria-label="Close portfolio guide" onClick={()=>guideRef.current?.close()} autoFocus><X size={20}/></button></header>
+ <p>This portfolio is designed as an interactive creative office. Each of its six rooms represents a different creative discipline and contains selected projects.</p>
+ <section><h3>Explore the office</h3><p>Click or tap objects and framed artwork to discover projects. Use the top navigation or Office directory to move between rooms.</p></section>
+ <section><h3>Prefer a quicker visit?</h3><p>Select All work or pull an Express Mode cord to browse projects directly, without entering each room. In every case study, expand the process sections to learn more about the work.</p></section>
+ <section><h3>Personal information</h3><p>Visit About Me to read my background, view or download my résumé, and find my contact details.</p></section>
+ <p className="guide-note">You can also interact with room objects, lighting and music controls as you explore. These are optional.</p>
+ <button className="guide-done" onClick={()=>guideRef.current?.close()}>Continue exploring <ArrowRight size={16}/></button>
+ </dialog>
  {intro&&<Intro exiting={introLift} onEnter={enter} onSkip={()=>quick("cover","all",true)}/>}
  
  {['hub','room','map'].includes(page)&&<FullScreen/>}
