@@ -1205,7 +1205,7 @@ const Furniture = memo(() => (
   </g>
 ))
 // App unmounts the room for Spotlight and ProjectPage. Keep the controls for this visit.
-let saved = { night: false, channel: -1, playing: false }
+let saved = { night: true, channel: -1, playing: false }
 export default function UX({ onProject }) {
   const [state, set] = useState(saved)
   const { night, channel } = state
