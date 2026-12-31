@@ -1552,6 +1552,198 @@ Object.assign(projects.find(p=>p.id==="xp-nails"),{
     ]
   }
 });
+Object.assign(projects.find(p=>p.id==='adidas'), {
+  "name": "Adidas: Find Your Pace",
+  "discipline": "Integrated Advertising & Campaign Strategy",
+  "summary": "An academic advertising campaign proposal for Adidas, positioning the brand beyond sportswear by showcasing its versatility across the everyday lifestyles of Singaporean young adults aged 18–30.",
+  "media": [
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/01-cover.webp",
+      "caption": "Academic campaign proposal",
+      "alt": "Academic campaign proposal"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/02-audience.webp",
+      "caption": "Target audience",
+      "alt": "Target audience"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/03-perceptual-map.webp",
+      "caption": "Competitor perceptual map (team assessment)",
+      "alt": "Competitor perceptual map (team assessment)"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/04-aida.webp",
+      "caption": "AIDA communication strategy",
+      "alt": "AIDA communication strategy"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/05-big-idea.webp",
+      "caption": "Find Your Pace campaign concept",
+      "alt": "Find Your Pace campaign concept"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/06-ooh-overview.webp",
+      "caption": "OOH creative direction",
+      "alt": "OOH creative direction"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/07-bus-stops.webp",
+      "caption": "Bus shelter concept",
+      "alt": "Bus shelter concept"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/08-orchard.webp",
+      "caption": "Orchard Crossing concept",
+      "alt": "Orchard Crossing concept"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/09-mall-artwork.webp",
+      "caption": "Mall billboard artwork",
+      "alt": "Mall billboard artwork"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/10-mall-strategy.webp",
+      "caption": "Mall billboard strategy",
+      "alt": "Mall billboard strategy"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/11-placement.webp",
+      "caption": "Bus shelter and Orchard placement mockups",
+      "alt": "Bus shelter and Orchard placement mockups"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/12-scotts-square.webp",
+      "caption": "Scotts Square billboard placement mockup",
+      "alt": "Scotts Square billboard placement mockup"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/13-everyday-id.webp",
+      "caption": "My Everyday ID activation proposal",
+      "alt": "My Everyday ID activation proposal"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/14-id-card.webp",
+      "caption": "Personalised ID card mockup",
+      "alt": "Personalised ID card mockup"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/15-stations.webp",
+      "caption": "Activation station flow",
+      "alt": "Activation station flow"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/16-3d-ar.webp",
+      "caption": "3D and AR activation layout visualisation",
+      "alt": "3D and AR activation layout visualisation"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/17-publicity.webp",
+      "caption": "Earned media and publicity strategy",
+      "alt": "Earned media and publicity strategy"
+    },
+    {
+      "type": "image",
+      "src": import.meta.env.BASE_URL+"media/adidas/18-tvc.webp",
+      "caption": "Television commercial proposal",
+      "alt": "Television commercial proposal"
+    }
+  ],
+  "caseStudy": {
+    "about": "An academic advertising campaign proposal for Adidas, positioning the brand beyond sportswear by showcasing its versatility across the everyday lifestyles of Singaporean young adults aged 18–30.",
+    "processLabel": "Creative Process",
+    "highlightsLabel": "Key Highlights",
+    "imageHeading": "Campaign proposal & creative executions",
+    "process": [
+      {
+        "title": "Audience & Market Research",
+        "paragraphs": [
+          "Audience research, competitor analysis and perceptual mapping identified an opportunity for Adidas to become a more approachable lifestyle brand for young adults balancing studies, work and personal interests."
+        ]
+      },
+      {
+        "title": "Campaign Concept",
+        "paragraphs": [
+          "Find Your Pace. Live Every Moment. celebrates individuality and encourages young adults to embrace their own rhythm in life rather than feeling pressured to keep up with others."
+        ]
+      },
+      {
+        "title": "Outdoor Advertising (OOH)",
+        "paragraphs": [
+          "Three advertising concepts tailored to different environments:",
+          "Monochrome imagery, selective colouring of footwear and bold typography establish a consistent visual identity across all three advertisements."
+        ],
+        "items": [
+          [
+            "Bus Stops",
+            "Everyday moments of rest, recreation and movement presented through diagonal compositions."
+          ],
+          [
+            "Orchard Crossing",
+            "An Adidas-inspired pedestrian crossing representing different lifestyles within a bustling city."
+          ],
+          [
+            "Mall Billboards",
+            "A tightrope visual metaphor representing the balance between work, fitness and leisure."
+          ]
+        ]
+      },
+      {
+        "title": "Guerrilla Advertising",
+        "paragraphs": [
+          "My Everyday ID is a proposed campus activation that begins with a mysterious unbranded printer before revealing an interactive Adidas experience.",
+          "Participants complete a personality quiz, receive personalised ID cards with footwear recommendations and engage in interactive games, rewards and social sharing activities. A 3D and AR visualisation illustrates the spatial arrangement and participant journey."
+        ]
+      },
+      {
+        "title": "Television Commercial (TVC)",
+        "paragraphs": [
+          "A proposed 45–60 second commercial follows a young working adult rushing through his morning commute. Recurring footwear shots and contrasting editing rhythms reinforce Adidas’ relevance to everyday movement beyond sports."
+        ]
+      }
+    ],
+    "highlights": [
+      [
+        "Integrated Campaign Strategy",
+        "Applied the AIDA model to connect audience attention, interest, desire and action across multiple advertising channels."
+      ],
+      [
+        "Contextual Advertising",
+        "Adapted visual concepts and messaging to specific locations and audience behaviours."
+      ],
+      [
+        "Experiential Marketing",
+        "Combined curiosity, personalisation and interactive experiences to encourage participation and earned media."
+      ]
+    ],
+    "skills": [
+      "Advertising Strategy",
+      "Creative Copywriting",
+      "Consumer Research",
+      "Art Direction",
+      "Advertising Design",
+      "Experiential Marketing",
+      "Visual Storytelling"
+    ]
+  }
+});
 export const byId=Object.fromEntries(projects.map(p=>[p.id,p]));
 export const getDepartment=id=>departments.find(d=>d.id===id);
 export const tierOne=projects.filter(p=>p.tier===1);

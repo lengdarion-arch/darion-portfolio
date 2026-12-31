@@ -64,3 +64,39 @@
  .office-room-tabs.is-open button:nth-child(even){border-left:0}
  .office-room-tabs.is-open button:not(:nth-child(3n+1)){border-left:1px solid #ddb57355}
 }
+
+/* Personal pages — readable editorial layout, matching the office palette. */
+.profile-page{background:#f4ecdd;color:#362b23;padding:0 clamp(18px,4%,46px) 34px;overflow-x:hidden}
+.profile-toolbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f4ecdd;border-bottom:1px solid #cbb89d;padding:11px 0;margin-bottom:26px}
+.profile-toolbar nav{display:flex;gap:4px;flex-wrap:wrap}
+.profile-toolbar nav button{font:600 13px 'DM Sans',Arial,sans-serif;color:#634a36;background:transparent;border:0;border-bottom:2px solid transparent;padding:9px 12px;min-height:40px}
+.profile-toolbar nav button[aria-current=page]{border-color:#78573c;color:#302016}
+.profile-toolbar nav button:hover{background:#e6d9c2}
+.profile-shell{display:grid;grid-template-columns:minmax(205px,.72fr) minmax(0,1.65fr);align-items:start;gap:clamp(24px,4vw,48px);max-width:1040px;margin:0 auto}
+.profile-identity{background:#372b24;color:#f7eedc;border:1px solid #9c805d;box-shadow:0 6px 18px #3e281d1a}
+.profile-portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center}
+.profile-identity-copy{padding:clamp(16px,2.6vw,26px)}
+.profile-identity h1{font-size:clamp(26px,3.2vw,42px);line-height:1.05;margin:0 0 8px;color:#fff5e2}
+.profile-identity p{font-size:14px;font-weight:600;line-height:1.4;color:#f0ce94;margin:0 0 12px}
+.profile-identity span{display:block;font-size:13px;line-height:1.6;color:#eee1cb}
+.profile-identity .solid-button{margin-top:20px;background:#e9d4ae;border-color:#e9d4ae;color:#392a21!important;min-height:44px}
+.profile-identity .solid-button:hover{background:#fff4dd}
+.profile-bio h2{font-size:clamp(30px,4vw,48px);font-weight:650;letter-spacing:-.035em;line-height:1.05;margin:0 0 17px}
+.profile-bio p{font-size:15px;line-height:1.65;margin:0 0 15px;max-width:72ch}
+.profile-bio .profile-intro{font-size:17px;font-weight:600;line-height:1.55;color:#4a3526}
+.profile-bio section{border-top:1px solid #cfbda5;margin-top:20px;padding-top:17px}
+.profile-bio h3{font-size:19px;font-weight:600;margin:0 0 9px}
+.profile-contact-shell{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr);gap:clamp(24px,5vw,52px);align-items:start;max-width:760px;margin:clamp(15px,4vw,42px) auto}
+.contact-portrait{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #bda68a}
+.profile-contact-shell h1,.profile-resume h1{font-size:clamp(35px,5vw,58px);margin:0 0 12px;line-height:1.1}
+.profile-contact-shell p{font-size:16px;line-height:1.6;margin:0 0 10px}
+.profile-contact-shell .contact-intro{max-width:48ch;color:#605448}
+.contact-link{display:flex;align-items:center;gap:14px;padding:15px;margin-top:20px;max-width:360px;border:1px solid #b9a38b;background:#fffaf1;border-radius:4px;text-decoration:none;color:#33291f}
+.contact-link:hover{background:#e9d9be}
+.linkedin-mark{font-family:Arial,sans-serif;font-weight:700;font-size:24px;line-height:36px;text-align:center;flex:0 0 36px;border-radius:4px;background:#0a66c2;color:white}
+.contact-link strong,.contact-link small{display:block;line-height:1.5}
+.contact-link small{color:#6e6052}
+.contact-link svg{margin-left:auto;flex:none}
+.profile-resume{max-width:760px;margin:40px auto}
+@media(max-width:900px),(pointer:coarse),(max-height:600px){.portfolio-frame .profile-page{padding:0 5% 30px}.profile-toolbar{margin-bottom:20px}.profile-toolbar nav button{min-height:44px}.profile-bio p{font-size:16px}}
+@media(max-width:600px){.profile-shell{grid-template-columns:1fr;gap:26px}.profile-identity{display:grid;grid-template-columns:minmax(106px,.8fr) minmax(0,1fr);align-items:stretch}.profile-portrait{height:100%;min-height:160px;aspect-ratio:auto;object-fit:cover}.profile-identity-copy{padding:13px}.profile-identity h1{font-size:25px}.profile-identity p{font-size:13px}.profile-identity span{font-size:12px}.profile-identity .solid-button{margin-top:12px;padding:8px 9px;font-size:12px}.profile-toolbar{gap:4px}.profile-toolbar nav button{font-size:12px;padding-inline:7px}.profile-contact-shell{grid-template-columns:1fr;gap:20px}.contact-portrait{width:130px}.profile-bio h2{font-size:34px}}
