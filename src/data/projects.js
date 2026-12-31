@@ -718,7 +718,20 @@ projects.find(p=>p.id==="product-photography").caseStudy={
       ]
     }
   ],
-  "highlights": [],
+  "highlights": [
+    [
+        "Versatile product styling",
+        "Three photographic treatments position JBL headphones across formal, casual and dramatic settings."
+    ],
+    [
+        "Controlled lighting",
+        "Side lighting, reflections and contrast draw attention to product features."
+    ],
+    [
+        "Commercial application",
+        "Selected images were adapted into digital advertising and social media mockups."
+    ]
+],
   "skills": [
     "Commercial Photography",
     "Product Styling",
@@ -762,7 +775,20 @@ projects.find(p=>p.id==="portrait-photography").caseStudy={
       ]
     }
   ],
-  "highlights": [],
+  "highlights": [
+    [
+        "Portrait lighting",
+        "High and low key portraits use different lighting patterns to convey mood and character."
+    ],
+    [
+        "Studio product photography",
+        "Controlled backgrounds and highlights emphasise the form of everyday products."
+    ],
+    [
+        "Post production",
+        "Exposure, colour correction and retouching refine the final photographs."
+    ]
+],
   "skills": [
     "Studio Photography",
     "Portrait Photography",
@@ -831,7 +857,20 @@ projects.find(p=>p.id==="architecture-photography").caseStudy={
       ]
     }
   ],
-  "highlights": [],
+  "highlights": [
+    [
+        "Seven Singapore locations",
+        "Connects everyday residential and public spaces with cultural and contemporary landmarks."
+    ],
+    [
+        "Composition",
+        "Rhythm, symmetry, unity, patterns, contrast and leading lines guide the viewer."
+    ],
+    [
+        "Visual storytelling",
+        "The photographic essay connects the built environment with Singapore’s collective identity."
+    ]
+],
   "skills": [
     "Architectural Photography",
     "Urban Photography",
@@ -857,7 +896,16 @@ projects.find(p=>p.id==="photography-behind-the-scenes").caseStudy={
       ]
     }
   ],
-  "highlights": [],
+  "highlights": [
+    [
+        "Practical studio setups",
+        "Documents the arrangement of key lights, softboxes and reflectors."
+    ],
+    [
+        "Lighting and styling",
+        "Shows how backgrounds and lighting choices shape portrait and product imagery."
+    ]
+],
   "skills": [
     "Studio Lighting",
     "Set Styling",
@@ -974,7 +1022,20 @@ Object.assign(projects.find(p=>p.id==="business-as-usual"),{
       "Camera Operation",
       "Audio Recording"
     ],
-    "highlights": [],
+    "highlights": [
+    [
+        "Branded storytelling",
+        "Communicates Ya Kun’s values through a relatable Chinese New Year family errand."
+    ],
+    [
+        "Vertical microdrama",
+        "Four episodes use situational comedy, recurring visual elements and cliffhangers."
+    ],
+    [
+        "Production planning",
+        "Concept, scripts, storyboards, camera operation and audio recording support the series."
+    ]
+],
     "imageHeading": "Concept pitch deck"
   }
 });
@@ -1015,7 +1076,16 @@ Object.assign(projects.find(p=>p.id==="sp-mad-video"),{
       "Shot Composition",
       "Collaborative Production"
     ],
-    "highlights": []
+    "highlights": [
+    [
+        "Reverse psychology",
+        "An unconventional approach to school promotion makes the message playful and memorable."
+    ],
+    [
+        "Creative execution",
+        "Camera angles, framing and comedic timing support the humorous delivery."
+    ]
+]
   }
 });
 Object.assign(projects.find(p=>p.id==="delete-this-memory"),{
@@ -1150,7 +1220,20 @@ Object.assign(projects.find(p=>p.id==="delete-this-memory"),{
       "Visual Design",
       "Content Planning"
     ],
-    "highlights": [],
+    "highlights": [
+    [
+        "Multi-format content",
+        "Short videos, interviews and carousel posts cover relatable experiences and media literacy."
+    ],
+    [
+        "Visual consistency",
+        "Editing, thumbnails and carousel layouts establish a coherent channel identity."
+    ],
+    [
+        "Performance analysis",
+        "Engagement and content performance guide recommendations for future posts."
+    ]
+],
     "imageHeading": "Selected content & analytics"
   }
 });
@@ -1210,7 +1293,20 @@ Object.assign(projects.find(p=>p.id==="melaka-promo-videos"),{
       "Visual Composition",
       "Visual Storytelling"
     ],
-    "highlights": []
+    "highlights": [
+    [
+        "Contrasting environments",
+        "Captures everyday wet market routines and lively Jonker Street nightlife."
+    ],
+    [
+        "Consistent visual style",
+        "Black and white visuals and jazz create a nostalgic feel across both videos."
+    ],
+    [
+        "Editing and pacing",
+        "Framing, colour grading and pacing bring the two locations together as a cohesive travel series."
+    ]
+]
   }
 });
 Object.assign(projects.find(p=>p.id==="handle-with-care"),{
