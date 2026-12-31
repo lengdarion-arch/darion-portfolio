@@ -1744,6 +1744,67 @@ Object.assign(projects.find(p=>p.id==='adidas'), {
     ]
   }
 });
+
+// Freelance work: commissioned LinkedIn graphics, not an academic campaign.
+const smartJunction = make('smart-junction','Smart Junction',1,['graphic'],'Corporate Social Media Design','LinkedIn carousel graphics for ST Engineering’s Smart Junctions traffic management solution.','Freelance graphic design and visual communication.',{},[
+  ['01-cover.webp','Smart Junctions: redefining cities’ traffic signal control'],
+  ['02-demand.webp','Challenge: adapting to real-time traffic demand'],
+  ['03-hardware.webp','Challenge: legacy hardware and maintenance costs'],
+  ['04-intelligence.webp','Solution: adding intelligence to traffic controllers'],
+  ['05-management.webp','Solution: central traffic management'],
+  ['06-event.webp','Singapore Urban Mobility Week 2026 event call to action'],
+  ['07-layout-variant.webp','Alternative challenge slide layout']
+].map(([file,caption])=>({type:'image',src:import.meta.env.BASE_URL+'media/smart-junction/'+file,caption,alt:caption})));
+smartJunction.status='client';
+smartJunction.caseStudy={
+  about:'A LinkedIn carousel designed for ST Engineering during a freelance graphic design engagement in September 2026. It introduces Smart Junctions, an AI-driven traffic signal solution, by explaining the challenges of conventional controllers and the benefits of intelligent upgrades and centralised management.',
+  imageHeading:'LinkedIn carousel & layout variation',
+  process:[
+    {title:'Visual communication',paragraphs:['A dark navy and cyan palette, bold typography and relevant imagery make technical information easier to follow while maintaining ST Engineering’s corporate identity.']},
+    {title:'Carousel structure',paragraphs:['The sequence moves from traffic demand and ageing hardware to proposed solutions, ending with a call to action for Singapore Urban Mobility Week 2026. An alternative headline treatment illustrates the layout refinement.']}
+  ],
+  highlights:[['Corporate communication','Translated technical information into clear, accessible social media graphics.'],['Visual consistency','Maintained typography, colour, composition and hierarchy throughout the carousel.']],
+  skills:['Graphic Design','Corporate Communications','Visual Hierarchy','Social Media Design','Typography']
+};
+projects.push(smartJunction);
+
+// Concise process copy keeps the work and its most important design decisions in focus.
+const conciseProcess=(id,parts)=>{projects.find(p=>p.id===id).caseStudy.process=parts.map(([title,paragraph])=>({title,paragraphs:[paragraph]}))};
+conciseProcess('pokepals',[
+ ['Visual identity and hero reveal','Vibrant colours, playful copy and Poké Ball motifs establish the visual identity. An animated reveal and “Adopt Now” frame the shopping experience around finding a companion.'],
+ ['Product discovery','Character-led layouts feature the starter trio, giant Snorlax and a personalised Pikachu, alongside a browsable product gallery with prices.'],
+ ['Promotions and interaction','A Christmas offer, benefit pop-ups and mock reviews support both children and parents. Figma prototypes demonstrate animated reveals, navigation and transitions.']
+]);
+conciseProcess('grabfood',[
+ ['Drama in the Heartlands','Inspired by widely discussed hawker centre drama, “Love Heritage, Hate Hassle?” connects Singaporeans’ love of hawker food with the convenience of GrabFood’s Hawker Centre 2.0 initiative.'],
+ ['Football Fever','“Match or Meal Time?” draws on the 2026 FIFA World Cup and late-night football viewing, using humour to position food delivery as a way to enjoy supper without missing the match.']
+]);
+conciseProcess('melaka-brochure',[
+ ['The study trip','Original photographs document Jonker Street Night Market, Gan Hong Hoe Market, traditional pottery-making and handmade Peranakan sandals.'],
+ ['Editorial design','Selected images and short descriptions form a cohesive travel brochure. Recurring zebra-crossing stripes guide the layout, while typography and composition give each location its own character.']
+]);
+conciseProcess('product-photography',[
+ ['Formal lifestyle','Formal attire and props such as a jacket, handkerchief and coffee establish a sophisticated setting for JBL headphones.'],
+ ['Casual lifestyle','Student attire, relaxed poses and everyday objects present the headphones as versatile for study, work and leisure.'],
+ ['Dramatic black and white','Controlled side lighting, reflections, contrast and smoke effects emphasise the product’s details and bold aesthetic. Selected photographs were adapted into advertising mockups.']
+]);
+conciseProcess('portrait-photography',[
+ ['High key portraiture','UNIQLO-inspired portraits use hard and soft lighting, plus broad and short lighting patterns, across denim, optimism, innocence and sophistication themes.'],
+ ['Low key portraiture','GAP-inspired nature, vintage and duotone portraits use Rembrandt, butterfly and three point lighting.'],
+ ['Product photography','High and low key setups highlight the form and details of a Nescafé coffee machine, JBL speaker and Flyco shaver. Adobe Camera Raw and Photoshop were used for exposure, colour and retouching.']
+]);
+conciseProcess('architecture-photography',[
+ ['Residential and everyday spaces','Repeated windows and balconies create rhythm at Clementi HDB flats; symmetry at Woodlands North MRT Station creates balance. Little India uses repeated horizontal and vertical lines to establish unity.'],
+ ['Landmarks and heritage','The Esplanade’s triangular sunshades highlight pattern; the National Gallery’s dome uses the rule of thirds; the Merlion stands out through scale and lighting contrast.'],
+ ['Contemporary architecture','Leading lines from the cascading water and ceiling beams guide attention towards the Jewel Changi Airport Rain Vortex. Together, the seven locations connect built environments to Singapore’s shared identity.']
+]);
+conciseProcess('adidas',[
+ ['Research and concept','Audience research, competitor analysis and perceptual mapping identified an opportunity to make Adidas more approachable for young adults. “Find Your Pace. Live Every Moment.” celebrates individual everyday rhythms.'],
+ ['Outdoor advertising','Three location-specific posters use monochrome visuals and selectively coloured shoes: diagonal scenes at bus stops, an Adidas-inspired crossing at Orchard and a tightrope metaphor for work, fitness and leisure at malls.'],
+ ['Guerrilla activation','My Everyday ID begins with an unbranded printer, then reveals a personality quiz, personalised footwear recommendations, games and social sharing. A 3D and AR visualisation maps the experience.'],
+ ['Television commercial','A proposed 45–60 second commercial follows a young worker’s morning commute. Recurring shoe shots and contrasting editing rhythms show Adidas beyond sport.']
+]);
+
 export const byId=Object.fromEntries(projects.map(p=>[p.id,p]));
 export const getDepartment=id=>departments.find(d=>d.id===id);
 export const tierOne=projects.filter(p=>p.tier===1);

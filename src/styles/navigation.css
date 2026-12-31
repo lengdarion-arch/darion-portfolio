@@ -100,3 +100,14 @@
 .profile-resume{max-width:760px;margin:40px auto}
 @media(max-width:900px),(pointer:coarse),(max-height:600px){.portfolio-frame .profile-page{padding:0 5% 30px}.profile-toolbar{margin-bottom:20px}.profile-toolbar nav button{min-height:44px}.profile-bio p{font-size:16px}}
 @media(max-width:600px){.profile-shell{grid-template-columns:1fr;gap:26px}.profile-identity{display:grid;grid-template-columns:minmax(106px,.8fr) minmax(0,1fr);align-items:stretch}.profile-portrait{height:100%;min-height:160px;aspect-ratio:auto;object-fit:cover}.profile-identity-copy{padding:13px}.profile-identity h1{font-size:25px}.profile-identity p{font-size:13px}.profile-identity span{font-size:12px}.profile-identity .solid-button{margin-top:12px;padding:8px 9px;font-size:12px}.profile-toolbar{gap:4px}.profile-toolbar nav button{font-size:12px;padding-inline:7px}.profile-contact-shell{grid-template-columns:1fr;gap:20px}.contact-portrait{width:130px}.profile-bio h2{font-size:34px}}
+
+/* Full-size résumé and direct contact links. */
+.profile-resume{max-width:900px;margin:24px auto 36px}
+.resume-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.resume-heading h1{margin:0}
+.resume-download{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px;white-space:nowrap}
+.resume-preview{display:block;background:white;box-shadow:0 5px 20px #38271935;border:1px solid #c6b69d}
+.resume-preview img{display:block;width:100%;height:auto}
+.contact-link{margin-top:12px;max-width:420px;overflow-wrap:anywhere}
+.contact-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;color:#fff;background:#6f513a;border-radius:4px}
+.contact-link .contact-icon svg{margin:0}
