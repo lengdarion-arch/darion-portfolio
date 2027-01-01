@@ -68,7 +68,7 @@ function Portfolio(){
  const frameRef=useRef(null);
  useEffect(()=>{if(intro||page==='map')return;const el=frameRef.current;el?.focus({preventScroll:true})},[page,intro]);
  const liftTimer=useRef();useEffect(()=>()=>clearTimeout(liftTimer.current),[])
- const enter=()=>{if(introLift)return;setIntroLift(true);setPage('hub');setIntro(true);const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;liftTimer.current=window.setTimeout(()=>setIntro(false),reduced?0:850)};
+ const enter=()=>{if(introLift)return;music?.startOnEntry?.();setIntroLift(true);setPage('hub');setIntro(true);const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;liftTimer.current=window.setTimeout(()=>setIntro(false),reduced?0:850)};
  const indexMemory=useRef(null)
  const quick=(from='hub',filter='all',drop=false)=>{indexMemory.current=null;setDirectoryDrop(drop);setQuickOrigin(from);setQuickFilter(filter);setPage('quick');setIntro(false)};
  const [fromMap,setFromMap]=useState(Boolean(spotifyReturn?.fromMap));
